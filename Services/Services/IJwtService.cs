@@ -1,4 +1,5 @@
 ﻿using Entities;
+using Source.Entities.User;
 using System.Threading.Tasks;
 
 namespace Services

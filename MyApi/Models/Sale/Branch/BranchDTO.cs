@@ -1,0 +1,17 @@
+﻿using Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System;
+using System.Collections.Generic;
+using System.Text;
+using WebFramework.Api;
+
+namespace Source.Web.Models.Sale.Branch
+{
+    //شعبه ها
+   public class BranchDTO : BaseDto<BranchDTO, Entities.Sale.Branch.Branch>
+    {
+        public string Branch_Name{ get; set; }
+        public IEnumerable<Contact.ContactDTO> Contact{ get; set; }
+    }
+}

@@ -6,6 +6,7 @@ using Entities;
 using Common;
 using Microsoft.AspNetCore.Identity;
 using Data;
+using Source.Entities.User;
 
 namespace WebFramework.Configuration
 {

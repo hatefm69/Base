@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MyApi.Models;
 using Newtonsoft.Json;
+using Source.Entities.User;
 using Swashbuckle.AspNetCore.Annotations;
 using Swashbuckle.AspNetCore.Filters;
 using System;
@@ -146,7 +147,7 @@ namespace MyApi.Controllers.v1
                 Age = 25,
                 UserName = "mjebrahimi",
                 Email = "admin@site.com",
-                Gender = Entities.GenderType.Male,
+                Gender = GenderType.Male,
                 Password = "1234567"
             };
         }
@@ -162,7 +163,7 @@ namespace MyApi.Controllers.v1
                 Age = 25,
                 UserName = "mjebrahimi",
                 Email = "admin@site.com",
-                Gender = Entities.GenderType.Male,
+                Gender = GenderType.Male,
                 Password = "1234567"
             };
         }

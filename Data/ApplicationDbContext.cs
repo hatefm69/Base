@@ -2,6 +2,7 @@
 using Entities;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
+using Source.Entities.User;
 using System.Linq;
 using System.Reflection;
 using System.Threading;

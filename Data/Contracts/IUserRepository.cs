@@ -1,6 +1,7 @@
 ﻿using System.Threading;
 using System.Threading.Tasks;
 using Entities;
+using Source.Entities.User;
 
 namespace Data.Repositories
 {

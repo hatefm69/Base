@@ -1,4 +1,5 @@
 ﻿using Entities;
+using Source.Entities.User;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;

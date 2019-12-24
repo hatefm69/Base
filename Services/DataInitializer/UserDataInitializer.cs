@@ -1,5 +1,6 @@
 ﻿using Data.Repositories;
 using Entities;
+using Source.Entities.User;
 using System.Linq;
 
 namespace Services.DataInitializer

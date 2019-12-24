@@ -12,6 +12,7 @@ using Microsoft.Extensions.Logging;
 using MyApi.Controllers.v1;
 using MyApi.Models;
 using Services;
+using Source.Entities.User;
 using Swashbuckle.AspNetCore.Filters;
 using WebFramework.Api;
 

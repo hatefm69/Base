@@ -19,6 +19,7 @@ using Common;
 using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Swashbuckle.AspNetCore.Filters;
+using Source.Entities.User;
 
 namespace MyApi.Controllers.v1
 {

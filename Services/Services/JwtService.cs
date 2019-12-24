@@ -3,6 +3,7 @@ using Entities;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
+using Source.Entities.User;
 using System;
 using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;

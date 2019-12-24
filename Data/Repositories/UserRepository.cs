@@ -3,6 +3,7 @@ using Common.Exceptions;
 using Common.Utilities;
 using Entities;
 using Microsoft.EntityFrameworkCore;
+using Source.Entities.User;
 using System;
 using System.Collections.Generic;
 using System.Linq;
