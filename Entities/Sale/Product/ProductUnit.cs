@@ -1,0 +1,23 @@
+﻿using Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Source.Entities.Sale.Product
+{
+    //واحد کالا
+    public class ProductUnit : BaseEntity
+    {
+        public string Value { get; set; }
+    }
+    public class ProductUnitConfiguration : IEntityTypeConfiguration<ProductUnit>
+    {
+        public void Configure(EntityTypeBuilder<ProductUnit> builder)
+        {
+            builder.Property(t => t.Value)
+        .IsRequired();
+        }
+    }
+}

@@ -1,0 +1,26 @@
+﻿using Entities;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Source.Entities.Commission
+{
+//نوع کامیشن خرید. عضویت . فالور هست
+    public class CommisionType:BaseEntity
+    {
+        //Invoice,
+        //Follower,
+        //Other
+        public string Value { get; set; }
+    }
+    public class CommisionTypeConfiguration : IEntityTypeConfiguration<CommisionType>
+    {
+        public void Configure(EntityTypeBuilder<CommisionType> builder)
+        {
+            builder.Property(t => t.Value)
+            .IsRequired();
+        }
+    }
+}
