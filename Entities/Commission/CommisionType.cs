@@ -19,8 +19,7 @@ namespace Source.Entities.Commission
     {
         public void Configure(EntityTypeBuilder<CommisionType> builder)
         {
-            builder.Property(t => t.Value)
-            .IsRequired();
+            builder.Property(t => t.Value).IsRequired();
         }
     }
 }

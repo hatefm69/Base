@@ -1,16 +1,17 @@
 ﻿using Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Source.Entities.Sale.Product;
 using System;
 using System.Collections.Generic;
 using System.Text;
 
 namespace Source.Entities.Commission
 {
-    // انتصاب کامیشن
+    // انتصاب کامیشن به کالا
     public class Commission:BaseEntity
     {
-        public virtual User.User User { get; set; }
+        public virtual ProductBase Product { get; set; }
         public int Value { get; set; }
         public virtual CommisionType CommissionType { get; set; }
     }
