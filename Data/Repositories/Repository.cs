@@ -15,9 +15,15 @@ namespace Data.Repositories
         where TEntity : class, IEntity
     {
         protected readonly ApplicationDbContext DbContext;
+
+        public DbContext Database { get { return DbContext; } }
+
+
         public DbSet<TEntity> Entities { get; }
         public virtual IQueryable<TEntity> Table => Entities;
         public virtual IQueryable<TEntity> TableNoTracking => Entities.AsNoTracking();
+
+        
 
         public Repository(ApplicationDbContext dbContext)
         {

@@ -11,6 +11,8 @@ namespace Data.Repositories
 {
     public interface IRepository<TEntity> where TEntity : class, IEntity
     {
+      
+        DbContext Database { get; }
         DbSet<TEntity> Entities { get; }
         IQueryable<TEntity> Table { get; }
         IQueryable<TEntity> TableNoTracking { get; }

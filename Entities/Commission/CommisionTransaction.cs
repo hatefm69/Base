@@ -13,7 +13,7 @@ namespace Entities.Commission
         public string DateDm { get; set; }
         public decimal Credit { get; set; }
         public decimal Debit { get; set; }
-        public User User { get; set; }
+        public Source.Entities.User.User User { get; set; }
     }
     public class CommisionTransactionConfiguration : IEntityTypeConfiguration<CommisionTransaction>
     {
@@ -23,7 +23,7 @@ namespace Entities.Commission
 
             builder.Property(t => t.DateDs).IsRequired();
 
-            builder.Property(t => t.User).IsRequired();
+            //builder.Property(t => t.User).IsRequired();
         }
     }
 }

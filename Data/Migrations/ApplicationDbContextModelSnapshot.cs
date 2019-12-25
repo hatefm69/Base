@@ -15,7 +15,7 @@ namespace Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "2.1.4-rtm-31024")
+                .HasAnnotation("ProductVersion", "2.1.14-servicing-32113")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
@@ -36,6 +36,31 @@ namespace Data.Migrations
                     b.HasIndex("ParentCategoryId");
 
                     b.ToTable("Categories");
+                });
+
+            modelBuilder.Entity("Entities.Commission.CommisionTransaction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<decimal>("Credit");
+
+                    b.Property<string>("DateDm")
+                        .IsRequired();
+
+                    b.Property<string>("DateDs")
+                        .IsRequired();
+
+                    b.Property<decimal>("Debit");
+
+                    b.Property<int?>("UserId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("CommisionTransactions");
                 });
 
             modelBuilder.Entity("Entities.Post", b =>
@@ -62,101 +87,6 @@ namespace Data.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Posts");
-                });
-
-            modelBuilder.Entity("Entities.Role", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken();
-
-                    b.Property<string>("Description")
-                        .IsRequired()
-                        .HasMaxLength(100);
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(50);
-
-                    b.Property<string>("NormalizedName")
-                        .HasMaxLength(256);
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("NormalizedName")
-                        .IsUnique()
-                        .HasName("RoleNameIndex")
-                        .HasFilter("[NormalizedName] IS NOT NULL");
-
-                    b.ToTable("AspNetRoles");
-                });
-
-            modelBuilder.Entity("Entities.User", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<int>("AccessFailedCount");
-
-                    b.Property<int>("Age");
-
-                    b.Property<string>("ConcurrencyStamp")
-                        .IsConcurrencyToken();
-
-                    b.Property<string>("Email")
-                        .HasMaxLength(256);
-
-                    b.Property<bool>("EmailConfirmed");
-
-                    b.Property<string>("FullName")
-                        .IsRequired()
-                        .HasMaxLength(100);
-
-                    b.Property<int>("Gender");
-
-                    b.Property<bool>("IsActive");
-
-                    b.Property<DateTimeOffset?>("LastLoginDate");
-
-                    b.Property<bool>("LockoutEnabled");
-
-                    b.Property<DateTimeOffset?>("LockoutEnd");
-
-                    b.Property<string>("NormalizedEmail")
-                        .HasMaxLength(256);
-
-                    b.Property<string>("NormalizedUserName")
-                        .HasMaxLength(256);
-
-                    b.Property<string>("PasswordHash");
-
-                    b.Property<string>("PhoneNumber");
-
-                    b.Property<bool>("PhoneNumberConfirmed");
-
-                    b.Property<string>("SecurityStamp");
-
-                    b.Property<bool>("TwoFactorEnabled");
-
-                    b.Property<string>("UserName")
-                        .IsRequired()
-                        .HasMaxLength(100);
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("NormalizedEmail")
-                        .HasName("EmailIndex");
-
-                    b.HasIndex("NormalizedUserName")
-                        .IsUnique()
-                        .HasName("UserNameIndex")
-                        .HasFilter("[NormalizedUserName] IS NOT NULL");
-
-                    b.ToTable("AspNetUsers");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -242,6 +172,383 @@ namespace Data.Migrations
                     b.ToTable("AspNetUserTokens");
                 });
 
+            modelBuilder.Entity("Source.Entities.Commission.CommisionType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Value")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.ToTable("CommisionTypes");
+                });
+
+            modelBuilder.Entity("Source.Entities.Commission.Commission", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int?>("CommissionTypeId");
+
+                    b.Property<int?>("ProductId");
+
+                    b.Property<int>("Value");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CommissionTypeId");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("Commissions");
+                });
+
+            modelBuilder.Entity("Source.Entities.Contact.Contact", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int?>("BranchId");
+
+                    b.Property<int?>("ContactTypeId");
+
+                    b.Property<int?>("UserId");
+
+                    b.Property<string>("Value")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BranchId");
+
+                    b.HasIndex("ContactTypeId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Contacts");
+                });
+
+            modelBuilder.Entity("Source.Entities.Contact.ContactType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Value")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ContactTypes");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.BaseSale.StateSale", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Value")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.ToTable("StateSales");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.Branch.Branch", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Branch_Name")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Branches");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.Invoice.Invoice", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int?>("BranchId");
+
+                    b.Property<DateTime>("Date_Dm");
+
+                    b.Property<string>("Date_Ds");
+
+                    b.Property<int>("Invoice_Code");
+
+                    b.Property<int>("PreInvoice_Id");
+
+                    b.Property<int?>("StateId");
+
+                    b.Property<Guid>("UniqeCode");
+
+                    b.Property<int?>("UserId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BranchId");
+
+                    b.HasIndex("StateId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Invoices");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.PreInvoice.PreInvoice", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int?>("BranchId");
+
+                    b.Property<DateTime>("Date_Dm");
+
+                    b.Property<string>("Date_Ds");
+
+                    b.Property<int>("Invoice_Code");
+
+                    b.Property<int>("Invoice_Id");
+
+                    b.Property<int?>("StateId");
+
+                    b.Property<int?>("UserId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BranchId");
+
+                    b.HasIndex("Invoice_Id")
+                        .IsUnique();
+
+                    b.HasIndex("StateId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("PreInvoices");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.Product.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int?>("InvoiceId");
+
+                    b.Property<int?>("PreInvoiceId");
+
+                    b.Property<int?>("ProductBaseId");
+
+                    b.Property<decimal>("Product_Price");
+
+                    b.Property<int>("Product_QTY");
+
+                    b.Property<int?>("Product_StateId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InvoiceId");
+
+                    b.HasIndex("PreInvoiceId");
+
+                    b.HasIndex("ProductBaseId");
+
+                    b.HasIndex("Product_StateId");
+
+                    b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.Product.ProductBase", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Product_Code")
+                        .IsRequired();
+
+                    b.Property<string>("Product_Name")
+                        .IsRequired();
+
+                    b.Property<int?>("UnitId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UnitId");
+
+                    b.ToTable("ProductBases");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.Product.ProductBundle", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<bool>("Active");
+
+                    b.Property<DateTime>("EndDate_Dm");
+
+                    b.Property<string>("EndDate_Ds")
+                        .IsRequired();
+
+                    b.Property<string>("PackName")
+                        .IsRequired();
+
+                    b.Property<int?>("ProductId");
+
+                    b.Property<int>("Qty");
+
+                    b.Property<DateTime>("StartDate_Dm");
+
+                    b.Property<string>("StartDate_Ds")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ProductId");
+
+                    b.ToTable("ProductBundles");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.Product.ProductUnit", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Value")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ProductUnits");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.Product.StateProduct", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Value")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.ToTable("StateProducts");
+                });
+
+            modelBuilder.Entity("Source.Entities.User.Role", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken();
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(100);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(50);
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256);
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasName("RoleNameIndex")
+                        .HasFilter("[NormalizedName] IS NOT NULL");
+
+                    b.ToTable("AspNetRoles");
+                });
+
+            modelBuilder.Entity("Source.Entities.User.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("AccessFailedCount");
+
+                    b.Property<int>("Age");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken();
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256);
+
+                    b.Property<bool>("EmailConfirmed");
+
+                    b.Property<string>("FullName")
+                        .IsRequired()
+                        .HasMaxLength(100);
+
+                    b.Property<int>("Gender");
+
+                    b.Property<bool>("IsActive");
+
+                    b.Property<DateTimeOffset?>("LastLoginDate");
+
+                    b.Property<bool>("LockoutEnabled");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256);
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256);
+
+                    b.Property<string>("PasswordHash");
+
+                    b.Property<string>("PhoneNumber");
+
+                    b.Property<bool>("PhoneNumberConfirmed");
+
+                    b.Property<string>("SecurityStamp");
+
+                    b.Property<bool>("TwoFactorEnabled");
+
+                    b.Property<string>("UserName")
+                        .IsRequired()
+                        .HasMaxLength(100);
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers");
+                });
+
             modelBuilder.Entity("Entities.Category", b =>
                 {
                     b.HasOne("Entities.Category", "ParentCategory")
@@ -249,9 +556,16 @@ namespace Data.Migrations
                         .HasForeignKey("ParentCategoryId");
                 });
 
+            modelBuilder.Entity("Entities.Commission.CommisionTransaction", b =>
+                {
+                    b.HasOne("Source.Entities.User.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+                });
+
             modelBuilder.Entity("Entities.Post", b =>
                 {
-                    b.HasOne("Entities.User", "Author")
+                    b.HasOne("Source.Entities.User.User", "Author")
                         .WithMany("Posts")
                         .HasForeignKey("AuthorId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -264,7 +578,7 @@ namespace Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
                 {
-                    b.HasOne("Entities.Role")
+                    b.HasOne("Source.Entities.User.Role")
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -272,7 +586,7 @@ namespace Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<int>", b =>
                 {
-                    b.HasOne("Entities.User")
+                    b.HasOne("Source.Entities.User.User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -280,7 +594,7 @@ namespace Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<int>", b =>
                 {
-                    b.HasOne("Entities.User")
+                    b.HasOne("Source.Entities.User.User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -288,12 +602,12 @@ namespace Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<int>", b =>
                 {
-                    b.HasOne("Entities.Role")
+                    b.HasOne("Source.Entities.User.Role")
                         .WithMany()
                         .HasForeignKey("RoleId")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Entities.User")
+                    b.HasOne("Source.Entities.User.User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict);
@@ -301,10 +615,104 @@ namespace Data.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<int>", b =>
                 {
-                    b.HasOne("Entities.User")
+                    b.HasOne("Source.Entities.User.User")
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("Source.Entities.Commission.Commission", b =>
+                {
+                    b.HasOne("Source.Entities.Commission.CommisionType", "CommissionType")
+                        .WithMany()
+                        .HasForeignKey("CommissionTypeId");
+
+                    b.HasOne("Source.Entities.Sale.Product.ProductBase", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId");
+                });
+
+            modelBuilder.Entity("Source.Entities.Contact.Contact", b =>
+                {
+                    b.HasOne("Source.Entities.Sale.Branch.Branch", "Branch")
+                        .WithMany("Contact")
+                        .HasForeignKey("BranchId");
+
+                    b.HasOne("Source.Entities.Contact.ContactType", "ContactType")
+                        .WithMany()
+                        .HasForeignKey("ContactTypeId");
+
+                    b.HasOne("Source.Entities.User.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.Invoice.Invoice", b =>
+                {
+                    b.HasOne("Source.Entities.Sale.Branch.Branch", "Branch")
+                        .WithMany()
+                        .HasForeignKey("BranchId");
+
+                    b.HasOne("Source.Entities.Sale.BaseSale.StateSale", "State")
+                        .WithMany()
+                        .HasForeignKey("StateId");
+
+                    b.HasOne("Source.Entities.User.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.PreInvoice.PreInvoice", b =>
+                {
+                    b.HasOne("Source.Entities.Sale.Branch.Branch", "Branch")
+                        .WithMany()
+                        .HasForeignKey("BranchId");
+
+                    b.HasOne("Source.Entities.Sale.Invoice.Invoice", "Invoice")
+                        .WithOne("PreInvoice")
+                        .HasForeignKey("Source.Entities.Sale.PreInvoice.PreInvoice", "Invoice_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Source.Entities.Sale.BaseSale.StateSale", "State")
+                        .WithMany()
+                        .HasForeignKey("StateId");
+
+                    b.HasOne("Source.Entities.User.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.Product.Product", b =>
+                {
+                    b.HasOne("Source.Entities.Sale.Invoice.Invoice")
+                        .WithMany("Products")
+                        .HasForeignKey("InvoiceId");
+
+                    b.HasOne("Source.Entities.Sale.PreInvoice.PreInvoice")
+                        .WithMany("Product")
+                        .HasForeignKey("PreInvoiceId");
+
+                    b.HasOne("Source.Entities.Sale.Product.ProductBase", "ProductBase")
+                        .WithMany()
+                        .HasForeignKey("ProductBaseId");
+
+                    b.HasOne("Source.Entities.Sale.Product.StateProduct", "Product_State")
+                        .WithMany()
+                        .HasForeignKey("Product_StateId");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.Product.ProductBase", b =>
+                {
+                    b.HasOne("Source.Entities.Sale.Product.ProductUnit", "Unit")
+                        .WithMany()
+                        .HasForeignKey("UnitId");
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.Product.ProductBundle", b =>
+                {
+                    b.HasOne("Source.Entities.Sale.Product.ProductBase", "Product")
+                        .WithMany()
+                        .HasForeignKey("ProductId");
                 });
 #pragma warning restore 612, 618
         }

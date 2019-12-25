@@ -13,7 +13,7 @@ namespace Entities
         public int AuthorId { get; set; }
 
         public Category Category { get; set; }
-        public User Author { get; set; }
+        public Source.Entities.User.User Author { get; set; }
     }
 
     public class PostConfiguration : IEntityTypeConfiguration<Post>

@@ -6,14 +6,15 @@ using Source.Entities.Commission;
 using Source.Entities.Sale.Invoice;
 using System.Linq;
 using Source.Entities.Sale.Product;
-using Entities.Commission;
+//using Entities.Commission;
 using Source.Entities.User;
+using Entities.Commission;
 
 namespace Services.BS.Commission
 {
     public class CalcCommission : ICalcCommission
     {
-        
+
         private readonly IRepository<Source.Entities.Commission.Commission> _commissionRepository;
         private readonly IRepository<Invoice> _invoiceRepository;
         private readonly IRepository<CommisionTransaction> _commisionTransactionRepository;
@@ -23,7 +24,7 @@ namespace Services.BS.Commission
             IRepository<User> userRepository
             )
         {
-            
+
             this._userRepository = userRepository;
             this._commissionRepository = commissionRepository;
             this._invoiceRepository = commisionRepository;
@@ -34,7 +35,7 @@ namespace Services.BS.Commission
         {
             var user = _userRepository.TableNoTracking.SingleOrDefault(z => z.UserName == userName);
 
-            var listProducts= _invoiceRepository.TableNoTracking
+            var listProducts = _invoiceRepository.TableNoTracking
                 .Where(z => z.User.UserName == userName).Select(z => z.Products).ToList();
 
             var listCommisions = _commissionRepository.TableNoTracking.ToList();
@@ -50,13 +51,9 @@ namespace Services.BS.Commission
                      join p in list on c.Product.Id equals p.Id
                      select new CommisionTransaction
                      {
-                         Credit = c.CommissionType.Id == 1 ? c.Value : p.Product_Price * 100 / c.Value,
-                         User= user,
+                         Credit = c.CommissionType.Value == "مبلغی" ? c.Value : p.Product_Price * 100 / c.Value,
                      }).ToList();
-            _commisionTransactionRepository.DeleteRange(_commisionTransactionRepository.TableNoTracking.Where(z => z.User == user), false);
             _commisionTransactionRepository.AddRange(l, true);
-
-
         }
         public void CalcAll()
         {
