@@ -1,7 +1,9 @@
-﻿using Entities;
+﻿using AutoMapper;
+using Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Source.Entities.Sale.BaseSale;
+using Source.Web.Models.Sale.BaseSale;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -11,15 +13,34 @@ namespace Source.Web.Models.Sale.Invoice
 {
     //فاکتور
     public class InvoiceDTO : BaseDto<InvoiceDTO, Entities.Sale.Invoice.Invoice>
-    { 
-        public StateSale State { get; set; }
+    {
+        public int Invoice_Code { get; set; }
+        public string   UserName { get; set; }
+        public DateTime Date_Dm { get; set; }
+        public string Date_Ds { get; set; }
+        public string Branch_Name { get; set; }
+        public ICollection<Product.ProductDTO> Products { get; set; }
+        public string Salcust_Cu { get; set; }
+        public string Salcust_Tp { get; set; }
+        public string Salcust_Si { get; set; }
+        public override void CustomMappings(IMappingExpression<Entities.Sale.Invoice.Invoice, InvoiceDTO> mappingExpression)
+        {
+            mappingExpression.ForMember(
+                desc => desc.Branch_Name,
+                config => config.MapFrom(src => src.Branch.Branch_Name));
+        }
+    }
+
+    public class InvoiceFactorDTO : BaseDto<InvoiceDTO, Entities.Sale.Invoice.Invoice>
+    {
+        public StateSaleDTO State { get; set; }
         public int Invoice_Code { get; set; }
         //public User.UserVM User { get; set; }
         public DateTime Date_Dm { get; set; }
         public string Date_Ds { get; set; }
-        public Branch.BranchVM Branch { get; set; }
-        public ICollection<Product.ProductVM> Products { get; set; }
-        public PreInvoice.PreInvoiceVM PreInvoice { get; set; }
+        public Branch.BranchDTO Branch { get; set; }
+        public ICollection<Product.ProductDTO> Products { get; set; }
+        public PreInvoice.PreInvoiceDTO PreInvoice { get; set; }
         public int PreInvoice_Id { get; set; }
     }
 }

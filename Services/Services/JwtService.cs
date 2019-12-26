@@ -34,6 +34,7 @@ namespace Services
             //var encryptingCredentials = new EncryptingCredentials(new SymmetricSecurityKey(encryptionkey), SecurityAlgorithms.Aes128KW, SecurityAlgorithms.Aes128CbcHmacSha256);
 
             var certificate = new X509Certificate2("d:\\aaaa2.cer"/*, "P@ssw0rd"*/);
+            //var certificate = new X509Certificate2();
             var encryptingCredentials = new X509EncryptingCredentials(certificate);
 
             var claims = await _getClaimsAsync(user);
