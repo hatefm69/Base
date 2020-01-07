@@ -3,11 +3,17 @@
   <PropertyGroup>
     <TargetFramework>netcoreapp2.1</TargetFramework>
     <LangVersion>7.3</LangVersion>
+       <StartupObject>MyApi.Program</StartupObject>
+        <!-- <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel> -->
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <DocumentationFile>MyApi.xml</DocumentationFile>
     <OutputPath>bin\Debug\</OutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <DocumentationFile>D:\myProject\QC\MyApi\MyApi.xml</DocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>

@@ -76,7 +76,8 @@ namespace MyApi
         {
             app.IntializeDatabase();
 
-            app.UseCustomExceptionHandler();
+
+            // app.UseCustomExceptionHandler();
 
             app.UseHsts(env);
 

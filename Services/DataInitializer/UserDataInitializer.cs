@@ -23,7 +23,7 @@ namespace Services.DataInitializer
                     UserName = "Admin",
                     Email = "admin@site.com",
                     Age = 25,
-                    FullName = "محمدجواد ابراهیمی",
+                    FullName = "administrator",
                     Gender = GenderType.Male
                 });
             }

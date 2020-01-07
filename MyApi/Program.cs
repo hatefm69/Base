@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net;
+using System.Text;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Hosting;
@@ -17,18 +18,25 @@ namespace MyApi
         public static void Main(string[] args)
         {
             //Set deafult proxy
-            WebRequest.DefaultWebProxy = new WebProxy("http://127.0.0.1:8118", true) { UseDefaultCredentials = true };
+            // WebRequest.DefaultWebProxy = new WebProxy("http://127.0.0.1:8118", true) { UseDefaultCredentials = true };
 
-            var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
+            // var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
             try
             {
-                logger.Debug("init main");
+                //logger.Debug("init main");
                 CreateWebHostBuilder(args).Build().Run();
             }
             catch (Exception ex)
             {
                 //NLog: catch setup errors
-                logger.Error(ex, "Stopped program because of exception");
+                //  logger.Error(ex, "Stopped program because of exception");
+
+                using (FileStream fs = File.Create("c:\\Temp\\errorStart.txt"))
+                {
+                    Byte[] title = new UTF8Encoding(true).GetBytes(ex.Message);
+                    fs.Write(title, 0, title.Length);
+                }
+
                 throw;
             }
             finally
@@ -39,9 +47,10 @@ namespace MyApi
         }
 
         public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
-            WebHost.CreateDefaultBuilder(args)
-                .ConfigureLogging(options => options.ClearProviders())
-                .UseNLog()
-                .UseStartup<Startup>();
+               WebHost.CreateDefaultBuilder(args)
+                   .ConfigureLogging(options => options.ClearProviders())
+                   .UseNLog()
+               .UseIISIntegration()
+                   .UseStartup<Startup>();
     }
 }
