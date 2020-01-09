@@ -24,5 +24,15 @@
             <param name="cancellationToken"></param>
             <returns></returns>
         </member>
+        <member name="P:MyApi.Models.AccountBank.AccountBankDTO.IBAN">
+            <summary>
+            International Bank Account Number 
+            </summary>
+        </member>
+        <member name="P:MyApi.Models.AccountBank.AccountBankVM.IBAN">
+            <summary>
+            International Bank Account Number 
+            </summary>
+        </member>
     </members>
 </doc>

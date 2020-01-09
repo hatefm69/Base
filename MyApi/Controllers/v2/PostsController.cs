@@ -50,7 +50,7 @@ namespace MyApi.Controllers.v2
                 return NotFound();
             return await base.Get(id, cancellationToken);
         }
-
+      
         [HttpGet("Test")]
         public ActionResult Test()
         {

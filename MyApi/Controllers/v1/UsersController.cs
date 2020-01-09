@@ -59,7 +59,6 @@ namespace MyApi.Controllers.v1
             var users = await userRepository.TableNoTracking.ToListAsync(cancellationToken);
             return Ok(users);
         }
-
         [HttpGet("{id:int}")]
         public virtual async Task<ApiResult<User>> Get(int id, CancellationToken cancellationToken)
         {
@@ -74,6 +73,22 @@ namespace MyApi.Controllers.v1
             //await userRepository.UpdateSecuirtyStampAsync(user, cancellationToken);
 
             return user;
+        }
+
+        [HttpGet("{id:int}")]
+        public virtual async Task<ApiResult<string>> GetImage(int id, CancellationToken cancellationToken)
+        {
+            var user2 = await userManager.FindByIdAsync(id.ToString());
+            var role = await roleManager.FindByNameAsync("Admin");
+
+            var user = await userRepository.GetByIdAsync(cancellationToken, id);
+            if (user == null)
+                return NotFound();
+
+            await userManager.UpdateSecurityStampAsync(user);
+            //await userRepository.UpdateSecuirtyStampAsync(user, cancellationToken);
+
+            return user.Avatar;
         }
 
         /// <summary>

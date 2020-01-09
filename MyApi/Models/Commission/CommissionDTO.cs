@@ -1,4 +1,5 @@
-﻿using Entities;
+﻿using AutoMapper;
+using Entities;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Source.Web.Models.Commission.CommisionType;
@@ -15,5 +16,6 @@ namespace Source.Web.Models.Commission
         public User.UserDTO User { get; set; }
         public int Value { get; set; }
         public CommisionTypeDTO CommissionType { get; set; }
+  
     }
 }

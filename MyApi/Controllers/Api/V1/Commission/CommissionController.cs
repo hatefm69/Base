@@ -18,6 +18,5 @@ namespace Source.Entities.Commission
         public CommissionController(IRepository<Commission> repository) : base(repository)
         {
         }
-
     }
 }

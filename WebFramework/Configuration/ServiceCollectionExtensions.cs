@@ -44,7 +44,7 @@ namespace WebFramework.Configuration
             //https://github.com/aspnet/Mvc/blob/release/2.2/src/Microsoft.AspNetCore.Mvc/MvcServiceCollectionExtensions.cs
             services.AddMvcCore(options =>
             {
-                options.Filters.Add(new AuthorizeFilter());
+               //options.Filters.Add(new AuthorizeFilter());
 
                 //Like [ValidateAntiforgeryToken] attribute but dose not validatie for GET and HEAD http method
                 //You can ingore validate by using [IgnoreAntiforgeryToken] attribute

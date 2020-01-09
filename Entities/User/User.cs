@@ -25,6 +25,7 @@ namespace Source.Entities.User
         public int Salcust_Si { get; set; }
         public string Salcust_Cu { get; set; }
         public string Salcust_Tp { get; set; }
+        public string Avatar { get; set; }
         public DateTimeOffset? LastLoginDate { get; set; }
 
         public ICollection<Post> Posts { get; set; }
