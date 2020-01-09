@@ -34,9 +34,9 @@ namespace WebFramework.Configuration
 
                 dbContext.Database.Migrate();
 
-                var dataInitializers = scope.ServiceProvider.GetServices<IDataInitializer>();
-                foreach (var dataInitializer in dataInitializers)
-                    dataInitializer.InitializeData();
+                //var dataInitializers = scope.ServiceProvider.GetServices<IDataInitializer>();
+                //foreach (var dataInitializer in dataInitializers)
+                //    dataInitializer.InitializeData();
 
             }
         }
