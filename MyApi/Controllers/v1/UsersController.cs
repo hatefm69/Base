@@ -62,21 +62,21 @@ namespace MyApi.Controllers.v1
             return Ok(users);
         }
 
-        [HttpGet]
-        //[Authorize(Roles = "Admin")]
-        [AllowAnonymous]
-        public virtual async Task<ActionResult<List<User>>> GetImages(CancellationToken cancellationToken)
-        {
-            //var userName = HttpContext.User.Identity.GetUserName();
-            //userName = HttpContext.User.Identity.Name;
-            //var userId = HttpContext.User.Identity.GetUserId();
-            //var userIdInt = HttpContext.User.Identity.GetUserId<int>();
-            //var phone = HttpContext.User.Identity.FindFirstValue(ClaimTypes.MobilePhone);
-            //var role = HttpContext.User.Identity.FindFirstValue(ClaimTypes.Role);
+        //[HttpGet]
+        ////[Authorize(Roles = "Admin")]
+        //[AllowAnonymous]
+        //public virtual async Task<ActionResult<List<User>>> GetImages(CancellationToken cancellationToken)
+        //{
+        //    //var userName = HttpContext.User.Identity.GetUserName();
+        //    //userName = HttpContext.User.Identity.Name;
+        //    //var userId = HttpContext.User.Identity.GetUserId();
+        //    //var userIdInt = HttpContext.User.Identity.GetUserId<int>();
+        //    //var phone = HttpContext.User.Identity.FindFirstValue(ClaimTypes.MobilePhone);
+        //    //var role = HttpContext.User.Identity.FindFirstValue(ClaimTypes.Role);
 
-            var users = await userRepository.TableNoTracking.Select(x => new { x.Avatar, x.Id }).ToListAsync(cancellationToken);
-            return Ok(users);
-        }
+        //    var users = await userRepository.TableNoTracking.Select(x => new { x.Avatar, x.Id }).ToListAsync(cancellationToken);
+        //    return Ok(users);
+        //}
 
         [HttpGet("{id:int}")]
         public virtual async Task<ApiResult<User>> Get(int id, CancellationToken cancellationToken)
@@ -94,21 +94,22 @@ namespace MyApi.Controllers.v1
             return user;
         }
 
-        [HttpGet("{id:int}")]
-        public virtual async Task<ApiResult<string>> GetImage(int id, CancellationToken cancellationToken)
-        {
-            var user2 = await userManager.FindByIdAsync(id.ToString());
-            var role = await roleManager.FindByNameAsync("Admin");
+        //[HttpGet("{id:int}")]
+        //[ActionName("GetImage")]
+        //public virtual async Task<ApiResult<string>> Get(int id, CancellationToken cancellationToken)
+        //{
+        //    var user2 = await userManager.FindByIdAsync(id.ToString());
+        //    var role = await roleManager.FindByNameAsync("Admin");
 
-            var user = await userRepository.GetByIdAsync(cancellationToken, id);
-            if (user == null)
-                return NotFound();
+        //    var user = await userRepository.GetByIdAsync(cancellationToken, id);
+        //    if (user == null)
+        //        return NotFound();
 
-            await userManager.UpdateSecurityStampAsync(user);
-            //await userRepository.UpdateSecuirtyStampAsync(user, cancellationToken);
+        //    await userManager.UpdateSecurityStampAsync(user);
+        //    //await userRepository.UpdateSecuirtyStampAsync(user, cancellationToken);
 
-            return user.Avatar;
-        }
+        //    return user.Avatar;
+        //}
 
         /// <summary>
         /// This method generate JWT Token
