@@ -20,6 +20,8 @@ using System.Security.Claims;
 using Microsoft.AspNetCore.Identity;
 using Swashbuckle.AspNetCore.Filters;
 using Source.Entities.User;
+using System.Linq;
+//using System.Data.Entity;
 
 namespace MyApi.Controllers.v1
 {
@@ -59,6 +61,23 @@ namespace MyApi.Controllers.v1
             var users = await userRepository.TableNoTracking.ToListAsync(cancellationToken);
             return Ok(users);
         }
+
+        [HttpGet]
+        //[Authorize(Roles = "Admin")]
+        [AllowAnonymous]
+        public virtual async Task<ActionResult<List<User>>> GetImages(CancellationToken cancellationToken)
+        {
+            //var userName = HttpContext.User.Identity.GetUserName();
+            //userName = HttpContext.User.Identity.Name;
+            //var userId = HttpContext.User.Identity.GetUserId();
+            //var userIdInt = HttpContext.User.Identity.GetUserId<int>();
+            //var phone = HttpContext.User.Identity.FindFirstValue(ClaimTypes.MobilePhone);
+            //var role = HttpContext.User.Identity.FindFirstValue(ClaimTypes.Role);
+
+            var users = await userRepository.TableNoTracking.Select(x => new { x.Avatar, x.Id }).ToListAsync(cancellationToken);
+            return Ok(users);
+        }
+
         [HttpGet("{id:int}")]
         public virtual async Task<ApiResult<User>> Get(int id, CancellationToken cancellationToken)
         {
