@@ -19,6 +19,29 @@ namespace Data.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+            modelBuilder.Entity("Entities.AccountBank.AccountBank", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("AccountName");
+
+                    b.Property<string>("AccountNumber");
+
+                    b.Property<string>("BankName");
+
+                    b.Property<string>("CVV2");
+
+                    b.Property<string>("Exprestion");
+
+                    b.Property<string>("IBAN");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AccountBanks");
+                });
+
             modelBuilder.Entity("Entities.Category", b =>
                 {
                     b.Property<int>("Id")
@@ -87,6 +110,30 @@ namespace Data.Migrations
                     b.HasIndex("CategoryId");
 
                     b.ToTable("Posts");
+                });
+
+            modelBuilder.Entity("Entities.QR.QRCode", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasDefaultValueSql("NEWSEQUENTIALID()");
+
+                    b.Property<string>("Customer_Code")
+                        .IsRequired();
+
+                    b.Property<string>("Customer_Phone")
+                        .IsRequired();
+
+                    b.Property<DateTime>("Date_Dm");
+
+                    b.Property<string>("Invoice_Code")
+                        .IsRequired();
+
+                    b.Property<string>("Mechanical_Code");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("QRCodes");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -492,7 +539,11 @@ namespace Data.Migrations
 
                     b.Property<int>("AccessFailedCount");
 
+                    b.Property<int>("AccountBank_ID");
+
                     b.Property<int>("Age");
+
+                    b.Property<string>("Avatar");
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken();
@@ -528,7 +579,11 @@ namespace Data.Migrations
 
                     b.Property<bool>("PhoneNumberConfirmed");
 
+                    b.Property<string>("Salcust_Cu");
+
                     b.Property<int>("Salcust_Si");
+
+                    b.Property<string>("Salcust_Tp");
 
                     b.Property<string>("SecurityStamp");
 
@@ -539,6 +594,9 @@ namespace Data.Migrations
                         .HasMaxLength(100);
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AccountBank_ID")
+                        .IsUnique();
 
                     b.HasIndex("NormalizedEmail")
                         .HasName("EmailIndex");
@@ -715,6 +773,14 @@ namespace Data.Migrations
                     b.HasOne("Source.Entities.Sale.Product.ProductBase", "Product")
                         .WithMany()
                         .HasForeignKey("ProductId");
+                });
+
+            modelBuilder.Entity("Source.Entities.User.User", b =>
+                {
+                    b.HasOne("Entities.AccountBank.AccountBank", "AccountBank")
+                        .WithOne("User")
+                        .HasForeignKey("Source.Entities.User.User", "AccountBank_ID")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 #pragma warning restore 612, 618
         }

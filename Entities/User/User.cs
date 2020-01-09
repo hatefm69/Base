@@ -31,6 +31,7 @@ namespace Source.Entities.User
 
         public ICollection<Post> Posts { get; set; }
         public AccountBank AccountBank { get; set; }
+        public int AccountBank_ID { get; set; }
     }
 
     public class UserConfiguration : IEntityTypeConfiguration<User>
