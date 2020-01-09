@@ -1,4 +1,5 @@
 ﻿using Entities;
+using Entities.AccountBank;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -29,6 +30,7 @@ namespace Source.Entities.User
         public DateTimeOffset? LastLoginDate { get; set; }
 
         public ICollection<Post> Posts { get; set; }
+        public AccountBank AccountBank { get; set; }
     }
 
     public class UserConfiguration : IEntityTypeConfiguration<User>

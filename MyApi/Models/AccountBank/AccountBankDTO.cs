@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Source.Web.Models.User;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -8,6 +9,7 @@ namespace MyApi.Models.AccountBank
 {
     public class AccountBankDTO : BaseDto<AccountBankDTO, Entities.AccountBank.AccountBank>
     {
+        public UserDTO User { get; set; }
         public string AccountNumber { get; set; }
         public string AccountName { get; set; }
         /// <summary>
