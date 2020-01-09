@@ -160,6 +160,11 @@ namespace MyApi.Controllers.v1
                 Gender = userDto.Gender,
                 UserName = userDto.UserName,
                 Email = userDto.Email
+                ,
+                AccountBank = new Entities.AccountBank.AccountBank
+                {
+                    AccountName="test"
+                }
             };
             var result = await userManager.CreateAsync(user, userDto.Password);
 

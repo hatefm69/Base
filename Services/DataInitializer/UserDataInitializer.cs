@@ -24,7 +24,13 @@ namespace Services.DataInitializer
                     Email = "admin@site.com",
                     Age = 25,
                     FullName = "administrator",
-                    Gender = GenderType.Male
+                    Gender = GenderType.Male,
+                    
+                    AccountBank=new Entities.AccountBank.AccountBank
+                    {
+                        AccountName="test"
+                    }
+                   
                 });
             }
         }

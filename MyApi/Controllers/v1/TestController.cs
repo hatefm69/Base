@@ -143,9 +143,9 @@ namespace MyApi.Controllers.v1
         {
             return new UserDto
             {
-                FullName = "محمدجواد ابراهیمی",
+                FullName = "administrator",
                 Age = 25,
-                UserName = "mjebrahimi",
+                UserName = "admin",
                 Email = "admin@site.com",
                 Gender = GenderType.Male,
                 Password = "1234567"
@@ -159,9 +159,9 @@ namespace MyApi.Controllers.v1
         {
             return new UserDto
             {
-                FullName = "محمدجواد ابراهیمی",
+                FullName = "administrator",
                 Age = 25,
-                UserName = "mjebrahimi",
+                UserName = "admin",
                 Email = "admin@site.com",
                 Gender = GenderType.Male,
                 Password = "1234567"
