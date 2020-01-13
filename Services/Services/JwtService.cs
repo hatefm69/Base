@@ -64,7 +64,7 @@ namespace Services
 
                 //string encryptedJwt = tokenHandler.WriteToken(securityToken);
 
-                return new AccessToken(securityToken, tokenHandler);
+                return new AccessToken(securityToken);
             }
             catch(Exception ex)
             {
