@@ -33,7 +33,7 @@ namespace MyApi.Controllers.v1
         [DefaultValue("Seattle")]
         public string City { get; set; }
 
-        [JsonProperty("promo-code")]
+        [JsonProperty("promo_code")]
         public string Code { get; set; }
 
         [JsonIgnore]
