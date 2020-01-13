@@ -12,7 +12,9 @@ namespace Source.Entities.Sale.Product
     {
         public string  Product_Name{ get; set; }
         public string Product_Code { get; set; }
+        public virtual int Unit_Id { get; set; }
         public virtual ProductUnit Unit { get; set; }
+
     }
     public class ProductBaseConfiguration : IEntityTypeConfiguration<ProductBase>
     {
@@ -22,6 +24,7 @@ namespace Source.Entities.Sale.Product
                     .IsRequired();
             builder.Property(t => t.Product_Name)
                 .IsRequired();
+            builder.HasOne<ProductUnit>(z => z.Unit).WithMany(x => x.ProductBases).HasForeignKey(s => s.Unit_Id);
         }
     }
 }

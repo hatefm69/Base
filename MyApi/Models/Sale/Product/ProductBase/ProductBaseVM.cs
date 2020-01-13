@@ -14,6 +14,6 @@ namespace Source.Web.Models.Sale.Product
         public string  Product_Name{ get; set; }
         public string Product_Code { get; set; }
         public ProductUnitVM Unit { get; set; }
+        public virtual int Unit_Id { get; set; }
     }
-
 }

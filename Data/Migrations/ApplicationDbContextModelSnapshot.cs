@@ -432,11 +432,11 @@ namespace Data.Migrations
                     b.Property<string>("Product_Name")
                         .IsRequired();
 
-                    b.Property<int?>("UnitId");
+                    b.Property<int>("Unit_Id");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UnitId");
+                    b.HasIndex("Unit_Id");
 
                     b.ToTable("ProductBases");
                 });
@@ -539,7 +539,7 @@ namespace Data.Migrations
 
                     b.Property<int>("AccessFailedCount");
 
-                    b.Property<int>("AccountBank_ID");
+                    b.Property<int?>("AccountBank_ID");
 
                     b.Property<int>("Age");
 
@@ -596,7 +596,8 @@ namespace Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AccountBank_ID")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[AccountBank_ID] IS NOT NULL");
 
                     b.HasIndex("NormalizedEmail")
                         .HasName("EmailIndex");
@@ -764,8 +765,9 @@ namespace Data.Migrations
             modelBuilder.Entity("Source.Entities.Sale.Product.ProductBase", b =>
                 {
                     b.HasOne("Source.Entities.Sale.Product.ProductUnit", "Unit")
-                        .WithMany()
-                        .HasForeignKey("UnitId");
+                        .WithMany("ProductBases")
+                        .HasForeignKey("Unit_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Source.Entities.Sale.Product.ProductBundle", b =>
@@ -779,8 +781,7 @@ namespace Data.Migrations
                 {
                     b.HasOne("Entities.AccountBank.AccountBank", "AccountBank")
                         .WithOne("User")
-                        .HasForeignKey("Source.Entities.User.User", "AccountBank_ID")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .HasForeignKey("Source.Entities.User.User", "AccountBank_ID");
                 });
 #pragma warning restore 612, 618
         }
