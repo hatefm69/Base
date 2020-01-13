@@ -116,6 +116,7 @@ namespace WebFramework.Configuration
                 options.TokenValidationParameters = validationParameters;
                 options.Events = new JwtBearerEvents
                 {
+                    /*
                     OnAuthenticationFailed = context =>
                     {
                         //var logger = context.HttpContext.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger(nameof(JwtBearerEvents));
@@ -125,36 +126,38 @@ namespace WebFramework.Configuration
                             throw new AppException(ApiResultStatusCode.UnAuthorized, "Authentication failed.", HttpStatusCode.Unauthorized, context.Exception, null);
 
                         return Task.CompletedTask;
-                    },
-                    OnTokenValidated = async context =>
-                    {
-                        var signInManager = context.HttpContext.RequestServices.GetRequiredService<SignInManager<User>>();
-                        var userRepository = context.HttpContext.RequestServices.GetRequiredService<IUserRepository>();
+                    },*/
 
-                        var claimsIdentity = context.Principal.Identity as ClaimsIdentity;
-                        if (claimsIdentity.Claims?.Any() != true)
-                            context.Fail("This token has no claims.");
+                    //OnTokenValidated = async context =>
+                    //{
+                    //    var signInManager = context.HttpContext.RequestServices.GetRequiredService<SignInManager<User>>();
+                    //    var userRepository = context.HttpContext.RequestServices.GetRequiredService<IUserRepository>();
 
-                        var securityStamp = claimsIdentity.FindFirstValue(new ClaimsIdentityOptions().SecurityStampClaimType);
-                        if (!securityStamp.HasValue())
-                            context.Fail("This token has no secuirty stamp");
+                    //    var claimsIdentity = context.Principal.Identity as ClaimsIdentity;
+                    //    if (claimsIdentity.Claims?.Any() != true)
+                    //        context.Fail("This token has no claims.");
 
-                        //Find user and token from database and perform your custom validation
-                        var userId = claimsIdentity.GetUserId<int>();
-                        var user = await userRepository.GetByIdAsync(context.HttpContext.RequestAborted, userId);
+                    //    var securityStamp = claimsIdentity.FindFirstValue(new ClaimsIdentityOptions().SecurityStampClaimType);
+                    //    if (!securityStamp.HasValue())
+                    //        context.Fail("This token has no secuirty stamp");
 
-                        //if (user.SecurityStamp != Guid.Parse(securityStamp))
-                        //    context.Fail("Token secuirty stamp is not valid.");
+                    //    //Find user and token from database and perform your custom validation
+                    //    var userId = claimsIdentity.GetUserId<int>();
+                    //    var user = await userRepository.GetByIdAsync(context.HttpContext.RequestAborted, userId);
 
-                        var validatedUser = await signInManager.ValidateSecurityStampAsync(context.Principal);
-                        if (validatedUser == null)
-                            context.Fail("Token secuirty stamp is not valid.");
+                    //    //if (user.SecurityStamp != Guid.Parse(securityStamp))
+                    //    //    context.Fail("Token secuirty stamp is not valid.");
 
-                        if (!user.IsActive)
-                            context.Fail("User is not active.");
+                    //    var validatedUser = await signInManager.ValidateSecurityStampAsync(context.Principal);
+                    //    if (validatedUser == null)
+                    //        context.Fail("Token secuirty stamp is not valid.");
 
-                        await userRepository.UpdateLastLoginDateAsync(user, context.HttpContext.RequestAborted);
-                    },
+                    //    if (!user.IsActive)
+                    //        context.Fail("User is not active.");
+
+                    //    await userRepository.UpdateLastLoginDateAsync(user, context.HttpContext.RequestAborted);
+                    //}
+                    /*,
                     OnChallenge = context =>
                     {
                         //var logger = context.HttpContext.RequestServices.GetRequiredService<ILoggerFactory>().CreateLogger(nameof(JwtBearerEvents));
@@ -166,6 +169,7 @@ namespace WebFramework.Configuration
 
                         //return Task.CompletedTask;
                     }
+                    */
                 };
             });
         }

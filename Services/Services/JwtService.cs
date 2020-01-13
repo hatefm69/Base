@@ -33,12 +33,12 @@ namespace Services
                 var secretKey = Encoding.UTF8.GetBytes(_siteSetting.JwtSettings.SecretKey); // longer that 16 character
                 var signingCredentials = new SigningCredentials(new SymmetricSecurityKey(secretKey), SecurityAlgorithms.HmacSha256Signature);
 
-                //var encryptionkey = Encoding.UTF8.GetBytes(_siteSetting.JwtSettings.Encryptkey); //must be 16 character
-                //var encryptingCredentials = new EncryptingCredentials(new SymmetricSecurityKey(encryptionkey), SecurityAlgorithms.Aes128KW, SecurityAlgorithms.Aes128CbcHmacSha256);
+                var encryptionkey = Encoding.UTF8.GetBytes(_siteSetting.JwtSettings.Encryptkey); //must be 16 character
+                var encryptingCredentials = new EncryptingCredentials(new SymmetricSecurityKey(encryptionkey), SecurityAlgorithms.Aes128KW, SecurityAlgorithms.Aes128CbcHmacSha256);
 
-                var certificate = new X509Certificate2("c:\\aaaa.cer"/*, "P@ssw0rd"*/);
+                //var certificate = new X509Certificate2("c:\\aaaa.cer"/*, "P@ssw0rd"*/);
 
-                var encryptingCredentials = new X509EncryptingCredentials(certificate);
+                //var encryptingCredentials = new X509EncryptingCredentials(certificate);
 
                 var claims = await _getClaimsAsync(user);
 
@@ -64,7 +64,7 @@ namespace Services
 
                 //string encryptedJwt = tokenHandler.WriteToken(securityToken);
 
-                return new AccessToken(securityToken);
+                return new AccessToken(securityToken, tokenHandler);
             }
             catch(Exception ex)
             {
@@ -81,7 +81,7 @@ namespace Services
 
         private async Task<IEnumerable<Claim>> _getClaimsAsync(User user)
         {
-            var result = await signInManager.ClaimsFactory.CreateAsync(user);
+           // var result = await signInManager.ClaimsFactory.CreateAsync(user);
             //add custom claims
             //var list = new List<Claim>(result.Claims);
             //list.Add(new Claim(ClaimTypes.MobilePhone, "09123456987"));

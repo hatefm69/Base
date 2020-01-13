@@ -71,11 +71,15 @@ namespace WebFramework.Swagger
                 options.AddSecurityDefinition("Bearer", new OAuth2Scheme
                 {
                     Flow = "password",
+#if DEBUG
+                                     TokenUrl = "https://localhost:44339/api/v1/users/Token",
+#else
                     TokenUrl = "http://qc.dinavision.org/api/v1/users/Token",
+#endif
                 });
-                #endregion
+#endregion
 
-                #region Versioning
+#region Versioning
                 // Remove version parameter from all Operations
                 options.OperationFilter<RemoveVersionParameters>();
 
@@ -93,11 +97,11 @@ namespace WebFramework.Swagger
 
                     return versions.Any(v => $"v{v.ToString()}" == docName);
                 });
-                #endregion
+#endregion
 
                 //If use FluentValidation then must be use this package to show validation in swagger (MicroElements.Swashbuckle.FluentValidation)
                 //options.AddFluentValidationRules();
-                #endregion
+#endregion
             });
         }
 
@@ -114,7 +118,7 @@ namespace WebFramework.Swagger
             //Swagger middleware for generate UI from swagger.json
             app.UseSwaggerUI(options =>
             {
-                #region Customizing
+#region Customizing
                 //// Display
                 //options.DefaultModelExpandDepth(2);
                 //options.DefaultModelRendering(ModelRendering.Model);
@@ -136,8 +140,7 @@ namespace WebFramework.Swagger
                 //options.InjectStylesheet("/ext/custom-stylesheet.css");
                 //options.InjectJavascript("/ext/custom-javascript.js");
                 //options.RoutePrefix = "api-docs";
-                #endregion
-
+#endregion
                 options.SwaggerEndpoint("/swagger/v1/swagger.json", "V1 Docs");
                 options.SwaggerEndpoint("/swagger/v2/swagger.json", "V2 Docs");
             });

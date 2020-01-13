@@ -53,7 +53,6 @@ namespace MyApi
         {
             services.Configure<SiteSettings>(Configuration.GetSection(nameof(SiteSettings)));
 
-
             services.AddDbContext(Configuration);
 
             services.AddCustomIdentity(_siteSetting.IdentitySettings);

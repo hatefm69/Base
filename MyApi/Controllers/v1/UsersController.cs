@@ -48,7 +48,6 @@ namespace MyApi.Controllers.v1
 
         [HttpGet]
         //[Authorize(Roles = "Admin")]
-        [AllowAnonymous]
         public virtual async Task<ActionResult<List<User>>> Get(CancellationToken cancellationToken)
         {
             //var userName = HttpContext.User.Identity.GetUserName();
@@ -163,7 +162,7 @@ namespace MyApi.Controllers.v1
                 ,
                 AccountBank = new Entities.AccountBank.AccountBank
                 {
-                    AccountName="test"
+                    AccountName = "test"
                 }
             };
             var result = await userManager.CreateAsync(user, userDto.Password);
