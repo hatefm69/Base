@@ -77,6 +77,8 @@ namespace Data.Migrations
 
                     b.Property<decimal>("Debit");
 
+                    b.Property<string>("Description");
+
                     b.Property<int>("User_Id");
 
                     b.HasKey("Id");
@@ -260,22 +262,22 @@ namespace Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int?>("BranchId");
+                    b.Property<int>("Branch_Id");
 
-                    b.Property<int?>("ContactTypeId");
+                    b.Property<int>("ContactType_Id");
 
-                    b.Property<int?>("UserId");
+                    b.Property<int>("User_Id");
 
                     b.Property<string>("Value")
                         .IsRequired();
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BranchId");
+                    b.HasIndex("Branch_Id");
 
-                    b.HasIndex("ContactTypeId");
+                    b.HasIndex("ContactType_Id");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("User_Id");
 
                     b.ToTable("Contacts");
                 });
@@ -300,10 +302,20 @@ namespace Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+                    b.Property<int>("Invoice_Id");
+
+                    b.Property<int>("PreInvoice_Id");
+
                     b.Property<string>("Value")
                         .IsRequired();
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Invoice_Id")
+                        .IsUnique();
+
+                    b.HasIndex("PreInvoice_Id")
+                        .IsUnique();
 
                     b.ToTable("StateSales");
                 });
@@ -328,7 +340,7 @@ namespace Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int?>("BranchId");
+                    b.Property<int>("Branch_Id");
 
                     b.Property<DateTime>("Date_Dm");
 
@@ -338,19 +350,15 @@ namespace Data.Migrations
 
                     b.Property<int>("PreInvoice_Id");
 
-                    b.Property<int?>("StateId");
-
                     b.Property<Guid>("UniqeCode");
 
-                    b.Property<int?>("UserId");
+                    b.Property<int>("User_Id");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BranchId");
+                    b.HasIndex("Branch_Id");
 
-                    b.HasIndex("StateId");
-
-                    b.HasIndex("UserId");
+                    b.HasIndex("User_Id");
 
                     b.ToTable("Invoices");
                 });
@@ -361,7 +369,7 @@ namespace Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int?>("BranchId");
+                    b.Property<int>("Branch_Id");
 
                     b.Property<DateTime>("Date_Dm");
 
@@ -371,20 +379,16 @@ namespace Data.Migrations
 
                     b.Property<int>("Invoice_Id");
 
-                    b.Property<int?>("StateId");
-
-                    b.Property<int?>("UserId");
+                    b.Property<int>("User_Id");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("BranchId");
+                    b.HasIndex("Branch_Id");
 
                     b.HasIndex("Invoice_Id")
                         .IsUnique();
 
-                    b.HasIndex("StateId");
-
-                    b.HasIndex("UserId");
+                    b.HasIndex("User_Id");
 
                     b.ToTable("PreInvoices");
                 });
@@ -395,27 +399,27 @@ namespace Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int?>("InvoiceId");
+                    b.Property<int>("InvoiceId");
 
-                    b.Property<int?>("PreInvoiceId");
+                    b.Property<int>("PreinvoiceId");
 
-                    b.Property<int?>("ProductBaseId");
+                    b.Property<int>("ProductBase_Id");
 
                     b.Property<decimal>("Product_Price");
 
                     b.Property<int>("Product_QTY");
 
-                    b.Property<int?>("Product_StateId");
+                    b.Property<int>("Product_State_Id");
 
                     b.HasKey("Id");
 
                     b.HasIndex("InvoiceId");
 
-                    b.HasIndex("PreInvoiceId");
+                    b.HasIndex("PreinvoiceId");
 
-                    b.HasIndex("ProductBaseId");
+                    b.HasIndex("ProductBase_Id");
 
-                    b.HasIndex("Product_StateId");
+                    b.HasIndex("Product_State_Id");
 
                     b.ToTable("Products");
                 });
@@ -698,70 +702,86 @@ namespace Data.Migrations
             modelBuilder.Entity("Source.Entities.Contact.Contact", b =>
                 {
                     b.HasOne("Source.Entities.Sale.Branch.Branch", "Branch")
-                        .WithMany("Contact")
-                        .HasForeignKey("BranchId");
+                        .WithMany("Contacts")
+                        .HasForeignKey("Branch_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.Contact.ContactType", "ContactType")
-                        .WithMany()
-                        .HasForeignKey("ContactTypeId");
+                        .WithMany("Contacts")
+                        .HasForeignKey("ContactType_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.User.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId");
+                        .WithMany("Contacts")
+                        .HasForeignKey("User_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("Source.Entities.Sale.BaseSale.StateSale", b =>
+                {
+                    b.HasOne("Source.Entities.Sale.Invoice.Invoice", "Invoice")
+                        .WithOne("State")
+                        .HasForeignKey("Source.Entities.Sale.BaseSale.StateSale", "Invoice_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Source.Entities.Sale.PreInvoice.PreInvoice", "PreInvoice")
+                        .WithOne("State")
+                        .HasForeignKey("Source.Entities.Sale.BaseSale.StateSale", "PreInvoice_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Source.Entities.Sale.Invoice.Invoice", b =>
                 {
                     b.HasOne("Source.Entities.Sale.Branch.Branch", "Branch")
-                        .WithMany()
-                        .HasForeignKey("BranchId");
-
-                    b.HasOne("Source.Entities.Sale.BaseSale.StateSale", "State")
-                        .WithMany()
-                        .HasForeignKey("StateId");
+                        .WithMany("Invoices")
+                        .HasForeignKey("Branch_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.User.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId");
+                        .WithMany("Invoices")
+                        .HasForeignKey("User_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Source.Entities.Sale.PreInvoice.PreInvoice", b =>
                 {
                     b.HasOne("Source.Entities.Sale.Branch.Branch", "Branch")
-                        .WithMany()
-                        .HasForeignKey("BranchId");
+                        .WithMany("PreInvoices")
+                        .HasForeignKey("Branch_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.Sale.Invoice.Invoice", "Invoice")
                         .WithOne("PreInvoice")
                         .HasForeignKey("Source.Entities.Sale.PreInvoice.PreInvoice", "Invoice_Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Source.Entities.Sale.BaseSale.StateSale", "State")
-                        .WithMany()
-                        .HasForeignKey("StateId");
-
                     b.HasOne("Source.Entities.User.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId");
+                        .WithMany("PreInvoices")
+                        .HasForeignKey("User_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Source.Entities.Sale.Product.Product", b =>
                 {
-                    b.HasOne("Source.Entities.Sale.Invoice.Invoice")
+                    b.HasOne("Source.Entities.Sale.Invoice.Invoice", "Invoice")
                         .WithMany("Products")
-                        .HasForeignKey("InvoiceId");
+                        .HasForeignKey("InvoiceId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
-                    b.HasOne("Source.Entities.Sale.PreInvoice.PreInvoice")
-                        .WithMany("Product")
-                        .HasForeignKey("PreInvoiceId");
+                    b.HasOne("Source.Entities.Sale.PreInvoice.PreInvoice", "PreInvoice")
+                        .WithMany("Products")
+                        .HasForeignKey("PreinvoiceId")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.Sale.Product.ProductBase", "ProductBase")
-                        .WithMany()
-                        .HasForeignKey("ProductBaseId");
+                        .WithMany("Products")
+                        .HasForeignKey("ProductBase_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.Sale.Product.StateProduct", "Product_State")
-                        .WithMany()
-                        .HasForeignKey("Product_StateId");
+                        .WithMany("Products")
+                        .HasForeignKey("Product_State_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Source.Entities.Sale.Product.ProductBase", b =>

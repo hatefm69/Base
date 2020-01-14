@@ -144,19 +144,6 @@ namespace Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "StateSales",
-                columns: table => new
-                {
-                    Id = table.Column<int>(nullable: false)
-                        .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
-                    Value = table.Column<string>(nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_StateSales", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "AspNetUsers",
                 columns: table => new
                 {
@@ -331,6 +318,7 @@ namespace Data.Migrations
                 {
                     Id = table.Column<int>(nullable: false)
                         .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
+                    Description = table.Column<string>(nullable: true),
                     DateDs = table.Column<string>(nullable: false),
                     DateDm = table.Column<string>(nullable: false),
                     Credit = table.Column<decimal>(nullable: false),
@@ -354,29 +342,29 @@ namespace Data.Migrations
                 {
                     Id = table.Column<int>(nullable: false)
                         .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
-                    ContactTypeId = table.Column<int>(nullable: true),
+                    ContactType_Id = table.Column<int>(nullable: false),
                     Value = table.Column<string>(nullable: false),
-                    UserId = table.Column<int>(nullable: true),
-                    BranchId = table.Column<int>(nullable: true)
+                    User_Id = table.Column<int>(nullable: false),
+                    Branch_Id = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Contacts", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Contacts_Branches_BranchId",
-                        column: x => x.BranchId,
+                        name: "FK_Contacts_Branches_Branch_Id",
+                        column: x => x.Branch_Id,
                         principalTable: "Branches",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_Contacts_ContactTypes_ContactTypeId",
-                        column: x => x.ContactTypeId,
+                        name: "FK_Contacts_ContactTypes_ContactType_Id",
+                        column: x => x.ContactType_Id,
                         principalTable: "ContactTypes",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_Contacts_AspNetUsers_UserId",
-                        column: x => x.UserId,
+                        name: "FK_Contacts_AspNetUsers_User_Id",
+                        column: x => x.User_Id,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
@@ -388,33 +376,26 @@ namespace Data.Migrations
                 {
                     Id = table.Column<int>(nullable: false)
                         .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
-                    StateId = table.Column<int>(nullable: true),
                     Invoice_Code = table.Column<int>(nullable: false),
-                    UserId = table.Column<int>(nullable: true),
                     Date_Dm = table.Column<DateTime>(nullable: false),
                     Date_Ds = table.Column<string>(nullable: true),
-                    BranchId = table.Column<int>(nullable: true),
                     PreInvoice_Id = table.Column<int>(nullable: false),
-                    UniqeCode = table.Column<Guid>(nullable: false)
+                    UniqeCode = table.Column<Guid>(nullable: false),
+                    Branch_Id = table.Column<int>(nullable: false),
+                    User_Id = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Invoices", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Invoices_Branches_BranchId",
-                        column: x => x.BranchId,
+                        name: "FK_Invoices_Branches_Branch_Id",
+                        column: x => x.Branch_Id,
                         principalTable: "Branches",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_Invoices_StateSales_StateId",
-                        column: x => x.StateId,
-                        principalTable: "StateSales",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Invoices_AspNetUsers_UserId",
-                        column: x => x.UserId,
+                        name: "FK_Invoices_AspNetUsers_User_Id",
+                        column: x => x.User_Id,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
@@ -506,20 +487,19 @@ namespace Data.Migrations
                 {
                     Id = table.Column<int>(nullable: false)
                         .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
-                    StateId = table.Column<int>(nullable: true),
                     Invoice_Code = table.Column<int>(nullable: false),
-                    UserId = table.Column<int>(nullable: true),
                     Date_Dm = table.Column<DateTime>(nullable: false),
                     Date_Ds = table.Column<string>(nullable: true),
-                    BranchId = table.Column<int>(nullable: true),
+                    User_Id = table.Column<int>(nullable: false),
+                    Branch_Id = table.Column<int>(nullable: false),
                     Invoice_Id = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_PreInvoices", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_PreInvoices_Branches_BranchId",
-                        column: x => x.BranchId,
+                        name: "FK_PreInvoices_Branches_Branch_Id",
+                        column: x => x.Branch_Id,
                         principalTable: "Branches",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
@@ -530,14 +510,8 @@ namespace Data.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_PreInvoices_StateSales_StateId",
-                        column: x => x.StateId,
-                        principalTable: "StateSales",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_PreInvoices_AspNetUsers_UserId",
-                        column: x => x.UserId,
+                        name: "FK_PreInvoices_AspNetUsers_User_Id",
+                        column: x => x.User_Id,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
@@ -549,12 +523,12 @@ namespace Data.Migrations
                 {
                     Id = table.Column<int>(nullable: false)
                         .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
-                    ProductBaseId = table.Column<int>(nullable: true),
                     Product_QTY = table.Column<int>(nullable: false),
-                    Product_StateId = table.Column<int>(nullable: true),
                     Product_Price = table.Column<decimal>(nullable: false),
-                    InvoiceId = table.Column<int>(nullable: true),
-                    PreInvoiceId = table.Column<int>(nullable: true)
+                    ProductBase_Id = table.Column<int>(nullable: false),
+                    Product_State_Id = table.Column<int>(nullable: false),
+                    PreinvoiceId = table.Column<int>(nullable: false),
+                    InvoiceId = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
@@ -566,21 +540,48 @@ namespace Data.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_Products_PreInvoices_PreInvoiceId",
-                        column: x => x.PreInvoiceId,
+                        name: "FK_Products_PreInvoices_PreinvoiceId",
+                        column: x => x.PreinvoiceId,
                         principalTable: "PreInvoices",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_Products_ProductBases_ProductBaseId",
-                        column: x => x.ProductBaseId,
+                        name: "FK_Products_ProductBases_ProductBase_Id",
+                        column: x => x.ProductBase_Id,
                         principalTable: "ProductBases",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_Products_StateProducts_Product_StateId",
-                        column: x => x.Product_StateId,
+                        name: "FK_Products_StateProducts_Product_State_Id",
+                        column: x => x.Product_State_Id,
                         principalTable: "StateProducts",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "StateSales",
+                columns: table => new
+                {
+                    Id = table.Column<int>(nullable: false)
+                        .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
+                    Value = table.Column<string>(nullable: false),
+                    Invoice_Id = table.Column<int>(nullable: false),
+                    PreInvoice_Id = table.Column<int>(nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_StateSales", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_StateSales_Invoices_Invoice_Id",
+                        column: x => x.Invoice_Id,
+                        principalTable: "Invoices",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_StateSales_PreInvoices_PreInvoice_Id",
+                        column: x => x.PreInvoice_Id,
+                        principalTable: "PreInvoices",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                 });
@@ -652,34 +653,29 @@ namespace Data.Migrations
                 column: "ProductId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Contacts_BranchId",
+                name: "IX_Contacts_Branch_Id",
                 table: "Contacts",
-                column: "BranchId");
+                column: "Branch_Id");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Contacts_ContactTypeId",
+                name: "IX_Contacts_ContactType_Id",
                 table: "Contacts",
-                column: "ContactTypeId");
+                column: "ContactType_Id");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Contacts_UserId",
+                name: "IX_Contacts_User_Id",
                 table: "Contacts",
-                column: "UserId");
+                column: "User_Id");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Invoices_BranchId",
+                name: "IX_Invoices_Branch_Id",
                 table: "Invoices",
-                column: "BranchId");
+                column: "Branch_Id");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Invoices_StateId",
+                name: "IX_Invoices_User_Id",
                 table: "Invoices",
-                column: "StateId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Invoices_UserId",
-                table: "Invoices",
-                column: "UserId");
+                column: "User_Id");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Posts_AuthorId",
@@ -692,9 +688,9 @@ namespace Data.Migrations
                 column: "CategoryId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_PreInvoices_BranchId",
+                name: "IX_PreInvoices_Branch_Id",
                 table: "PreInvoices",
-                column: "BranchId");
+                column: "Branch_Id");
 
             migrationBuilder.CreateIndex(
                 name: "IX_PreInvoices_Invoice_Id",
@@ -703,14 +699,9 @@ namespace Data.Migrations
                 unique: true);
 
             migrationBuilder.CreateIndex(
-                name: "IX_PreInvoices_StateId",
+                name: "IX_PreInvoices_User_Id",
                 table: "PreInvoices",
-                column: "StateId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_PreInvoices_UserId",
-                table: "PreInvoices",
-                column: "UserId");
+                column: "User_Id");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ProductBases_Unit_Id",
@@ -728,19 +719,31 @@ namespace Data.Migrations
                 column: "InvoiceId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Products_PreInvoiceId",
+                name: "IX_Products_PreinvoiceId",
                 table: "Products",
-                column: "PreInvoiceId");
+                column: "PreinvoiceId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Products_ProductBaseId",
+                name: "IX_Products_ProductBase_Id",
                 table: "Products",
-                column: "ProductBaseId");
+                column: "ProductBase_Id");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Products_Product_StateId",
+                name: "IX_Products_Product_State_Id",
                 table: "Products",
-                column: "Product_StateId");
+                column: "Product_State_Id");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_StateSales_Invoice_Id",
+                table: "StateSales",
+                column: "Invoice_Id",
+                unique: true);
+
+            migrationBuilder.CreateIndex(
+                name: "IX_StateSales_PreInvoice_Id",
+                table: "StateSales",
+                column: "PreInvoice_Id",
+                unique: true);
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)
@@ -782,6 +785,9 @@ namespace Data.Migrations
                 name: "QRCodes");
 
             migrationBuilder.DropTable(
+                name: "StateSales");
+
+            migrationBuilder.DropTable(
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
@@ -794,25 +800,22 @@ namespace Data.Migrations
                 name: "Categories");
 
             migrationBuilder.DropTable(
-                name: "PreInvoices");
-
-            migrationBuilder.DropTable(
                 name: "ProductBases");
 
             migrationBuilder.DropTable(
                 name: "StateProducts");
 
             migrationBuilder.DropTable(
-                name: "Invoices");
+                name: "PreInvoices");
 
             migrationBuilder.DropTable(
                 name: "ProductUnits");
 
             migrationBuilder.DropTable(
-                name: "Branches");
+                name: "Invoices");
 
             migrationBuilder.DropTable(
-                name: "StateSales");
+                name: "Branches");
 
             migrationBuilder.DropTable(
                 name: "AspNetUsers");

@@ -18,7 +18,7 @@ namespace Source.Entities.Sale.PreInvoice
         public virtual User.User User { get; set; }
         public int Branch_Id { get; set; }
         public virtual Branch.Branch Branch { get; set; }
-        public object Invoice_Id { get; set; }
+        public int Invoice_Id { get; set; }
         public virtual Invoice.Invoice Invoice{ get; set; }
         public virtual StateSale State { get; set; }
         public IEnumerable<Product.Product> Products { get; set; }
