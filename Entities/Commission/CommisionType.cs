@@ -21,6 +21,7 @@ namespace Source.Entities.Commission
         public void Configure(EntityTypeBuilder<CommisionType> builder)
         {
             builder.Property(t => t.Value).IsRequired();
+            builder.HasMany(x => x.Commissions).WithOne(z => z.CommissionType).HasForeignKey(c => c.CommissionType_Id);
         }
     }
 }

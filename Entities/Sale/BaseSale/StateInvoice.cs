@@ -13,10 +13,8 @@ namespace Source.Entities.Sale.BaseSale
         //Seen,
         //NotSeen
         public string Value { get; set; }
-        public int Invoice_Id { get; set; }
-        public virtual Source.Entities.Sale.Invoice.Invoice Invoice { get; set; }
-        public int PreInvoice_Id { get; set; }
-        public virtual Source.Entities.Sale.PreInvoice.PreInvoice PreInvoice { get; set; }
+        public virtual ICollection<Source.Entities.Sale.Invoice.Invoice> Invoices { get; set; }
+        public virtual ICollection<Source.Entities.Sale.PreInvoice.PreInvoice> PreInvoices { get; set; }
     }
     public class StateSaleConfiguration : IEntityTypeConfiguration<StateSale>
     {
@@ -25,8 +23,10 @@ namespace Source.Entities.Sale.BaseSale
             builder.Property(t => t.Value)
             .IsRequired();
 
+            builder.HasMany(x => x.Invoices).WithOne(z => z.State).HasForeignKey(z => z.State_Id);
+            builder.HasMany(x => x.PreInvoices).WithOne(z => z.State).HasForeignKey(z => z.State_Id);
 
-        
+
 
         }
     }

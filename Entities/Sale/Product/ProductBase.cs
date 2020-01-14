@@ -15,7 +15,8 @@ namespace Source.Entities.Sale.Product
         public virtual int Unit_Id { get; set; }
         public virtual ProductUnit Unit { get; set; }
         public ICollection<Product> Products { get; set; }
-
+        public Commission.Commission Commission { get; set; }
+        public int Commission_Id { get; set; }
     }
     public class ProductBaseConfiguration : IEntityTypeConfiguration<ProductBase>
     {
@@ -26,6 +27,7 @@ namespace Source.Entities.Sale.Product
             builder.Property(t => t.Product_Name)
                 .IsRequired();
             builder.HasOne<ProductUnit>(z => z.Unit).WithMany(x => x.ProductBases).HasForeignKey(s => s.Unit_Id);
+            builder.HasOne(x => x.Commission).WithOne(z => z.Product).HasForeignKey<ProductBase>(c => c.Commission_Id);
         }
     }
 }

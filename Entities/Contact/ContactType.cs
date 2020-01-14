@@ -18,6 +18,8 @@ namespace Source.Entities.Contact
         public void Configure(EntityTypeBuilder<ContactType> builder)
         {
             builder.Property(z => z.Value).IsRequired();
+
+            builder.HasMany(z => z.Contacts).WithOne(z => z.ContactType).HasForeignKey(z => z.ContactType_Id);
         }
     }
 }

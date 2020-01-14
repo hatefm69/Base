@@ -17,7 +17,7 @@ namespace Source.Entities.User
         {
             IsActive = true;
         }
-        
+
         [Required]
         [StringLength(100)]
         public string FullName { get; set; }
@@ -31,7 +31,7 @@ namespace Source.Entities.User
         public DateTimeOffset? LastLoginDate { get; set; }
 
         public ICollection<Post> Posts { get; set; }
-        public  AccountBank? AccountBank { get; set; }
+        public AccountBank? AccountBank { get; set; }
         public int? AccountBank_ID { get; set; }
         public virtual ICollection<CommisionTransaction> CommisionTransactions { get; set; }
         public virtual ICollection<Source.Entities.Contact.Contact> Contacts { get; set; }
@@ -45,6 +45,14 @@ namespace Source.Entities.User
         public void Configure(EntityTypeBuilder<User> builder)
         {
             builder.Property(p => p.UserName).IsRequired().HasMaxLength(100);
+
+            builder.HasOne(z => z.AccountBank).WithOne(z => z.User).HasForeignKey<AccountBank>(z => z.User_Id);
+
+            builder.HasMany(z => z.CommisionTransactions).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
+            builder.HasMany(z => z.Contacts).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
+            builder.HasMany(z => z.Invoices).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
+            builder.HasMany(z => z.PreInvoices).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
+            builder.HasMany(z => z.CommisionTransactions).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
         }
     }
 

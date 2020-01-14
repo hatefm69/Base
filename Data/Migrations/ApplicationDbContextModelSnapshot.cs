@@ -37,6 +37,8 @@ namespace Data.Migrations
 
                     b.Property<string>("IBAN");
 
+                    b.Property<int>("User_Id");
+
                     b.HasKey("Id");
 
                     b.ToTable("AccountBanks");

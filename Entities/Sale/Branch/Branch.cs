@@ -21,6 +21,11 @@ namespace Source.Entities.Sale.Branch
         {
             builder.Property(t => t.Branch_Name)
                     .IsRequired();
+
+            builder.HasMany(z => z.Contacts).WithOne(z => z.Branch).HasForeignKey(z => z.Branch_Id);
+            builder.HasMany(z => z.Invoices).WithOne(z => z.Branch).HasForeignKey(z => z.Branch_Id);
+            builder.HasMany(z => z.PreInvoices).WithOne(z => z.Branch).HasForeignKey(z => z.Branch_Id);
+
         }
     }
 }

@@ -10,6 +10,8 @@ namespace Entities.AccountBank
     public class AccountBank : BaseEntity
     {
         public Source.Entities.User.User User { get; set; }
+        public int User_Id { get; set; }
+
         public string AccountNumber { get; set; }
         public string AccountName { get; set; }
         /// <summary>

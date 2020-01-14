@@ -20,6 +20,7 @@ namespace Source.Entities.Sale.PreInvoice
         public virtual Branch.Branch Branch { get; set; }
         public int Invoice_Id { get; set; }
         public virtual Invoice.Invoice Invoice{ get; set; }
+        public int State_Id { get; set; }
         public virtual StateSale State { get; set; }
         public IEnumerable<Product.Product> Products { get; set; }
     }
@@ -29,7 +30,7 @@ namespace Source.Entities.Sale.PreInvoice
         {
             builder.Property(t => t.Invoice_Code)
                     .IsRequired();
-            builder.HasOne(z => z.State).WithOne(z => z.PreInvoice).HasForeignKey<StateSale>(z => z.PreInvoice_Id);
+            builder.HasOne(z => z.State).WithMany(z => z.PreInvoices).HasForeignKey(z => z.State_Id);
             builder.HasOne(z => z.User).WithMany(z => z.PreInvoices).HasForeignKey(z => z.User_Id);
             builder.HasOne(z => z.Branch).WithMany(z => z.PreInvoices).HasForeignKey(z => z.Branch_Id);
 
