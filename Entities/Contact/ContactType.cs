@@ -11,6 +11,7 @@ namespace Source.Entities.Contact
     public class ContactType:BaseEntity
     {
         public string Value{ get; set; }
+        public virtual ICollection<Contact> Contacts { get; set; }
     }
     public class ContactTypeConfiguration : IEntityTypeConfiguration<ContactType>
     {

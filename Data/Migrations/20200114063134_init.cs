@@ -185,7 +185,7 @@ namespace Data.Migrations
                     Salcust_Tp = table.Column<string>(nullable: true),
                     Avatar = table.Column<string>(nullable: true),
                     LastLoginDate = table.Column<DateTimeOffset>(nullable: true),
-                    AccountBank_ID = table.Column<int>(nullable: false)
+                    AccountBank_ID = table.Column<int>(nullable: true)
                 },
                 constraints: table =>
                 {
@@ -227,14 +227,14 @@ namespace Data.Migrations
                         .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
                     Product_Name = table.Column<string>(nullable: false),
                     Product_Code = table.Column<string>(nullable: false),
-                    UnitId = table.Column<int>(nullable: true)
+                    Unit_Id = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_ProductBases", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_ProductBases_ProductUnits_UnitId",
-                        column: x => x.UnitId,
+                        name: "FK_ProductBases_ProductUnits_Unit_Id",
+                        column: x => x.Unit_Id,
                         principalTable: "ProductUnits",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
@@ -335,14 +335,14 @@ namespace Data.Migrations
                     DateDm = table.Column<string>(nullable: false),
                     Credit = table.Column<decimal>(nullable: false),
                     Debit = table.Column<decimal>(nullable: false),
-                    UserId = table.Column<int>(nullable: true)
+                    User_Id = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_CommisionTransactions", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_CommisionTransactions_AspNetUsers_UserId",
-                        column: x => x.UserId,
+                        name: "FK_CommisionTransactions_AspNetUsers_User_Id",
+                        column: x => x.User_Id,
                         principalTable: "AspNetUsers",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
@@ -455,14 +455,14 @@ namespace Data.Migrations
                         .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
                     ProductId = table.Column<int>(nullable: true),
                     Value = table.Column<int>(nullable: false),
-                    CommissionTypeId = table.Column<int>(nullable: true)
+                    CommissionType_Id = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Commissions", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Commissions_CommisionTypes_CommissionTypeId",
-                        column: x => x.CommissionTypeId,
+                        name: "FK_Commissions_CommisionTypes_CommissionType_Id",
+                        column: x => x.CommissionType_Id,
                         principalTable: "CommisionTypes",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
@@ -616,7 +616,8 @@ namespace Data.Migrations
                 name: "IX_AspNetUsers_AccountBank_ID",
                 table: "AspNetUsers",
                 column: "AccountBank_ID",
-                unique: true);
+                unique: true,
+                filter: "[AccountBank_ID] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
                 name: "EmailIndex",
@@ -636,14 +637,14 @@ namespace Data.Migrations
                 column: "ParentCategoryId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_CommisionTransactions_UserId",
+                name: "IX_CommisionTransactions_User_Id",
                 table: "CommisionTransactions",
-                column: "UserId");
+                column: "User_Id");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Commissions_CommissionTypeId",
+                name: "IX_Commissions_CommissionType_Id",
                 table: "Commissions",
-                column: "CommissionTypeId");
+                column: "CommissionType_Id");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Commissions_ProductId",
@@ -712,9 +713,9 @@ namespace Data.Migrations
                 column: "UserId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_ProductBases_UnitId",
+                name: "IX_ProductBases_Unit_Id",
                 table: "ProductBases",
-                column: "UnitId");
+                column: "Unit_Id");
 
             migrationBuilder.CreateIndex(
                 name: "IX_ProductBundles_ProductId",

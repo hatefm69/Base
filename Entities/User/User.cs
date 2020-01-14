@@ -34,6 +34,10 @@ namespace Source.Entities.User
         public  AccountBank? AccountBank { get; set; }
         public int? AccountBank_ID { get; set; }
         public virtual ICollection<CommisionTransaction> CommisionTransactions { get; set; }
+        public virtual ICollection<Source.Entities.Contact.Contact> Contacts { get; set; }
+        public virtual ICollection<Source.Entities.Sale.Invoice.Invoice> Invoices { get; set; }
+        public virtual ICollection<Source.Entities.Sale.PreInvoice.PreInvoice> PreInvoices { get; set; }
+
     }
 
     public class UserConfiguration : IEntityTypeConfiguration<User>

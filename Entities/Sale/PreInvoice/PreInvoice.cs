@@ -11,15 +11,17 @@ namespace Source.Entities.Sale.PreInvoice
     //پیش فاکتور
     public class PreInvoice : BaseEntity
     {
-        public virtual StateSale State { get; set; }
         public int Invoice_Code { get; set; }
-        public virtual User.User User { get; set; }
         public DateTime Date_Dm { get; set; }
         public string Date_Ds { get; set; }
+        public int User_Id { get; set; }
+        public virtual User.User User { get; set; }
+        public int Branch_Id { get; set; }
         public virtual Branch.Branch Branch { get; set; }
-        public IEnumerable<Product.Product> Product { get; set; }
+        public object Invoice_Id { get; set; }
         public virtual Invoice.Invoice Invoice{ get; set; }
-        public int Invoice_Id{ get; set; }
+        public virtual StateSale State { get; set; }
+        public IEnumerable<Product.Product> Products { get; set; }
     }
     public class PreInvoiceConfiguration : IEntityTypeConfiguration<PreInvoice>
     {
@@ -27,6 +29,10 @@ namespace Source.Entities.Sale.PreInvoice
         {
             builder.Property(t => t.Invoice_Code)
                     .IsRequired();
+            builder.HasOne(z => z.State).WithOne(z => z.PreInvoice).HasForeignKey<StateSale>(z => z.PreInvoice_Id);
+            builder.HasOne(z => z.User).WithMany(z => z.PreInvoices).HasForeignKey(z => z.User_Id);
+            builder.HasOne(z => z.Branch).WithMany(z => z.PreInvoices).HasForeignKey(z => z.Branch_Id);
+
         }
     }
 }

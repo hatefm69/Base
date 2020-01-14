@@ -14,6 +14,7 @@ namespace Source.Entities.Sale.Product
         public string Product_Code { get; set; }
         public virtual int Unit_Id { get; set; }
         public virtual ProductUnit Unit { get; set; }
+        public ICollection<Product> Products { get; set; }
 
     }
     public class ProductBaseConfiguration : IEntityTypeConfiguration<ProductBase>

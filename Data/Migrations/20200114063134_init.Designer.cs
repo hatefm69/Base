@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20200109110922_init")]
+    [Migration("20200114063134_init")]
     partial class init
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -79,11 +79,11 @@ namespace Data.Migrations
 
                     b.Property<decimal>("Debit");
 
-                    b.Property<int?>("UserId");
+                    b.Property<int>("User_Id");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("User_Id");
 
                     b.ToTable("CommisionTransactions");
                 });
@@ -241,7 +241,7 @@ namespace Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int?>("CommissionTypeId");
+                    b.Property<int>("CommissionType_Id");
 
                     b.Property<int?>("ProductId");
 
@@ -249,7 +249,7 @@ namespace Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CommissionTypeId");
+                    b.HasIndex("CommissionType_Id");
 
                     b.HasIndex("ProductId");
 
@@ -434,11 +434,11 @@ namespace Data.Migrations
                     b.Property<string>("Product_Name")
                         .IsRequired();
 
-                    b.Property<int?>("UnitId");
+                    b.Property<int>("Unit_Id");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UnitId");
+                    b.HasIndex("Unit_Id");
 
                     b.ToTable("ProductBases");
                 });
@@ -541,7 +541,7 @@ namespace Data.Migrations
 
                     b.Property<int>("AccessFailedCount");
 
-                    b.Property<int>("AccountBank_ID");
+                    b.Property<int?>("AccountBank_ID");
 
                     b.Property<int>("Age");
 
@@ -598,7 +598,8 @@ namespace Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("AccountBank_ID")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[AccountBank_ID] IS NOT NULL");
 
                     b.HasIndex("NormalizedEmail")
                         .HasName("EmailIndex");
@@ -621,8 +622,9 @@ namespace Data.Migrations
             modelBuilder.Entity("Entities.Commission.CommisionTransaction", b =>
                 {
                     b.HasOne("Source.Entities.User.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId");
+                        .WithMany("CommisionTransactions")
+                        .HasForeignKey("User_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Entities.Post", b =>
@@ -686,8 +688,9 @@ namespace Data.Migrations
             modelBuilder.Entity("Source.Entities.Commission.Commission", b =>
                 {
                     b.HasOne("Source.Entities.Commission.CommisionType", "CommissionType")
-                        .WithMany()
-                        .HasForeignKey("CommissionTypeId");
+                        .WithMany("Commissions")
+                        .HasForeignKey("CommissionType_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.Sale.Product.ProductBase", "Product")
                         .WithMany()
@@ -766,8 +769,9 @@ namespace Data.Migrations
             modelBuilder.Entity("Source.Entities.Sale.Product.ProductBase", b =>
                 {
                     b.HasOne("Source.Entities.Sale.Product.ProductUnit", "Unit")
-                        .WithMany()
-                        .HasForeignKey("UnitId");
+                        .WithMany("ProductBases")
+                        .HasForeignKey("Unit_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Source.Entities.Sale.Product.ProductBundle", b =>
@@ -781,8 +785,7 @@ namespace Data.Migrations
                 {
                     b.HasOne("Entities.AccountBank.AccountBank", "AccountBank")
                         .WithOne("User")
-                        .HasForeignKey("Source.Entities.User.User", "AccountBank_ID")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .HasForeignKey("Source.Entities.User.User", "AccountBank_ID");
                 });
 #pragma warning restore 612, 618
         }

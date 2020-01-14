@@ -77,11 +77,11 @@ namespace Data.Migrations
 
                     b.Property<decimal>("Debit");
 
-                    b.Property<int?>("UserId");
+                    b.Property<int>("User_Id");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("UserId");
+                    b.HasIndex("User_Id");
 
                     b.ToTable("CommisionTransactions");
                 });
@@ -239,7 +239,7 @@ namespace Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int?>("CommissionTypeId");
+                    b.Property<int>("CommissionType_Id");
 
                     b.Property<int?>("ProductId");
 
@@ -247,7 +247,7 @@ namespace Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("CommissionTypeId");
+                    b.HasIndex("CommissionType_Id");
 
                     b.HasIndex("ProductId");
 
@@ -620,8 +620,9 @@ namespace Data.Migrations
             modelBuilder.Entity("Entities.Commission.CommisionTransaction", b =>
                 {
                     b.HasOne("Source.Entities.User.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId");
+                        .WithMany("CommisionTransactions")
+                        .HasForeignKey("User_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Entities.Post", b =>
@@ -685,8 +686,9 @@ namespace Data.Migrations
             modelBuilder.Entity("Source.Entities.Commission.Commission", b =>
                 {
                     b.HasOne("Source.Entities.Commission.CommisionType", "CommissionType")
-                        .WithMany()
-                        .HasForeignKey("CommissionTypeId");
+                        .WithMany("Commissions")
+                        .HasForeignKey("CommissionType_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.Sale.Product.ProductBase", "Product")
                         .WithMany()

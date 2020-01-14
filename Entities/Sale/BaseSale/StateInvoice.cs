@@ -13,6 +13,10 @@ namespace Source.Entities.Sale.BaseSale
         //Seen,
         //NotSeen
         public string Value { get; set; }
+        public int Invoice_Id { get; set; }
+        public virtual Source.Entities.Sale.Invoice.Invoice Invoice { get; set; }
+        public int PreInvoice_Id { get; set; }
+        public virtual Source.Entities.Sale.PreInvoice.PreInvoice PreInvoice { get; set; }
     }
     public class StateSaleConfiguration : IEntityTypeConfiguration<StateSale>
     {
@@ -20,6 +24,10 @@ namespace Source.Entities.Sale.BaseSale
         {
             builder.Property(t => t.Value)
             .IsRequired();
+
+
+        
+
         }
     }
 }

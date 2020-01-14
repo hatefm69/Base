@@ -11,7 +11,9 @@ namespace Source.Entities.Sale.Branch
    public class Branch:BaseEntity
     {
         public string Branch_Name{ get; set; }
-        public virtual IEnumerable<Contact.Contact> Contact{ get; set; }
+        public virtual ICollection<Contact.Contact> Contacts{ get; set; }
+        public virtual ICollection<Invoice.Invoice> Invoices{ get; set; }
+        public virtual ICollection<PreInvoice.PreInvoice> PreInvoices{ get; set; }
     }
     public class BranchConfiguration : IEntityTypeConfiguration<Branch>
     {

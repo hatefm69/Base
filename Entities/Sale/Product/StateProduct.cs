@@ -13,6 +13,7 @@ namespace Source.Entities.Sale.Product
         //Confirmation,
         //NotConfirmation
         public string Value { get; set; }
+        public virtual ICollection<Product> Products { get; set; }
     }
     public class StateProductConfiguration : IEntityTypeConfiguration<StateProduct>
     {
