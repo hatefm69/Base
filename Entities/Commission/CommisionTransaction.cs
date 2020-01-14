@@ -14,6 +14,7 @@ namespace Entities.Commission
         public decimal Credit { get; set; }
         public decimal Debit { get; set; }
         public Source.Entities.User.User User { get; set; }
+        public int User_Id { get; set; }
     }
     public class CommisionTransactionConfiguration : IEntityTypeConfiguration<CommisionTransaction>
     {
@@ -23,7 +24,7 @@ namespace Entities.Commission
 
             builder.Property(t => t.DateDs).IsRequired();
 
-            //builder.Property(t => t.User).IsRequired();
+            builder.HasOne(z => z.User).WithMany(z => z.CommisionTransactions).HasForeignKey(z => z.User_Id);
         }
     }
 }

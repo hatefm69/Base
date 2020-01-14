@@ -1,5 +1,6 @@
 ﻿using Entities;
 using Entities.AccountBank;
+using Entities.Commission;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -32,6 +33,7 @@ namespace Source.Entities.User
         public ICollection<Post> Posts { get; set; }
         public  AccountBank? AccountBank { get; set; }
         public int? AccountBank_ID { get; set; }
+        public virtual ICollection<CommisionTransaction> CommisionTransactions { get; set; }
     }
 
     public class UserConfiguration : IEntityTypeConfiguration<User>

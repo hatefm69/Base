@@ -14,6 +14,7 @@ namespace Source.Entities.Commission
         public virtual ProductBase Product { get; set; }
         public int Value { get; set; }
         public virtual CommisionType CommissionType { get; set; }
+        public int CommissionType_Id { get; set; }
     }
     public class CommissionConfiguration : IEntityTypeConfiguration<Commission>
     {
@@ -21,6 +22,7 @@ namespace Source.Entities.Commission
         {
             builder.Property(t => t.Value)
             .IsRequired();
+            builder.HasOne(x => x.CommissionType).WithMany(z => z.Commissions).HasForeignKey(c => c.CommissionType_Id);
         }
     }
 }

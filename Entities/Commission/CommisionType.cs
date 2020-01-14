@@ -14,6 +14,7 @@ namespace Source.Entities.Commission
         //Follower,
         //Other
         public string Value { get; set; }
+        public virtual ICollection<Commission> Commissions { get; set; }
     }
     public class CommisionTypeConfiguration : IEntityTypeConfiguration<CommisionType>
     {
