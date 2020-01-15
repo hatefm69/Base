@@ -10,13 +10,20 @@ namespace Source.Web.Models.Sale.Invoice
     //فاکتور
     public class InvoiceVM : BaseDto<InvoiceVM, Entities.Sale.Invoice.Invoice>
     {
-        public StateSaleVM State { get; set; }
         public int Invoice_Code { get; set; }
-        public Source.Entities.User.User User { get; set; }
         public DateTime Date_Dm { get; set; }
         public string Date_Ds { get; set; }
+        public Guid UniqeCode { get; set; }
+        public int Branch_Id { get; set; }
         public Branch.BranchVM Branch { get; set; }
-        public ICollection<Product.ProductVM> Products { get; set; }
-        public PreInvoice.PreInvoiceVM PreInvoice { get; set; }
+        public int User_Id { get; set; }
+        public virtual User.UserDTO User { get; set; }
+        public int State_Id { get; set; }
+
+        public virtual StateSaleVM State { get; set; }
+        public int PreInvoice_Id { get; set; }
+
+        public virtual PreInvoice.PreInvoiceVM PreInvoice { get; set; }
+        public virtual ICollection<Product.ProductVM> Products { get; set; }
     }
 }

@@ -9,7 +9,9 @@ namespace MyApi.Models.AccountBank
 {
     public class AccountBankVM : BaseDto<AccountBankVM, Entities.AccountBank.AccountBank>
     {
-        public  UserDTO User { get; set; }
+        public int User_Id { get; set; }
+        public UserDTO User { get; set; }
+
         public string AccountNumber { get; set; }
         public string AccountName { get; set; }
         /// <summary>

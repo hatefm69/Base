@@ -11,7 +11,8 @@ namespace Source.Web.Models.Sale.Product
     //باندل کالاها
     public class ProductBundleDTO : BaseDto<ProductBundleDTO, Entities.Sale.Product.ProductBundle>
     {
-        public ProductBaseDTO Product { get; set; }
+        public int Product_Id { get; set; }
+        public virtual ProductBaseDTO Product { get; set; }
         public bool Active { get; set; }
         public DateTime StartDate_Dm { get; set; }
         public string StartDate_Ds { get; set; }

@@ -12,14 +12,21 @@ namespace Source.Web.Models.Sale.Product
     //اقلام درون فاکتور . پیش فاکتور
     public class ProductDTO : BaseDto<ProductDTO, Entities.Sale.Product.Product>
     {
-        public string Product_Code { get; set; }
         public int Product_QTY { get; set; }
         public decimal Product_Price { get; set; }
+        public int ProductBase_Id { get; set; }
+        public virtual ProductBaseDTO ProductBase { get; set; }
+        public int Product_State_Id { get; set; }
+        public virtual StateProductDTO Product_State { get; set; }
+        public int Preinvoice_Id { get; set; }
+        public PreInvoice.PreInvoiceDTO PreInvoice { get; set; }
+        public int Invoice_Id { get; set; }
+        public Invoice.InvoiceDTO Invoice { get; set; }
         public override void CustomMappings(IMappingExpression<Entities.Sale.Product.Product, ProductDTO> mappingExpression)
         {
-            mappingExpression.ForMember(
-                desc => desc.Product_Code,
-                config => config.MapFrom(src => src.ProductBase.Product_Code));
+            //mappingExpression.ForMember(
+            //    desc => desc.Product_Code,
+            //    config => config.MapFrom(src => src.ProductBase.Product_Code));
         }
     }
     public class ProductOnFactorDTO : BaseDto<ProductOnFactorDTO, Entities.Sale.Product.Product>

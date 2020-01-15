@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Source.Web.Models.Commission.CommisionType;
+using Source.Web.Models.Sale.Product;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -12,8 +13,10 @@ namespace Source.Web.Models.Commission
     // انتصاب کامیشن
     public class CommissionVM : BaseDto<CommissionVM, Entities.Commission.Commission>
     {
-        //public User.UserVM User { get; set; }
+        public int Product_Id { get; set; }
+        public virtual ProductBaseDTO Product { get; set; }
         public int Value { get; set; }
-        public CommisionTypeVM CommissionType { get; set; }
+        public virtual CommisionTypeVM CommissionType { get; set; }
+        public int CommissionType_Id { get; set; }
     }
 }
