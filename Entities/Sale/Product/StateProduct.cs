@@ -21,6 +21,8 @@ namespace Source.Entities.Sale.Product
         {
             builder.Property(t => t.Value)
             .IsRequired();
-        }
+
+            builder.HasMany<Product>(z => z.Products).WithOne(z => z.Product_State).HasForeignKey(z => z.Product_State_Id);
+    }
     }
 }

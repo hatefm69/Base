@@ -28,6 +28,8 @@ namespace Source.Entities.Sale.Product
                 .IsRequired();
             builder.HasOne<ProductUnit>(z => z.Unit).WithMany(x => x.ProductBases).HasForeignKey(s => s.Unit_Id);
             builder.HasOne(x => x.Commission).WithOne(z => z.Product).HasForeignKey<ProductBase>(c => c.Commission_Id);
+
+            builder.HasMany<Product>(z => z.Products).WithOne(z => z.ProductBase).HasForeignKey(z => z.ProductBase_Id);
         }
     }
 }

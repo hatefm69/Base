@@ -16,9 +16,9 @@ namespace Source.Entities.Sale.Product
         public virtual ProductBase ProductBase { get; set; }
         public int Product_State_Id { get; set; }
         public virtual StateProduct Product_State { get; set; }
-        public int PreinvoiceId { get; set; }
+        public int Preinvoice_Id { get; set; }
         public PreInvoice.PreInvoice PreInvoice { get; set; }
-        public int InvoiceId { get; set; }
+        public int Invoice_Id { get; set; }
         public Invoice.Invoice Invoice { get; set; }
 
     }
@@ -29,8 +29,8 @@ namespace Source.Entities.Sale.Product
             builder.Property(t => t.Product_QTY)
                     .IsRequired();
 
-            builder.HasOne(z => z.Invoice).WithMany(z => z.Products).HasForeignKey(z => z.InvoiceId);
-            builder.HasOne(z => z.PreInvoice).WithMany(z => z.Products).HasForeignKey(z => z.PreinvoiceId);
+            builder.HasOne(z => z.Invoice).WithMany(z => z.Products).HasForeignKey(z => z.Invoice_Id);
+            builder.HasOne(z => z.PreInvoice).WithMany(z => z.Products).HasForeignKey(z => z.Preinvoice_Id);
             builder.HasOne(z => z.Product_State).WithMany(z => z.Products).HasForeignKey(z => z.Product_State_Id);
             builder.HasOne(z => z.ProductBase).WithMany(z => z.Products).HasForeignKey(z => z.ProductBase_Id);
 

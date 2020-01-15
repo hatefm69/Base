@@ -10,6 +10,7 @@ namespace Source.Entities.Sale.Product
     //باندل کالاها
     public class ProductBundle:BaseEntity
     {
+        public int Product_Id { get; set; }
         public virtual ProductBase Product { get; set; }
         public bool Active { get; set; }
         public DateTime StartDate_Dm { get; set; }

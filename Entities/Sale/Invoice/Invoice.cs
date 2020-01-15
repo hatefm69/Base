@@ -38,6 +38,7 @@ namespace Source.Entities.Sale.Invoice
             builder.HasOne(z => z.User).WithMany(z => z.Invoices).HasForeignKey(z => z.User_Id);
             builder.HasOne(z => z.Branch).WithMany(z => z.Invoices).HasForeignKey(z => z.Branch_Id);
             builder.HasOne(z => z.PreInvoice).WithOne(z => z.Invoice).HasForeignKey<PreInvoice.PreInvoice>(z => z.Invoice_Id);
+            builder.HasMany(z => z.Products).WithOne(z => z.Invoice).HasForeignKey(z => z.Invoice_Id);
         }
     }
 }

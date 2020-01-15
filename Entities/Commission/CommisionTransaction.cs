@@ -14,8 +14,8 @@ namespace Entities.Commission
         public string DateDm { get; set; }
         public decimal Credit { get; set; }
         public decimal Debit { get; set; }
-        public virtual Source.Entities.User.User User { get; set; }
         public int User_Id { get; set; }
+        public virtual Source.Entities.User.User User { get; set; }
     }
     public class CommisionTransactionConfiguration : IEntityTypeConfiguration<CommisionTransaction>
     {

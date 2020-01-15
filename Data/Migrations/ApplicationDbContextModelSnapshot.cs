@@ -245,7 +245,7 @@ namespace Data.Migrations
 
                     b.Property<int>("CommissionType_Id");
 
-                    b.Property<int?>("ProductId");
+                    b.Property<int>("Product_Id");
 
                     b.Property<int>("Value");
 
@@ -253,7 +253,8 @@ namespace Data.Migrations
 
                     b.HasIndex("CommissionType_Id");
 
-                    b.HasIndex("ProductId");
+                    b.HasIndex("Product_Id")
+                        .IsUnique();
 
                     b.ToTable("Commissions");
                 });
@@ -304,20 +305,10 @@ namespace Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int>("Invoice_Id");
-
-                    b.Property<int>("PreInvoice_Id");
-
                     b.Property<string>("Value")
                         .IsRequired();
 
                     b.HasKey("Id");
-
-                    b.HasIndex("Invoice_Id")
-                        .IsUnique();
-
-                    b.HasIndex("PreInvoice_Id")
-                        .IsUnique();
 
                     b.ToTable("StateSales");
                 });
@@ -352,6 +343,8 @@ namespace Data.Migrations
 
                     b.Property<int>("PreInvoice_Id");
 
+                    b.Property<int>("State_Id");
+
                     b.Property<Guid>("UniqeCode");
 
                     b.Property<int>("User_Id");
@@ -359,6 +352,8 @@ namespace Data.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("Branch_Id");
+
+                    b.HasIndex("State_Id");
 
                     b.HasIndex("User_Id");
 
@@ -381,6 +376,8 @@ namespace Data.Migrations
 
                     b.Property<int>("Invoice_Id");
 
+                    b.Property<int>("State_Id");
+
                     b.Property<int>("User_Id");
 
                     b.HasKey("Id");
@@ -389,6 +386,8 @@ namespace Data.Migrations
 
                     b.HasIndex("Invoice_Id")
                         .IsUnique();
+
+                    b.HasIndex("State_Id");
 
                     b.HasIndex("User_Id");
 
@@ -401,9 +400,9 @@ namespace Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int>("InvoiceId");
+                    b.Property<int>("Invoice_Id");
 
-                    b.Property<int>("PreinvoiceId");
+                    b.Property<int>("Preinvoice_Id");
 
                     b.Property<int>("ProductBase_Id");
 
@@ -415,9 +414,9 @@ namespace Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("InvoiceId");
+                    b.HasIndex("Invoice_Id");
 
-                    b.HasIndex("PreinvoiceId");
+                    b.HasIndex("Preinvoice_Id");
 
                     b.HasIndex("ProductBase_Id");
 
@@ -431,6 +430,8 @@ namespace Data.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("Commission_Id");
 
                     b.Property<string>("Product_Code")
                         .IsRequired();
@@ -464,6 +465,8 @@ namespace Data.Migrations
                         .IsRequired();
 
                     b.Property<int?>("ProductId");
+
+                    b.Property<int>("Product_Id");
 
                     b.Property<int>("Qty");
 
@@ -697,8 +700,9 @@ namespace Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.Sale.Product.ProductBase", "Product")
-                        .WithMany()
-                        .HasForeignKey("ProductId");
+                        .WithOne("Commission")
+                        .HasForeignKey("Source.Entities.Commission.Commission", "Product_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Source.Entities.Contact.Contact", b =>
@@ -719,24 +723,16 @@ namespace Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 
-            modelBuilder.Entity("Source.Entities.Sale.BaseSale.StateSale", b =>
-                {
-                    b.HasOne("Source.Entities.Sale.Invoice.Invoice", "Invoice")
-                        .WithOne("State")
-                        .HasForeignKey("Source.Entities.Sale.BaseSale.StateSale", "Invoice_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("Source.Entities.Sale.PreInvoice.PreInvoice", "PreInvoice")
-                        .WithOne("State")
-                        .HasForeignKey("Source.Entities.Sale.BaseSale.StateSale", "PreInvoice_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-                });
-
             modelBuilder.Entity("Source.Entities.Sale.Invoice.Invoice", b =>
                 {
                     b.HasOne("Source.Entities.Sale.Branch.Branch", "Branch")
                         .WithMany("Invoices")
                         .HasForeignKey("Branch_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Source.Entities.Sale.BaseSale.StateSale", "State")
+                        .WithMany("Invoices")
+                        .HasForeignKey("State_Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.User.User", "User")
@@ -757,6 +753,11 @@ namespace Data.Migrations
                         .HasForeignKey("Source.Entities.Sale.PreInvoice.PreInvoice", "Invoice_Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("Source.Entities.Sale.BaseSale.StateSale", "State")
+                        .WithMany("PreInvoices")
+                        .HasForeignKey("State_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Source.Entities.User.User", "User")
                         .WithMany("PreInvoices")
                         .HasForeignKey("User_Id")
@@ -767,12 +768,12 @@ namespace Data.Migrations
                 {
                     b.HasOne("Source.Entities.Sale.Invoice.Invoice", "Invoice")
                         .WithMany("Products")
-                        .HasForeignKey("InvoiceId")
+                        .HasForeignKey("Invoice_Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.Sale.PreInvoice.PreInvoice", "PreInvoice")
                         .WithMany("Products")
-                        .HasForeignKey("PreinvoiceId")
+                        .HasForeignKey("Preinvoice_Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.Sale.Product.ProductBase", "ProductBase")
