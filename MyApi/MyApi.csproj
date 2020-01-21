@@ -10,10 +10,11 @@
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
     <DocumentationFile>MyApi.xml</DocumentationFile>
     <OutputPath>bin\Debug\</OutputPath>
+    <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <DocumentationFile>D:\myProject\QC\MyApi\MyApi.xml</DocumentationFile>
+    <DocumentationFile>C:\MyProject\QC\MyApi\MyApi.xml</DocumentationFile>
   </PropertyGroup>
 
   <ItemGroup>
