@@ -17,6 +17,6 @@ namespace Source.Web.Models.Sale.Product
         public virtual ProductUnitDTO Unit { get; set; }
         public ICollection<ProductDTO> Products { get; set; }
         public Commission.CommissionDTO Commission { get; set; }
-        public int Commission_Id { get; set; }
+        public int? Commission_Id { get; set; }
     }
 }

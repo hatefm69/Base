@@ -17,9 +17,9 @@ namespace Source.Web.Models.Contact
 
         public virtual ContactTypeVM ContactType { get; set; }
         public string Value { get; set; }
-        public int User_Id { get; set; }
+        public int? User_Id { get; set; }
         public virtual User.UserDTO User { get; set; }
-        public int Branch_Id { get; set; }
+        public int? Branch_Id { get; set; }
         public virtual BranchVM Branch { get; set; }
     }
 }

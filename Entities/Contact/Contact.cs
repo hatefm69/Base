@@ -15,9 +15,9 @@ namespace Source.Entities.Contact
 
         public virtual ContactType ContactType { get; set; }
         public string Value { get; set; }
-        public int User_Id { get; set; }
+        public int? User_Id { get; set; }
         public virtual User.User User { get; set; }
-        public int Branch_Id { get; set; }
+        public int? Branch_Id { get; set; }
         public virtual Branch Branch { get; set; }
     }
     public class ContactConfiguration : IEntityTypeConfiguration<Contact>

@@ -50,6 +50,9 @@ namespace WebFramework.Api
         [HttpPost]
         public virtual async Task<ApiResult<TSelectDto>> Create(TDto dto, CancellationToken cancellationToken)
         {
+            try
+            {
+
             var model = dto.ToEntity();
 
             await _repository.AddAsync(model, cancellationToken);
@@ -57,6 +60,12 @@ namespace WebFramework.Api
             var resultDto = await _repository.TableNoTracking.ProjectTo<TSelectDto>().SingleOrDefaultAsync(p => p.Id.Equals(model.Id), cancellationToken);
 
             return resultDto;
+            }
+            catch (Exception ex)
+            {
+
+                throw ex;
+            }
         }
 
         [HttpPut]

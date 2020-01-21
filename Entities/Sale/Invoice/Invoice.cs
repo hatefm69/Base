@@ -15,14 +15,14 @@ namespace Source.Entities.Sale.Invoice
         public DateTime Date_Dm { get; set; }
         public string Date_Ds { get; set; }
         public Guid UniqeCode { get; set; }
-        public int Branch_Id { get; set; }
+        public int? Branch_Id { get; set; }
         public Branch.Branch Branch { get; set; }
-        public int User_Id { get; set; }
+        public int? User_Id { get; set; }
         public virtual User.User User { get; set; }
-        public int State_Id { get; set; }
+        public int? State_Id { get; set; }
 
         public virtual StateSale State { get; set; }
-        public int PreInvoice_Id { get; set; }
+        public int? PreInvoice_Id { get; set; }
 
         public virtual PreInvoice.PreInvoice PreInvoice { get; set; }
         public virtual ICollection<Product.Product> Products { get; set; }

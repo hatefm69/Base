@@ -16,7 +16,7 @@ namespace Source.Entities.Sale.Product
         public virtual ProductUnit Unit { get; set; }
         public ICollection<Product> Products { get; set; }
         public Commission.Commission Commission { get; set; }
-        public int Commission_Id { get; set; }
+        public int? Commission_Id { get; set; }
     }
     public class ProductBaseConfiguration : IEntityTypeConfiguration<ProductBase>
     {

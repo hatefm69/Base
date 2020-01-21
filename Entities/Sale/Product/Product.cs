@@ -14,11 +14,11 @@ namespace Source.Entities.Sale.Product
         public decimal Product_Price { get; set; }
         public int ProductBase_Id { get; set; }
         public virtual ProductBase ProductBase { get; set; }
-        public int Product_State_Id { get; set; }
+        public int? Product_State_Id { get; set; }
         public virtual StateProduct Product_State { get; set; }
-        public int Preinvoice_Id { get; set; }
+        public int? Preinvoice_Id { get; set; }
         public PreInvoice.PreInvoice PreInvoice { get; set; }
-        public int Invoice_Id { get; set; }
+        public int? Invoice_Id { get; set; }
         public Invoice.Invoice Invoice { get; set; }
 
     }

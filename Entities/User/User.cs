@@ -31,7 +31,7 @@ namespace Source.Entities.User
         public DateTimeOffset? LastLoginDate { get; set; }
 
         public ICollection<Post> Posts { get; set; }
-        public AccountBank? AccountBank { get; set; }
+        public virtual AccountBank? AccountBank { get; set; }
         public int? AccountBank_ID { get; set; }
         public virtual ICollection<CommisionTransaction> CommisionTransactions { get; set; }
         public virtual ICollection<Source.Entities.Contact.Contact> Contacts { get; set; }
