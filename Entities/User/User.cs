@@ -45,6 +45,7 @@ namespace Source.Entities.User
         public void Configure(EntityTypeBuilder<User> builder)
         {
             builder.Property(p => p.UserName).IsRequired().HasMaxLength(100);
+            builder.Property(p => p.Email).IsRequired().HasMaxLength(100).IsUnicode();
 
             builder.HasOne(z => z.AccountBank).WithOne(z => z.User).HasForeignKey<AccountBank>(z => z.User_Id);
 
