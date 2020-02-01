@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("13981112194429_add_garage")]
+    [Migration("13981112200018_add_garage")]
     partial class add_garage
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
