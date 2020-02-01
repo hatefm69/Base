@@ -37,7 +37,6 @@ namespace Source.Entities.User
         public virtual ICollection<Source.Entities.Sale.Invoice.Invoice> Invoices { get; set; }
         public virtual ICollection<Source.Entities.Sale.PreInvoice.PreInvoice> PreInvoices { get; set; }
         public virtual ICollection<PointLocationByAdmin> PointLocationByAdmin { get; set; }
-        public virtual ICollection<TraceLocation> TraceLocations { get;  set; }
         public virtual ICollection<Car> Cars { get; set; }
         public virtual ICollection<Driver> Drivers { get; set; }
     }
@@ -57,7 +56,6 @@ namespace Source.Entities.User
             builder.HasMany(z => z.PreInvoices).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
             builder.HasMany(z => z.CommisionTransactions).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
             builder.HasMany(z => z.PointLocationByAdmin).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
-            builder.HasMany(z => z.TraceLocations).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
             builder.HasMany(z => z.Cars).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
 
             builder.HasMany(z => z.Drivers).WithOne(z => z.User).HasForeignKey(z => z.User_Id);

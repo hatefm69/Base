@@ -12,8 +12,6 @@ namespace Entities.Location
     {
         public string Location { get; set; }
         public string Name { get; set; }
-        public int User_Id{ get; set; }
-        public virtual User User{ get; set; }
         public int  Car_Id{ get; set; }
         public virtual Car Car { get; set; }
     }
@@ -21,12 +19,11 @@ namespace Entities.Location
     {
         public void Configure(EntityTypeBuilder<TraceLocation> builder)
         {
-            builder.Property(z => z.User).IsRequired();
 
 
             builder.HasOne(z => z.Car).WithMany(z => z.TraceLocations).HasForeignKey(z => z.Car_Id);
 
-            builder.HasOne(z => z.User).WithMany(z => z.TraceLocations).HasForeignKey(z => z.User_Id);
+
 
 
         }
