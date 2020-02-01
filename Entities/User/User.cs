@@ -1,5 +1,6 @@
 ﻿using Entities;
 using Entities.Commission;
+using Entities.Location;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -33,7 +34,8 @@ namespace Source.Entities.User
         public virtual ICollection<Source.Entities.Contact.Contact> Contacts { get; set; }
         public virtual ICollection<Source.Entities.Sale.Invoice.Invoice> Invoices { get; set; }
         public virtual ICollection<Source.Entities.Sale.PreInvoice.PreInvoice> PreInvoices { get; set; }
-
+        public ICollection<PointLocationByAdmin> PointLocationByAdmin { get; set; }
+        public IEnumerable<TraceLocation> TraceLocations { get;  set; }
     }
 
     public class UserConfiguration : IEntityTypeConfiguration<User>
@@ -50,6 +52,9 @@ namespace Source.Entities.User
             builder.HasMany(z => z.Invoices).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
             builder.HasMany(z => z.PreInvoices).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
             builder.HasMany(z => z.CommisionTransactions).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
+            builder.HasMany(z => z.PointLocationByAdmin).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
+            builder.HasMany(z => z.TraceLocations).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
+
         }
     }
 
