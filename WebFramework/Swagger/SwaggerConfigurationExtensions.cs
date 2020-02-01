@@ -74,7 +74,7 @@ namespace WebFramework.Swagger
 #if DEBUG
                                      TokenUrl = "https://localhost:44339/api/v1/users/Token",
 #else
-                    TokenUrl = "http://qc.dinavision.org/api/v1/users/Token",
+                    TokenUrl = "http://Token.dinavision.org/api/v1/users/Token",
 #endif
                 });
 #endregion
