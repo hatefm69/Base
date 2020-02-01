@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Entities.Garage.Driver
 {
-    public class Driver
+    public class Driver: BaseEntity
     {
         public int Car_Id { get; set; }
         public virtual Car.Car Car { get; set; }

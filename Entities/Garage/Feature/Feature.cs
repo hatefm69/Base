@@ -17,7 +17,7 @@ namespace Entities.Garage.Feature
         public int Car_Id { get; set; }
         public virtual Car.Car Car { get; set; }
     }
-    public class PropertyConfiguration : IEntityTypeConfiguration<Feature>
+    public class FeatureConfiguration : IEntityTypeConfiguration<Feature>
     {
         public void Configure(EntityTypeBuilder<Feature> builder)
         {

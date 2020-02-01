@@ -12,7 +12,7 @@ namespace Entities.Garage.Feature
         public FeatureTypeValue ValueType { get; set; }
         public virtual ICollection<Feature> Features { get; set; }
     }
-    public class ContactConfiguration : IEntityTypeConfiguration<FeatureType>
+    public class FeatureTypeConfiguration : IEntityTypeConfiguration<FeatureType>
     {
         public void Configure(EntityTypeBuilder<FeatureType> builder)
         {
