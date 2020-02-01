@@ -1,5 +1,4 @@
 ﻿using Entities;
-using Entities.AccountBank;
 using Entities.Commission;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -29,9 +28,6 @@ namespace Source.Entities.User
         public string Salcust_Tp { get; set; }
         public string Avatar { get; set; }
         public DateTimeOffset? LastLoginDate { get; set; }
-
-        public ICollection<Post> Posts { get; set; }
-        public virtual AccountBank? AccountBank { get; set; }
         public int? AccountBank_ID { get; set; }
         public virtual ICollection<CommisionTransaction> CommisionTransactions { get; set; }
         public virtual ICollection<Source.Entities.Contact.Contact> Contacts { get; set; }
@@ -47,7 +43,7 @@ namespace Source.Entities.User
             builder.Property(p => p.UserName).IsRequired().HasMaxLength(100);
             builder.Property(p => p.Email).IsRequired().HasMaxLength(100).IsUnicode();
 
-            builder.HasOne(z => z.AccountBank).WithOne(z => z.User).HasForeignKey<AccountBank>(z => z.User_Id);
+            //builder.HasOne(z => z.AccountBank).WithOne(z => z.User).HasForeignKey<AccountBank>(z => z.User_Id);
 
             builder.HasMany(z => z.CommisionTransactions).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
             builder.HasMany(z => z.Contacts).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
