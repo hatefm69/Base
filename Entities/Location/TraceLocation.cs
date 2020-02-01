@@ -13,9 +13,9 @@ namespace Entities.Location
         public string Location { get; set; }
         public string Name { get; set; }
         public int User_Id{ get; set; }
-        public User User{ get; set; }
+        public virtual User User{ get; set; }
         public int  Car_Id{ get; set; }
-        public Car  Car{ get; set; }
+        public virtual Car Car { get; set; }
     }
     public class TraceLocationConfiguration : IEntityTypeConfiguration<TraceLocation>
     {

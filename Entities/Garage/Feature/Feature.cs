@@ -12,10 +12,10 @@ namespace Entities.Garage.Feature
         public string Value { get; set; }
         public string File { get; set; }
         public bool IsActive { get; set; }
-        public FeatureType  FeatureType { get; set; }
+        public virtual FeatureType FeatureType { get; set; }
         public int FeatureType_Id { get; set; }
         public int Car_Id { get; set; }
-        public Car.Car Car { get; set; }
+        public virtual Car.Car Car { get; set; }
     }
     public class PropertyConfiguration : IEntityTypeConfiguration<Feature>
     {

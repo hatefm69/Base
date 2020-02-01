@@ -13,7 +13,7 @@ namespace Entities.Location
         public string Name { get; set; }
         public bool IsActive { get; set; }
         public int User_Id { get; set; }
-        public User User { get; set; }
+        public virtual User User { get; set; }
     }
     public class PointLocationByAdminConfiguration : IEntityTypeConfiguration<PointLocationByAdmin>
     {

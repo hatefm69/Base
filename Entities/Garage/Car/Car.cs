@@ -12,7 +12,7 @@ namespace Entities.Garage.Car
     {
         public string Name { get; set; }
         public virtual ICollection<Feature.Feature> Features { get; set; }
-        public ICollection<TraceLocation> TraceLocations { get; set; }
+        public virtual ICollection<TraceLocation> TraceLocations { get; set; }
     }
     public class CarConfiguration : IEntityTypeConfiguration<Car>
     {

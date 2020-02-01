@@ -9,8 +9,8 @@ namespace Entities.Garage.Feature
    public class FeatureType:BaseEntity
     {
         public string Value { get; set; }
-        public FeatureTypeValue ValueType { get; set; }
-        public ICollection<Feature> Features { get; set; }
+        public virtual FeatureTypeValue ValueType { get; set; }
+        public virtual ICollection<Feature> Features { get; set; }
     }
     public class ContactConfiguration : IEntityTypeConfiguration<FeatureType>
     {
