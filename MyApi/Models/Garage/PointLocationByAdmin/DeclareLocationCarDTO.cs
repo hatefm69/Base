@@ -7,7 +7,7 @@ using WebFramework.Api;
 
 namespace MyApi.Models.Garage.PointLocationByAdmin
 {
-    public class PointLocationByAdminVM :BaseDto<PointLocationByAdminVM, Entities.Location.PointLocationByAdmin>
+    public class DeclareLocationCarDTO : BaseDto<DeclareLocationCarDTO, Entities.Location.DeclareLocationCar>
     {
         public string Location { get; set; }
         public string Name { get; set; }

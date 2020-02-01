@@ -10,9 +10,9 @@ using WebFramework.Api;
 
 namespace MyApi.Controllers.Api.V1.Garage
 {
-    public class PointLocationByAdminController : CrudController<PointLocationByAdminDTO, PointLocationByAdminVM, PointLocationByAdmin>
+    public class DeclareLocationCarController : CrudController<DeclareLocationCarDTO, DeclareLocationCarVM, DeclareLocationCar>
     {
-        public PointLocationByAdminController(IRepository<PointLocationByAdmin> repository) : base(repository)
+        public DeclareLocationCarController(IRepository<DeclareLocationCar> repository) : base(repository)
         {
         }
     }
