@@ -16,8 +16,6 @@ namespace Entities.Garage.Car
         public virtual ICollection<TraceLocation> TraceLocations { get; set; }
         public int User_Id { get; set; }
         public User User { get; set; }
-
-        public virtual ICollection<User> Users { get; set; }
         public virtual ICollection<Driver.Driver> Drivers { get; set; }
     }
     public class CarConfiguration : IEntityTypeConfiguration<Car>
