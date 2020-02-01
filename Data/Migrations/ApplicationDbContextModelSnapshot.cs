@@ -46,6 +46,122 @@ namespace Data.Migrations
                     b.ToTable("CommisionTransactions");
                 });
 
+            modelBuilder.Entity("Entities.Garage.Car.Car", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Name")
+                        .IsRequired();
+
+                    b.Property<int>("User_Id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("User_Id");
+
+                    b.ToTable("Cars");
+                });
+
+            modelBuilder.Entity("Entities.Garage.Driver.Driver", b =>
+                {
+                    b.Property<int>("Car_Id");
+
+                    b.Property<int>("User_Id");
+
+                    b.Property<int>("Id");
+
+                    b.HasKey("Car_Id", "User_Id");
+
+                    b.HasIndex("User_Id");
+
+                    b.ToTable("Drivers");
+                });
+
+            modelBuilder.Entity("Entities.Garage.Feature.Feature", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("Car_Id");
+
+                    b.Property<int>("FeatureType_Id");
+
+                    b.Property<string>("File");
+
+                    b.Property<bool>("IsActive");
+
+                    b.Property<string>("Value")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Car_Id");
+
+                    b.HasIndex("FeatureType_Id");
+
+                    b.ToTable("Features");
+                });
+
+            modelBuilder.Entity("Entities.Garage.Feature.FeatureType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Value")
+                        .IsRequired();
+
+                    b.Property<string>("ValueType")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.ToTable("FeatureTypes");
+                });
+
+            modelBuilder.Entity("Entities.Location.DeclareLocationCar", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("Car_Id");
+
+                    b.Property<bool>("IsActive");
+
+                    b.Property<string>("Location");
+
+                    b.Property<string>("Name");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Car_Id");
+
+                    b.ToTable("DeclareLocationCars");
+                });
+
+            modelBuilder.Entity("Entities.Location.TraceLocation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("Car_Id");
+
+                    b.Property<string>("Location");
+
+                    b.Property<string>("Name");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Car_Id");
+
+                    b.ToTable("TraceLocations");
+                });
+
             modelBuilder.Entity("Entities.QR.QRCode", b =>
                 {
                     b.Property<Guid>("Id")
@@ -553,6 +669,56 @@ namespace Data.Migrations
                     b.HasOne("Source.Entities.User.User", "User")
                         .WithMany("CommisionTransactions")
                         .HasForeignKey("User_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("Entities.Garage.Car.Car", b =>
+                {
+                    b.HasOne("Source.Entities.User.User", "User")
+                        .WithMany("Cars")
+                        .HasForeignKey("User_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("Entities.Garage.Driver.Driver", b =>
+                {
+                    b.HasOne("Entities.Garage.Car.Car", "Car")
+                        .WithMany("Drivers")
+                        .HasForeignKey("Car_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Source.Entities.User.User", "User")
+                        .WithMany("Drivers")
+                        .HasForeignKey("User_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("Entities.Garage.Feature.Feature", b =>
+                {
+                    b.HasOne("Entities.Garage.Car.Car", "Car")
+                        .WithMany("Features")
+                        .HasForeignKey("Car_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Entities.Garage.Feature.FeatureType", "FeatureType")
+                        .WithMany("Features")
+                        .HasForeignKey("FeatureType_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("Entities.Location.DeclareLocationCar", b =>
+                {
+                    b.HasOne("Entities.Garage.Car.Car", "Car")
+                        .WithMany("DeclareLocationCar")
+                        .HasForeignKey("Car_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("Entities.Location.TraceLocation", b =>
+                {
+                    b.HasOne("Entities.Garage.Car.Car", "Car")
+                        .WithMany("TraceLocations")
+                        .HasForeignKey("Car_Id")
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 
