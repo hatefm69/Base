@@ -5,11 +5,11 @@ using System.Text;
 
 namespace Common.Security
 {
-    public class Aes256CbcEncrypter
+    public static class Aes256CbcEncrypter
     {
         private static readonly Encoding encoding = Encoding.UTF8;
 
-        public static string Encrypt(string plainText, string key)
+        public static string Encrypt(this string plainText, string key)
         {
             try
             {
@@ -49,7 +49,7 @@ namespace Common.Security
             }
         }
 
-        public static string Decrypt(string plainText, string key)
+        public static string Decrypt(this string plainText, string key)
         {
             try
             {

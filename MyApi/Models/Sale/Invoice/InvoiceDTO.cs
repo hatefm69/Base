@@ -14,7 +14,7 @@ namespace Source.Web.Models.Sale.Invoice
     //فاکتور
     public class InvoiceDTO : BaseDto<InvoiceDTO, Entities.Sale.Invoice.Invoice>
     {
-        public int Invoice_Code { get; set; }
+        public string Invoice_Code { get; set; }
         public DateTime Date_Dm { get; set; }
         public string Date_Ds { get; set; }
         public Guid UniqeCode { get; set; }
