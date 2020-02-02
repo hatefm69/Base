@@ -30,6 +30,10 @@ using WebFramework.Configuration;
 using WebFramework.CustomMapping;
 using WebFramework.Middlewares;
 using WebFramework.Swagger;
+using Hangfire;
+using WebFramework.Schedule;
+using Hangfire.Dashboard;
+using Hangfire.Annotations;
 
 namespace MyApi
 {
@@ -66,10 +70,12 @@ namespace MyApi
             services.AddCustomApiVersioning();
 
             services.AddSwagger();
+            services.AddHangfire(x => x.UseSqlServerStorage(Configuration.GetConnectionString("HangFire")));
+            //services.AddHangFire(Configuration);
 
             return services.BuildAutofacServiceProvider();
         }
-
+        
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)
         {
@@ -79,6 +85,14 @@ namespace MyApi
 
             app.UseHsts(env);
 
+            app.UseHangfireDashboard("/dashboard");
+
+            //app.UseHangfireDashboard("/dashboard", new DashboardOptions
+            //{
+            //    Authorization = new[] { new MyAuthorizationFilter() }
+            //});
+
+            app.UseHangfireServer();
             app.UseElmah();
 
             app.UseHttpsRedirection();
@@ -87,7 +101,40 @@ namespace MyApi
 
             app.UseAuthentication();
 
+
+
             app.UseMvc();
+        }
+
+
+    }
+    //public class sss : IDashboardAuthorizationFilter
+    //{
+    //    public bool Authorize([NotNull] DashboardContext context)
+    //    {
+    //        throw new NotImplementedException();
+    //    }
+    //}
+    //public class MyAuthorizationFilter : IDashboardAuthorizationFilter
+    //{
+    //    public bool Authorize(DashboardContext context)
+    //    {
+    //        // In case you need an OWIN context, use the next line, `OwinContext` class
+    //        // is the part of the `Microsoft.Owin` package.
+    //        var owinContext = new OwinContext(context.GetOwinEnvironment());
+
+    //        // Allow all authenticated users to see the Dashboard (potentially dangerous).
+    //        return owinContext.Authentication.User.Identity.IsAuthenticated;
+    //    }
+    //}
+    public class MyAuthorizationFilter : IDashboardAuthorizationFilter
+    {
+        public bool Authorize(DashboardContext context)
+        {
+            var httpContext = context.GetHttpContext();
+
+            // Allow all authenticated users to see the Dashboard (potentially dangerous).
+            return httpContext.User.Identity.IsAuthenticated;
         }
     }
 }
