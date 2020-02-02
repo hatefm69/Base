@@ -72,7 +72,7 @@ namespace WebFramework.Swagger
                 {
                     Flow = "password",
 #if DEBUG
-                                     TokenUrl = "https://token.dinavision.org/api/v1/users/Token",
+                   TokenUrl = "https://localhost:44339/api/v1/users/Token",
 #else
                     TokenUrl = "http://token.dinavision.org/api/v1/users/Token",
 #endif
