@@ -12,6 +12,6 @@ namespace Source.Web.Models.Sale.Product
     public class ProductUnitDTO : BaseDto<ProductUnitDTO, Entities.Sale.Product.ProductUnit>
     {
         public string Value { get; set; }
-        public virtual ICollection<ProductBaseDTO> ProductBases { get; set; }
+        //public virtual ICollection<ProductBaseDTO> ProductBases { get; set; }
     }
 }

@@ -27,7 +27,7 @@ namespace Source.Web.Models.Sale.Invoice
         public virtual StateSale State { get; set; }
         public int? PreInvoice_Id { get; set; }
 
-        public virtual PreInvoice.PreInvoiceDTO PreInvoice { get; set; }
+        //public virtual PreInvoice.PreInvoiceDTO PreInvoice { get; set; }
         public virtual ICollection<Product.ProductDTO> Products { get; set; }
         public override void CustomMappings(IMappingExpression<Entities.Sale.Invoice.Invoice, InvoiceDTO> mappingExpression)
         {

@@ -12,8 +12,8 @@ namespace Source.Web.Models.Sale.Branch
    public class BranchDTO : BaseDto<BranchDTO, Entities.Sale.Branch.Branch>
     {
         public string Branch_Name { get; set; }
-        public virtual ICollection<Contact.ContactDTO> Contacts { get; set; }
-        public virtual ICollection<Invoice.InvoiceDTO> Invoices { get; set; }
-        public virtual ICollection<PreInvoice.PreInvoiceDTO> PreInvoices { get; set; }
+        //public virtual ICollection<Contact.ContactDTO> Contacts { get; set; }
+        //public virtual ICollection<Invoice.InvoiceDTO> Invoices { get; set; }
+        //public virtual ICollection<PreInvoice.PreInvoiceDTO> PreInvoices { get; set; }
     }
 }

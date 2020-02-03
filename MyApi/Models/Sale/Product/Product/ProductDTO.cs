@@ -15,11 +15,11 @@ namespace Source.Web.Models.Sale.Product
         public int Product_QTY { get; set; }
         public decimal Product_Price { get; set; }
         public int ProductBase_Id { get; set; }
-        public virtual ProductBaseDTO ProductBase { get; set; }
+        //public virtual ProductBaseDTO ProductBase { get; set; }
         public int? Product_State_Id { get; set; }
-        public virtual StateProductDTO Product_State { get; set; }
+        //public virtual StateProductDTO Product_State { get; set; }
         public int? Preinvoice_Id { get; set; }
-        public PreInvoice.PreInvoiceDTO PreInvoice { get; set; }
+        //public PreInvoice.PreInvoiceDTO PreInvoice { get; set; }
         public int? Invoice_Id { get; set; }
         public Invoice.InvoiceDTO Invoice { get; set; }
         public override void CustomMappings(IMappingExpression<Entities.Sale.Product.Product, ProductDTO> mappingExpression)

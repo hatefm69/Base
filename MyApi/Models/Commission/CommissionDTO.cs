@@ -14,8 +14,8 @@ namespace Source.Web.Models.Commission
     // انتصاب کامیشن
     public class CommissionDTO : BaseDto<CommissionDTO, Entities.Commission.Commission>
     {
-        public int Product_Id { get; set; }
-        public virtual ProductBaseDTO Product { get; set; }
+        //public int Product_Id { get; set; }
+        //public virtual ProductBaseDTO Product { get; set; }
         public int Value { get; set; }
         public virtual CommisionTypeDTO CommissionType { get; set; }
         public int CommissionType_Id { get; set; }
