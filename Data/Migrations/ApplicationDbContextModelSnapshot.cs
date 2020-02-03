@@ -46,7 +46,7 @@ namespace Data.Migrations
                     b.ToTable("CommisionTransactions");
                 });
 
-            modelBuilder.Entity("Entities.Files.File", b =>
+            modelBuilder.Entity("Entities.FilesUpload.File", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -72,13 +72,15 @@ namespace Data.Migrations
                     b.ToTable("Files");
                 });
 
-            modelBuilder.Entity("Entities.Files.FileType", b =>
+            modelBuilder.Entity("Entities.FilesUpload.FileType", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<string>("MIME")
+                    b.Property<string>("Extension");
+
+                    b.Property<string>("MIME_Type")
                         .IsRequired();
 
                     b.Property<string>("Value")
@@ -716,9 +718,9 @@ namespace Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 
-            modelBuilder.Entity("Entities.Files.File", b =>
+            modelBuilder.Entity("Entities.FilesUpload.File", b =>
                 {
-                    b.HasOne("Entities.Files.FileType", "FileType")
+                    b.HasOne("Entities.FilesUpload.FileType", "FileType")
                         .WithMany("Files")
                         .HasForeignKey("FileType_Id")
                         .OnDelete(DeleteBehavior.Restrict);
