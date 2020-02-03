@@ -46,6 +46,49 @@ namespace Data.Migrations
                     b.ToTable("CommisionTransactions");
                 });
 
+            modelBuilder.Entity("Entities.Files.File", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("AttachId");
+
+                    b.Property<string>("AttachType")
+                        .IsRequired();
+
+                    b.Property<string>("FileName")
+                        .IsRequired();
+
+                    b.Property<int>("FileType_Id");
+
+                    b.Property<string>("Path")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FileType_Id");
+
+                    b.ToTable("Files");
+                });
+
+            modelBuilder.Entity("Entities.Files.FileType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("MIME")
+                        .IsRequired();
+
+                    b.Property<string>("Value")
+                        .IsRequired();
+
+                    b.HasKey("Id");
+
+                    b.ToTable("FileTypes");
+                });
+
             modelBuilder.Entity("Entities.Garage.Car.Car", b =>
                 {
                     b.Property<int>("Id")
@@ -385,7 +428,8 @@ namespace Data.Migrations
 
                     b.Property<string>("Date_Ds");
 
-                    b.Property<int>("Invoice_Code");
+                    b.Property<string>("Invoice_Code")
+                        .IsRequired();
 
                     b.Property<int?>("PreInvoice_Id");
 
@@ -669,6 +713,14 @@ namespace Data.Migrations
                     b.HasOne("Source.Entities.User.User", "User")
                         .WithMany("CommisionTransactions")
                         .HasForeignKey("User_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("Entities.Files.File", b =>
+                {
+                    b.HasOne("Entities.Files.FileType", "FileType")
+                        .WithMany("Files")
+                        .HasForeignKey("FileType_Id")
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 
