@@ -11,6 +11,8 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Logging;
 using WebFramework.Api;
+using Newtonsoft.Json.Serialization;
+using System.Linq;
 
 namespace WebFramework.Middlewares
 {
@@ -21,7 +23,15 @@ namespace WebFramework.Middlewares
             return builder.UseMiddleware<CustomExceptionHandlerMiddleware>();
         }
     }
-
+    public class LowercaseContractResolver : DefaultContractResolver
+    {
+        protected override string ResolvePropertyName(string propertyName)
+        {
+            var t = propertyName.ToCharArray().ToList();
+        
+            return t[0].ToString().ToLowerInvariant()+string.Join("", t.Skip(1));
+        }
+    }
     public class CustomExceptionHandlerMiddleware
     {
         private readonly RequestDelegate _next;
@@ -65,10 +75,13 @@ namespace WebFramework.Middlewares
                         dic.Add("InnerException.Exception", exception.InnerException.Message);
                         dic.Add("InnerException.StackTrace", exception.InnerException.StackTrace);
                     }
-                    if (exception.AdditionalData != null)
-                        dic.Add("AdditionalData", JsonConvert.SerializeObject(exception.AdditionalData));
+                    var settings = new JsonSerializerSettings();
+                    settings.ContractResolver = new LowercaseContractResolver();
 
-                    message = JsonConvert.SerializeObject(dic);
+                    if (exception.AdditionalData != null)
+                        dic.Add("AdditionalData", JsonConvert.SerializeObject(exception.AdditionalData,Formatting.Indented,settings));
+
+                    message = JsonConvert.SerializeObject(dic,Formatting.Indented,settings);
                 }
                 else
                 {
@@ -99,7 +112,9 @@ namespace WebFramework.Middlewares
                         ["Exception"] = exception.Message,
                         ["StackTrace"] = exception.StackTrace,
                     };
-                    message = JsonConvert.SerializeObject(dic);
+                    var settings = new JsonSerializerSettings();
+                    settings.ContractResolver = new LowercaseContractResolver();
+                    message = JsonConvert.SerializeObject(dic, Formatting.Indented, settings); ;
                 }
                 await WriteToResponseAsync();
             }
@@ -110,7 +125,11 @@ namespace WebFramework.Middlewares
                     throw new InvalidOperationException("The response has already started, the http status code middleware will not be executed.");
 
                 var result = new ApiResult(false, apiStatusCode, message);
-                var json = JsonConvert.SerializeObject(result);
+
+                var settings = new JsonSerializerSettings();
+                settings.ContractResolver = new LowercaseContractResolver();
+
+                var json = JsonConvert.SerializeObject(result,Formatting.Indented,settings);
 
                 context.Response.StatusCode = (int)httpStatusCode;
                 context.Response.ContentType = "application/json";
@@ -131,8 +150,9 @@ namespace WebFramework.Middlewares
                     };
                     if (exception is SecurityTokenExpiredException tokenException)
                         dic.Add("Expires", tokenException.Expires.ToString());
-
-                    message = JsonConvert.SerializeObject(dic);
+                    var settings = new JsonSerializerSettings();
+                    settings.ContractResolver = new LowercaseContractResolver();
+                    message = JsonConvert.SerializeObject(dic,Formatting.Indented,settings);
                 }
             }
         }
