@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Entities.Files
+namespace Entities.FilesUpload
 {
     public class File:BaseEntity
     {

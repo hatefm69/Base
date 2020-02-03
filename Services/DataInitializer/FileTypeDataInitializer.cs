@@ -1,5 +1,5 @@
 ﻿using Data.Repositories;
-using Entities.Files;
+using Entities.FilesUpload;
 using System;
 using System.Collections.Generic;
 using System.Text;
