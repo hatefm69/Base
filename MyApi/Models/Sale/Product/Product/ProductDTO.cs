@@ -21,7 +21,7 @@ namespace Source.Web.Models.Sale.Product
         public int? Preinvoice_Id { get; set; }
         //public PreInvoice.PreInvoiceDTO PreInvoice { get; set; }
         public int? Invoice_Id { get; set; }
-        public Invoice.InvoiceDTO Invoice { get; set; }
+        //public Invoice.InvoiceDTO Invoice { get; set; }
         public override void CustomMappings(IMappingExpression<Entities.Sale.Product.Product, ProductDTO> mappingExpression)
         {
             //mappingExpression.ForMember(
