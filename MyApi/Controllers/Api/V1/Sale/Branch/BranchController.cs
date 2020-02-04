@@ -31,8 +31,6 @@ namespace Source.Web.V1.Controllers.Branch
         {
             var t = await fileRepository.TableNoTracking.FirstOrDefaultAsync(z => z.AttachId == id && z.AttachType == "Branch");
 
-
-
             var b = await System.IO.File.ReadAllBytesAsync(t.Path + "/" + t.FileName);
 
             return File(b, t.FileType.MIME_Type);
@@ -47,7 +45,6 @@ namespace Source.Web.V1.Controllers.Branch
                 var extension = file.FileName.Substring(file.FileName.LastIndexOf(".") + 1);
                 type = new FileType { Extension = extension, MIME_Type = file.ContentType, Value = file.ContentType };
                 await fileTypeRepository.AddAsync(type, cancellationToken);
-
             }
 
             await fileRepository.AddAsync(new File
@@ -59,13 +56,8 @@ namespace Source.Web.V1.Controllers.Branch
                 FileType_Id = type.Id
             }, cancellationToken);
 
-
-
             return Ok();
-
-
         }
-
     }
     public class BranchController : CrudController<Models.Sale.Branch.BranchDTO, Models.Sale.Branch.BranchVM, Entities.Sale.Branch.Branch>
     {
@@ -78,7 +70,5 @@ namespace Source.Web.V1.Controllers.Branch
             this.fileRepository = fileRepository;
             this.branchRepository = branchRepository;
         }
-      
-
     }
 }
