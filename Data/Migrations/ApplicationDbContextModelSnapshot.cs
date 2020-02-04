@@ -410,6 +410,8 @@ namespace Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+                    b.Property<string>("Branch_Code");
+
                     b.Property<string>("Branch_Name")
                         .IsRequired();
 

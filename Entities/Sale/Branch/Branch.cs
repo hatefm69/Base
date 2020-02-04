@@ -10,6 +10,7 @@ namespace Source.Entities.Sale.Branch
     //شعبه ها
    public class Branch:BaseEntity
     {
+        public string Branch_Code { get; set; }
         public string Branch_Name{ get; set; }
         public virtual ICollection<Contact.Contact> Contacts{ get; set; }
         public virtual ICollection<Invoice.Invoice> Invoices{ get; set; }
