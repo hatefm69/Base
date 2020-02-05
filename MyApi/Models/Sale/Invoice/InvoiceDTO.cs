@@ -44,6 +44,8 @@ namespace Source.Web.Models.Sale.Invoice
         public DateTime Date_Dm { get; set; }
         public string Date_Ds { get; set; }
         public Guid UniqeCode { get; set; }
+        public int? Branch_Id { get; set; }
+
         public Branch.BranchDTO Branch { get; set; }
         public virtual User.UserDTO User { get; set; }
         public virtual StateSale State { get; set; }
@@ -52,7 +54,7 @@ namespace Source.Web.Models.Sale.Invoice
         public string Salcust_Cu { get; set; }
         public string Salcust_Tp { get; set; }
         public int Salcust_Si { get; set; }
-
+        public int? User_Id { get; set; }
         public override void CustomMappings(IMappingExpression<Entities.Sale.Invoice.Invoice, InvoiceFaragostarDTO> mappingExpression)
         {
             //mappingExpression.ForMember(

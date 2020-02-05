@@ -31,7 +31,7 @@ namespace Source.Web.Models.Sale.Product
     }
     public class ProductOnFactorDTO : BaseDto<ProductOnFactorDTO, Entities.Sale.Product.Product>
     {
-        public ProductBaseDTO ProductBase { get; set; }
+        public ProductBaseFaragostarDTO ProductBase { get; set; }
         public int Product_QTY { get; set; }
         public StateProductDTO Product_State { get; set; }
         public decimal Product_Price { get; set; }
