@@ -13,6 +13,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Internal;
 using Microsoft.Extensions.Configuration;
+using MyApi.Models.QR;
 using Source.Web.Models.Sale.Branch;
 using Source.Web.Models.Sale.Invoice;
 using Source.Web.Models.Sale.Product;
@@ -60,7 +61,7 @@ namespace Source.Web.V1.Controllers.Invoice
 
         }
         [HttpPost("Faragostar/[action]")]
-        public async Task<ApiResult<string>> SetInvoiceFaragostar([FromBody]InvoiceFaragostarDTO invoiceModel, QRCode qrModel, CancellationToken cancellationToken)
+        public async Task<ApiResult<string>> SetInvoiceFaragostar([FromBody]InvoiceFaragostarDTO invoiceModel, CancellationToken cancellationToken)
         {
             var list = repositoryProductBase.TableNoTracking.Select(z => z.Product_Code).ToList();
 
@@ -118,22 +119,37 @@ namespace Source.Web.V1.Controllers.Invoice
 
             return BadRequest();
         }
+
+
+
         private string createQr(InvoiceFaragostarDTO invoiceModel)
         {
 
-            var t = new QRCode
+            var t = new QRCodeDTO
             {
-                Customer_Code = invoiceModel.Salcust_Cu,
+                User_Id = invoiceModel.Salcust_Cu,
                 Invoice_Code = invoiceModel.Invoice_Code,
-                User_Id = (invoiceModel.User_Id ?? 0).ToString(),
-                Date_Dm = DateTime.Now
+                Mechanical_Code = (invoiceModel.User_Id ?? 0).ToString(),
+                //Date_Dm = DateTime.Now
             };
 
-            var g = MyApi.Models.QR.QRCodeDTO.FromEntity(t);
-            var gg = g.ToJson(t);
-
+            //var g = MyApi.Models.QR.QRCodeDTO.FromEntity(t);
+            var gg = t.ToJson(t);
+          
             return gg.Encrypt(_siteSetting.PassKeyEncrypt);
             //gg.Encrypt()
+
+        }
+        [HttpGet("Faragostar/[action]")]
+        public async Task<ActionResult<InvoiceDTO>> SetInvoiceFaragostarQR(string QR)
+        {
+            var src = QR.Decrypt(_siteSetting.PassKeyEncrypt);
+
+            var objQR = InvoiceDTO.FromJson(src);
+
+            var model = await repositoryInvoice.TableNoTracking.FirstOrDefaultAsync(z => z.Invoice_Code == objQR.Invoice_Code);
+
+            return InvoiceDTO.FromEntity(model);
 
         }
     }
@@ -156,7 +172,6 @@ namespace Source.Web.V1.Controllers.Invoice
             this.repositoryBranch = repositoryBranch;
             this.repositoryProductBase = repositoryProductBase;
         }
-
 
 
     }
