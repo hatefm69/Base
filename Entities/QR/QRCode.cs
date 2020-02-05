@@ -9,7 +9,7 @@ namespace Entities.QR
     //وضعیت فاکتور  و پیش فاکتور
     public class QRCode : BaseEntity<Guid>
     {
-        public string Mechanical_Code { get; set; }
+        public string User_Id { get; set; }
         public string Invoice_Code { get; set; }
         public DateTime Date_Dm { get; set; }
         public string Customer_Code { get; set; }

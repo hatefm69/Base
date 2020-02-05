@@ -5,6 +5,13 @@ using WebFramework.CustomMapping;
 
 namespace WebFramework.Api
 {
+    public static class Jsons<TDto>
+    {
+        public static TDto FromJson(string json)
+        {
+            return Newtonsoft.Json.JsonConvert.DeserializeObject<TDto>(json);
+        }
+    }
     public abstract class BaseDto<TDto, TEntity, TKey> : IHaveCustomMapping
         where TDto : class, new()
         where TEntity : BaseEntity<TKey>, new()
@@ -16,11 +23,16 @@ namespace WebFramework.Api
         {
             return Mapper.Map<TEntity>(CastToDerivedClass(this));
         }
+        public string ToJson(TEntity entity)
+        {
+            return Newtonsoft.Json.JsonConvert.SerializeObject(entity);
+        }
 
         public TEntity ToEntity(TEntity entity)
         {
             return Mapper.Map(CastToDerivedClass(this), entity);
         }
+
 
         public static TDto FromEntity(TEntity model)
         {

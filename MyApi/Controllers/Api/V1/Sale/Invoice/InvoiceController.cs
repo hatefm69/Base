@@ -4,6 +4,7 @@ using System.Linq;
 using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
+using Common;
 using Common.Security;
 using Data.Repositories;
 using Entities.QR;
@@ -11,6 +12,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Internal;
+using Microsoft.Extensions.Configuration;
 using Source.Web.Models.Sale.Branch;
 using Source.Web.Models.Sale.Invoice;
 using Source.Web.Models.Sale.Product;
@@ -37,103 +39,102 @@ namespace Source.Web.V1.Controllers.Invoice
         IRepository<Entities.Sale.Branch.Branch> repositoryBranch;
         IRepository<Entities.Sale.Product.ProductBase> repositoryProductBase;
         IRepository<Entities.Sale.Product.ProductUnit> repositoryProductUnit;
+        IConfiguration Configuration;
+        private SiteSettings _siteSetting;
 
         public InvoiceFaragostarController(
                  IRepository<Entities.Sale.Invoice.Invoice> repositoryInvoice,
           IRepository<Entities.Sale.Branch.Branch> repositoryBranch,
           IRepository<Entities.Sale.Product.ProductBase> repositoryProductBase
-            , IRepository<Entities.Sale.Product.ProductUnit> repositoryProductUnit
+            , IRepository<Entities.Sale.Product.ProductUnit> repositoryProductUnit,
+           IConfiguration Configuration
             )
         {
             this.repositoryInvoice = repositoryInvoice;
             this.repositoryBranch = repositoryBranch;
             this.repositoryProductBase = repositoryProductBase;
             this.repositoryProductUnit = repositoryProductUnit;
+            this.Configuration = Configuration;
+
+            _siteSetting = Configuration.GetSection(nameof(SiteSettings)).Get<SiteSettings>();
+
         }
         [HttpPost("Faragostar/[action]")]
-        public async Task<ApiResult> SetInvoiceFaragostar([FromBody]InvoiceFaragostarDTO invoiceModel, QRCode qrModel, CancellationToken cancellationToken)
+        public async Task<ApiResult<string>> SetInvoiceFaragostar([FromBody]InvoiceFaragostarDTO invoiceModel, QRCode qrModel, CancellationToken cancellationToken)
         {
-            try
+            var list = repositoryProductBase.TableNoTracking.Select(z => z.Product_Code).ToList();
+
+            var product = invoiceModel.Products.Where(z => list.Contains(z.ProductBase.Product_Code));
+            var newProduct = invoiceModel.Products.Where(z => !list.Contains(z.ProductBase.Product_Code));
+            //ذخیره کالا جدید
+            var newProductEntity = newProduct.Select(z => z.ToEntity().ProductBase).ToList();
+            await repositoryProductBase.AddRangeAsync(newProductEntity, cancellationToken, false);
+
+            var branch = repositoryBranch.TableNoTracking.FirstOrDefaultAsync(z => z.Branch_Code == invoiceModel.Branch.Branch_Code).Result;
+
+            if (branch == null)
             {
-
-                //var list = invoiceModel.Products.ToList().Select(z => z.ProductBase.Product_Code).ToList();
-
-                var list = repositoryProductBase.TableNoTracking.Select(z => z.Product_Code).ToList();
-
-                var product = invoiceModel.Products.Where(z => list.Contains(z.ProductBase.Product_Code));
-                var newProduct = invoiceModel.Products.Where(z => !list.Contains(z.ProductBase.Product_Code));
-                //ذخیره کالا جدید
-                var newProductEntity = newProduct.Select(z => z.ToEntity().ProductBase).ToList();
-                await repositoryProductBase.AddRangeAsync(newProductEntity, cancellationToken, false);
-
-                var branch = repositoryBranch.TableNoTracking.FirstOrDefaultAsync(z => z.Branch_Code == invoiceModel.Branch.Branch_Code).Result;
-
-                if (branch == null)
+                branch = new Entities.Sale.Branch.Branch
                 {
-                    branch = new Entities.Sale.Branch.Branch
-                    {
-                        Branch_Code = invoiceModel.Branch.Branch_Code,
-                        Branch_Name = invoiceModel.Branch.Branch_Name
-                    };
-                    //ذحیره شعبه
-                    await repositoryBranch.AddAsync(branch, cancellationToken, false);
-                }
-                invoiceModel.Branch_Id = branch.Id;
-                invoiceModel.Branch = null;
-                //invoiceModel.Branch = BranchDTO.FromEntity(branch);
-
-
-
-
-
-                invoiceModel.Products = (newProduct.Union(product)).ToList().Select(z => new ProductOnFactorDTO
-                {
-                    ProductBase = z.ProductBase, //ProductBaseDTO.FromEntity(z.ProductBase.First(x => x.ProductBase.Product_Code == z.Product_Code).ProductBase),
-                    Product_Price = invoiceModel.Products.First(x => x.ProductBase.Product_Code == z.ProductBase.Product_Code).Product_Price,
-                    Product_QTY = invoiceModel.Products.First(x => x.ProductBase.Product_Code == z.ProductBase.Product_Code).Product_QTY
-                }).ToList();
-
-                var p = invoiceModel.Products.ToList();
-
-      
-                invoiceModel.Products = p.ToList();
-
-                var t = invoiceModel.Products.Select(z => z.ProductBase.Unit.ToEntity()).GroupBy(z=>z.Value).ToList().Select(z=>z.FirstOrDefault()) .ToList();
-    
-                await repositoryProductUnit.AddRangeAsync(t.ToList(), cancellationToken,false);
-
-
-
-                p.ForEach((w) =>
-                {
-                    //if (w.ProductBase.Unit_Id == 0)
-                    {
-                        w.ProductBase.Unit_Id = t.FirstOrDefault(z=>z.Value==w.ProductBase.Unit.Value).Id;
-                        //w.ProductBase.Unit = new ProductUnitDTO
-                        //{
-                        //    Value = "عدد",
-                        //    Id = 0
-                        //    // Value = invoiceModel.Products.First(x => x.ProductBase.Product_Code == w.ProductBase.Product_Code).ProductBase.Unit
-                        //};
-                    }
-                });
-
-
-                var entity = invoiceModel.ToEntity();
-
-                await repositoryInvoice.AddAsync(entity, cancellationToken, true);
-                if (entity.Id > 0)
-                {
-                    return Ok();
-                }
+                    Branch_Code = invoiceModel.Branch.Branch_Code,
+                    Branch_Name = invoiceModel.Branch.Branch_Name
+                };
+                //ذحیره شعبه
+                await repositoryBranch.AddAsync(branch, cancellationToken, false);
             }
-            catch (Exception ex)
-            {
+            invoiceModel.Branch_Id = branch.Id;
+            invoiceModel.Branch = null;
 
-                throw;
+            invoiceModel.Products = (newProduct.Union(product)).ToList().Select(z => new ProductOnFactorDTO
+            {
+                ProductBase = z.ProductBase, //ProductBaseDTO.FromEntity(z.ProductBase.First(x => x.ProductBase.Product_Code == z.Product_Code).ProductBase),
+                Product_Price = invoiceModel.Products.First(x => x.ProductBase.Product_Code == z.ProductBase.Product_Code).Product_Price,
+                Product_QTY = invoiceModel.Products.First(x => x.ProductBase.Product_Code == z.ProductBase.Product_Code).Product_QTY
+            }).ToList();
+
+            var p = invoiceModel.Products.ToList();
+
+            invoiceModel.Products = p.ToList();
+
+            var t = invoiceModel.Products.Select(z => z.ProductBase.Unit.ToEntity()).GroupBy(z => z.Value).ToList().Select(z => z.FirstOrDefault()).ToList();
+
+            await repositoryProductUnit.AddRangeAsync(t.ToList(), cancellationToken, false);
+
+            p.ForEach((w) =>
+            {
+                {
+                    w.ProductBase.Unit_Id = t.FirstOrDefault(z => z.Value == w.ProductBase.Unit.Value).Id;
+                }
+            });
+
+            var entity = invoiceModel.ToEntity();
+
+            await repositoryInvoice.AddAsync(entity, cancellationToken, true);
+
+            if (entity.Id > 0)
+            {
+                return Ok(createQr(invoiceModel));
             }
 
-            return Ok();
+            return BadRequest();
+        }
+        private string createQr(InvoiceFaragostarDTO invoiceModel)
+        {
+
+            var t = new QRCode
+            {
+                Customer_Code = invoiceModel.Salcust_Cu,
+                Invoice_Code = invoiceModel.Invoice_Code,
+                User_Id = (invoiceModel.User_Id ?? 0).ToString(),
+                Date_Dm = DateTime.Now
+            };
+
+            var g = MyApi.Models.QR.QRCodeDTO.FromEntity(t);
+            var gg = g.ToJson(t);
+
+            return gg.Encrypt(_siteSetting.PassKeyEncrypt);
+            //gg.Encrypt()
+
         }
     }
 

@@ -5,6 +5,7 @@
         public string ElmahPath { get; set; }
         public JwtSettings JwtSettings { get; set; }
         public IdentitySettings IdentitySettings { get; set; }
+        public string PassKeyEncrypt { get; set; }
     }
 
     public class IdentitySettings
