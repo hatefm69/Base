@@ -82,7 +82,7 @@ namespace MyApi
             app.IntializeDatabase();
 
             app.UseCustomExceptionHandler();
-
+            app.UseStaticFiles();
             app.UseHsts(env);
 
             app.UseHangfireDashboard("/dashboard");
