@@ -80,7 +80,7 @@ namespace Source.Web.V1.Controllers.Branch
             }
 
 
-            await fileRepository.DeleteRangeAsync(, cancellationToken);
+            await fileRepository.DeleteRangeAsync(fileRepository.Table.Where(z=>z.AttachId== id && z.AttachType=="Branch").ToList(),cancellationToken);
             var fil = new File
             {
                 AttachType = "Branch",
@@ -91,7 +91,7 @@ namespace Source.Web.V1.Controllers.Branch
             };
             await fileRepository.AddAsync(fil, cancellationToken);
             if (fil.Id > 0)
-                return Ok();
+                return Ok(fil);
             else
 
                 return BadRequest();
@@ -122,7 +122,7 @@ namespace Source.Web.V1.Controllers.Branch
                 return NotFound("تصویری یافت نشد");
 
             var dto = BranchByImageDTO.FromEntity(branch);
-            dto.url = t.Path.Replace("\\", "/");
+            dto.url = t.Path.Replace("\\","/");
 
             return dto;
         }
@@ -148,7 +148,7 @@ namespace Source.Web.V1.Controllers.Branch
 
             return dto;
         }
-
+ 
         [HttpGet("[action]")]
         public async Task<ApiResult<List<BranchByImageDTO>>> GetAllUrlImage(CancellationToken cancellation)
         {
@@ -162,9 +162,9 @@ namespace Source.Web.V1.Controllers.Branch
                                     Branch_Code = b.Branch_Code,
                                     Branch_Name = b.Branch_Name,
                                     Id = b.Id,
-                                    url = f == null ? string.Empty : f.Path
+                                    url = f == null ? string.Empty : f.Path.Replace("\\","/")
                                 }).ToListAsync(cancellation);
-
+ 
             return result.ToList();
         }
 
