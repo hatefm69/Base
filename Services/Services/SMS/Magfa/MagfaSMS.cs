@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Common;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
@@ -149,19 +150,26 @@ namespace Services.Services.SMS.Magfa
             return sb.ToString();
         }
     }
-   public class MagfaSMS
+   public class MagfaSMS: ISMS, IScopedDependency
     {
         private readonly String username;
         private readonly String password;
         private readonly String domain;
         private readonly RequestHandler requestHandler;
         private readonly string sndNumTextBox;
-        public MagfaSMS(string userName,string password,string domain,string Host,int proxy_port,string proxyUsername, string proxyPassword,string sndNumTextBox)
+        private readonly string udh;
+        private readonly string coding;
+        private readonly string chkMessageId;
+
+        public MagfaSMS(string userName,string password,string domain,string Host,int proxy_port,string proxyUsername, string proxyPassword,string sndNumTextBox,string chkMessageId,string coding,string udh)
         {
             this.username = userName;
             this.password = password;
             this.domain = domain;
             this.sndNumTextBox = sndNumTextBox;
+            this.udh = udh;
+            this.coding = coding;
+            this.chkMessageId = chkMessageId;
 
             String proxyHost = Host;
             if (proxyHost.Length == 0)
@@ -177,7 +185,7 @@ namespace Services.Services.SMS.Magfa
         {
             return "[" + System.DateTime.Now.ToLongTimeString() + "]  -  ";
         }
-        public string sendMessage(string recNum ,string message,string udh,string coding,string chkMessageId)
+        private string sendMessage(string recNum ,string message,string udh,string coding,string chkMessageId)
         {
             var messageResult = string.Empty;
             try
@@ -217,6 +225,11 @@ namespace Services.Services.SMS.Magfa
                 //enqueueButton.Text = "Enqueue";
             }
             return message;
+        }
+
+        public string send(string number, string message)
+        {
+           return sendMessage(number, message, udh, coding, chkMessageId);
         }
     }
 }
