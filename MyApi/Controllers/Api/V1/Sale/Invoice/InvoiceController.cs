@@ -135,19 +135,20 @@ namespace Source.Web.V1.Controllers.Invoice
 
             //var g = MyApi.Models.QR.QRCodeDTO.FromEntity(t);
             var gg = t.ToJson(t);
-          
+
             return gg.Encrypt(_siteSetting.PassKeyEncrypt);
             //gg.Encrypt()
 
         }
         [HttpGet("Faragostar/[action]")]
-        public async Task<ActionResult<InvoiceDTO>> SetInvoiceFaragostarQR(string QR)
+        public async Task<ActionResult<InvoiceDTO>> GetInvoiceFaragostarQR(string QR)
         {
+
             var src = QR.Decrypt(_siteSetting.PassKeyEncrypt);
+            var r = QRCodeDTO.FromJson(src);
 
-            var objQR = InvoiceDTO.FromJson(src);
 
-            var model = await repositoryInvoice.TableNoTracking.FirstOrDefaultAsync(z => z.Invoice_Code == objQR.Invoice_Code);
+            var model = await repositoryInvoice.TableNoTracking.Include(z => z.Products).ThenInclude(z => z.ProductBase).ThenInclude(z => z.Unit).Include(z => z.Branch).ThenInclude(x => x.Contacts).FirstOrDefaultAsync(z => z.Invoice_Code == r.Invoice_Code);
 
             return InvoiceDTO.FromEntity(model);
 
