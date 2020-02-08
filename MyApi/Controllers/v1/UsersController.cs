@@ -37,8 +37,8 @@ namespace MyApi.Controllers.v1
         private readonly RoleManager<Role> roleManager;
         private readonly SignInManager<User> signInManager;
 
-        public UsersController(IUserRepository userRepository, ILogger<UsersController> logger, IJwtService jwtService,ISMS SMSService,
-            UserManager<User> userManager, RoleManager<Role> roleManager, SignInManager<User> signInManager)
+        public UsersController(IUserRepository userRepository, ILogger<UsersController> logger, IJwtService jwtService,
+            UserManager<User> userManager, RoleManager<Role> roleManager, SignInManager<User> signInManager, ISMS SMSService)
         {
             this.userRepository = userRepository;
             this.logger = logger;

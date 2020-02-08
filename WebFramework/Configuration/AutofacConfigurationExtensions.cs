@@ -7,6 +7,7 @@ using Entities;
 using Microsoft.Extensions.DependencyInjection;
 using Services;
 using Services.DataInitializer;
+using Services.Services.SMS.Magfa;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -47,6 +48,12 @@ namespace WebFramework.Configuration
                 .AssignableTo<ISingletonDependency>()
                 .AsImplementedInterfaces()
                 .SingleInstance();
+
+            containerBuilder.RegisterAssemblyTypes(commonAssembly, entitiesAssembly, dataAssembly, servicesAssembly)
+              .AssignableTo<ISMS>()
+              .AsImplementedInterfaces()
+              .SingleInstance();
+
         }
 
         public static IServiceProvider BuildAutofacServiceProvider(this IServiceCollection services)

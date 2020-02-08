@@ -150,7 +150,7 @@ namespace Services.Services.SMS.Magfa
             return sb.ToString();
         }
     }
-   public class MagfaSMS: ISMS, IScopedDependency
+   public class MagfaSMS: ISMS
     {
         private readonly String username;
         private readonly String password;
