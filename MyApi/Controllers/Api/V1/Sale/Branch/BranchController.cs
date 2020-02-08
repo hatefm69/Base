@@ -70,7 +70,17 @@ namespace Source.Web.V1.Controllers.Branch
                 type = new FileType { Extension = extension, MIME_Type = file.ContentType, Value = file.ContentType };
                 await fileTypeRepository.AddAsync(type, cancellationToken);
             }
-            await fileRepository.DeleteRangeAsync(fileRepository.Table.Where(z=>z.AttachId== id && z.AttachType=="Branch").ToList(),cancellationToken);
+
+            foreach (var item in fileRepository.Table.Where(z => z.AttachId == id && z.AttachType == "Branch").ToList())
+            {
+                var pathDelete = System.IO.Path.Combine(hostingEnvironment.WebRootPath, item.Path);
+
+                if (System.IO.File.Exists(pathDelete))
+                    System.IO.File.Delete(pathDelete);
+            }
+
+
+            await fileRepository.DeleteRangeAsync(, cancellationToken);
             var fil = new File
             {
                 AttachType = "Branch",
@@ -112,7 +122,7 @@ namespace Source.Web.V1.Controllers.Branch
                 return NotFound("تصویری یافت نشد");
 
             var dto = BranchByImageDTO.FromEntity(branch);
-            dto.url = t.Path.Replace("\\","/");
+            dto.url = t.Path.Replace("\\", "/");
 
             return dto;
         }
@@ -138,7 +148,7 @@ namespace Source.Web.V1.Controllers.Branch
 
             return dto;
         }
- 
+
         [HttpGet("[action]")]
         public async Task<ApiResult<List<BranchByImageDTO>>> GetAllUrlImage(CancellationToken cancellation)
         {
@@ -154,7 +164,7 @@ namespace Source.Web.V1.Controllers.Branch
                                     Id = b.Id,
                                     url = f == null ? string.Empty : f.Path
                                 }).ToListAsync(cancellation);
- 
+
             return result.ToList();
         }
 
