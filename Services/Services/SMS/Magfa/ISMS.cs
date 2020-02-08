@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Services.Services.SMS.Magfa
 {
-   public interface ISMS
+   public interface ISMS:IScopedDependency
     {
        string send(string number, string message);
     }
