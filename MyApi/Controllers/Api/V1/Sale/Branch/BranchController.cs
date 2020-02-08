@@ -64,13 +64,6 @@ namespace Source.Web.V1.Controllers.Branch
 
             return File(b, fileType.MIME_Type);
         }
-
-    //    public async Task<string> sss()
-    //    {
-    //        string path = System.IO.Path.Combine(HttpContext.Current.Server.MapPath("jsonFileDirName"), "file.json");
-    //    TextReader tr = new StreamReader(path);
-    //}
-
         [HttpPut("[action]")]
         public async Task<IActionResult> SetImage(int id, IFormFile file, CancellationToken cancellationToken)
         {
