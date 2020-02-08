@@ -54,21 +54,13 @@ namespace Source.Web.V1.Controllers.Branch
             this.branchRepository = branchRepository;
             this.hostingEnvironment = hostingEnvironment;
         }
-        [HttpGet("[action]/{id:int}")]
-        public async Task<IActionResult> GetByImage(int id)
-        {
-            var t = await fileRepository.TableNoTracking.FirstOrDefaultAsync(z => z.AttachId == id && z.AttachType == "Branch");
-            var fileType = fileTypeRepository.GetById(t.FileType_Id);
 
-            var b = await System.IO.File.ReadAllBytesAsync(t.Path);
-
-            return File(b, fileType.MIME_Type);
-        }
         [HttpPut("[action]")]
         public async Task<IActionResult> SetImage(int id, IFormFile file, CancellationToken cancellationToken)
         {
-            var uploads = System.IO.Path.Combine(hostingEnvironment.WebRootPath, "uploads", file.FileName);
-
+            var uploads = System.IO.Path.Combine(hostingEnvironment.WebRootPath, "images\\branchs", file.FileName);
+            var path = System.IO.Path.Combine("images\\branchs", file.FileName);
+            ;
             var a = await file.saveFile(uploads);
 
             var type = fileTypeRepository.TableNoTracking.FirstOrDefault(z => z.MIME_Type == file.ContentType);
@@ -78,41 +70,33 @@ namespace Source.Web.V1.Controllers.Branch
                 type = new FileType { Extension = extension, MIME_Type = file.ContentType, Value = file.ContentType };
                 await fileTypeRepository.AddAsync(type, cancellationToken);
             }
-
+            await fileRepository.DeleteRangeAsync(fileRepository.Table.Where(z=>z.AttachId== id && z.AttachType=="Branch").ToList(),cancellationToken);
             var fil = new File
             {
                 AttachType = "Branch",
                 AttachId = id,
-                Path = uploads,
+                Path = path,
                 FileName = file.FileName,
                 FileType_Id = type.Id
             };
             await fileRepository.AddAsync(fil, cancellationToken);
+            if (fil.Id > 0)
+                return Ok();
+            else
 
-            return Ok();
+                return BadRequest();
         }
-
-        [HttpGet("[action]")]
-        public async Task<ApiResult<BranchByImageDTO>> GetBase64Image(int id)
+        [HttpGet("[action]/{id:int}")]
+        public async Task<IActionResult> GetByImage(int id)
         {
-
-            var branch = branchRepository.GetById(id);
-            if (branch == null)
-                return NotFound();
-
             var t = await fileRepository.TableNoTracking.FirstOrDefaultAsync(z => z.AttachId == id && z.AttachType == "Branch");
+            var fileType = fileTypeRepository.GetById(t.FileType_Id);
 
-            if (t == null)
-                return NotFound("تصویری یافت نشد");
+            var uploads = System.IO.Path.Combine(hostingEnvironment.WebRootPath, t.Path);
 
-            //  var fileType = fileTypeRepository.GetById(t.FileType_Id);
+            var b = await System.IO.File.ReadAllBytesAsync(uploads);
 
-            var b = await System.IO.File.ReadAllBytesAsync(t.Path);
-
-            var dto = BranchByImageDTO.FromEntity(branch);
-            dto.url = t.Path;
-
-            return dto;
+            return File(b, fileType.MIME_Type);
         }
         [HttpGet("[action]")]
         public async Task<ApiResult<BranchByImageDTO>> GetUrlImage(int id)
@@ -127,45 +111,51 @@ namespace Source.Web.V1.Controllers.Branch
             if (t == null)
                 return NotFound("تصویری یافت نشد");
 
-            //  var fileType = fileTypeRepository.GetById(t.FileType_Id);
+            var dto = BranchByImageDTO.FromEntity(branch);
+            dto.url = t.Path.Replace("\\","/");
 
-            var b = await System.IO.File.ReadAllBytesAsync(t.Path);
+            return dto;
+        }
+        [HttpGet("[action]")]
+        public async Task<ApiResult<BranchByImageDTO>> GetBase64Image(int id)
+        {
+
+            var branch = branchRepository.GetById(id);
+            if (branch == null)
+                return NotFound();
+
+            var t = await fileRepository.TableNoTracking.FirstOrDefaultAsync(z => z.AttachId == id && z.AttachType == "Branch");
+
+            if (t == null)
+                return NotFound("تصویری یافت نشد");
+
+            //  var fileType = fileTypeRepository.GetById(t.FileType_Id);
+            var uploads = System.IO.Path.Combine(hostingEnvironment.WebRootPath, t.Path);
+            var b = await System.IO.File.ReadAllBytesAsync(uploads);
 
             var dto = BranchByImageDTO.FromEntity(branch);
             dto.Content = Convert.ToBase64String(b);
 
             return dto;
         }
-
-        //[HttpGet("[action]")]
-        //public async Task<ApiResult<List<BranchByImageDTO>>> GetAllBase64Image(CancellationToken cancellation)
-        //{
-
-        //    return await (from b in branchRepository.Entities
-        //            join f in fileRepository.Entities on b.Id equals f.AttachId
-        //            select new BranchByImageDTO
-        //            {
-        //                Branch_Code = b.Branch_Code,
-        //                Branch_Name = b.Branch_Name,
-        //                Id = b.Id,
-        //                url = f.Path
-        //            }).ToListAsync(cancellation);
-   
-        //}
+ 
         [HttpGet("[action]")]
         public async Task<ApiResult<List<BranchByImageDTO>>> GetAllUrlImage(CancellationToken cancellation)
         {
 
-            return await (from b in branchRepository.Entities
-                          join f in fileRepository.Entities on b.Id equals f.AttachId into l from f in l.DefaultIfEmpty()
-                          where f.AttachType == "Branch"
-                          select new BranchByImageDTO
-                          {
-                              Branch_Code = b.Branch_Code,
-                              Branch_Name = b.Branch_Name,
-                              Id = b.Id,
-                              url = f==null?string.Empty:f.Path
-                          }).ToListAsync(cancellation);
+            var result = await (from b in branchRepository.Entities
+                                join f in fileRepository.Entities on b.Id equals f.AttachId into l
+                                from f in l.DefaultIfEmpty()
+                                where f.AttachType == "Branch"
+                                select new BranchByImageDTO
+                                {
+                                    Branch_Code = b.Branch_Code,
+                                    Branch_Name = b.Branch_Name,
+                                    Id = b.Id,
+                                    url = f == null ? string.Empty : f.Path
+                                }).ToListAsync(cancellation);
+ 
+            return result.ToList();
         }
 
     }

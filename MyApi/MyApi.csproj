@@ -18,7 +18,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="wwwroot\NewFolder\" />
+    <Folder Include="wwwroot\Images\Branchs\" />
   </ItemGroup>
 
   <ItemGroup>
