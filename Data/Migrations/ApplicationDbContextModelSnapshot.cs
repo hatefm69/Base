@@ -25,6 +25,8 @@ namespace Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+                    b.Property<int>("CommisionType_Id");
+
                     b.Property<decimal>("Credit");
 
                     b.Property<string>("DateDm")
@@ -40,6 +42,8 @@ namespace Data.Migrations
                     b.Property<int>("User_Id");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CommisionType_Id");
 
                     b.HasIndex("User_Id");
 
@@ -224,7 +228,7 @@ namespace Data.Migrations
                     b.Property<string>("Invoice_Code")
                         .IsRequired();
 
-                    b.Property<string>("Mechanical_Code");
+                    b.Property<string>("User_Id");
 
                     b.HasKey("Id");
 
@@ -441,7 +445,7 @@ namespace Data.Migrations
 
                     b.Property<Guid>("UniqeCode");
 
-                    b.Property<int?>("User_Id");
+                    b.Property<int?>("UserMechanic_Id");
 
                     b.HasKey("Id");
 
@@ -449,7 +453,7 @@ namespace Data.Migrations
 
                     b.HasIndex("State_Id");
 
-                    b.HasIndex("User_Id");
+                    b.HasIndex("UserMechanic_Id");
 
                     b.ToTable("Invoices");
                 });
@@ -714,6 +718,11 @@ namespace Data.Migrations
 
             modelBuilder.Entity("Entities.Commission.CommisionTransaction", b =>
                 {
+                    b.HasOne("Source.Entities.Commission.CommisionType", "CommisionType")
+                        .WithMany("CommisionTransactions")
+                        .HasForeignKey("CommisionType_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Source.Entities.User.User", "User")
                         .WithMany("CommisionTransactions")
                         .HasForeignKey("User_Id")
@@ -862,9 +871,9 @@ namespace Data.Migrations
                         .WithMany("Invoices")
                         .HasForeignKey("State_Id");
 
-                    b.HasOne("Source.Entities.User.User", "User")
+                    b.HasOne("Source.Entities.User.User", "UserMechanic")
                         .WithMany("Invoices")
-                        .HasForeignKey("User_Id");
+                        .HasForeignKey("UserMechanic_Id");
                 });
 
             modelBuilder.Entity("Source.Entities.Sale.PreInvoice.PreInvoice", b =>

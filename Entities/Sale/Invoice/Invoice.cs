@@ -20,8 +20,8 @@ namespace Source.Entities.Sale.Invoice
         public Branch.Branch Branch { get; set; }
         public int? UserMechanic_Id { get; set; }
         public virtual User.User UserMechanic { get; set; }
-        public int? UserCustomer_Id { get; set; }
-        public virtual User.User UserCustomer { get; set; }
+        //public int? UserCustomer_Id { get; set; }
+        //public virtual User.User UserCustomer { get; set; }
         public int? State_Id { get; set; }
 
         public virtual StateSale State { get; set; }
@@ -39,7 +39,7 @@ namespace Source.Entities.Sale.Invoice
 
             builder.HasOne(z => z.State).WithMany(z => z.Invoices).HasForeignKey(z=>z.State_Id);
             builder.HasOne(z => z.UserMechanic).WithMany(z => z.Invoices).HasForeignKey(z => z.UserMechanic_Id);
-            builder.HasOne(z => z.UserCustomer).WithMany(z => z.Invoices).HasForeignKey(z => z.UserCustomer_Id);
+           // builder.HasOne(z => z.UserCustomer).WithMany(z => z.Invoices).HasForeignKey(z => z.UserCustomer_Id);
             builder.HasOne(z => z.Branch).WithMany(z => z.Invoices).HasForeignKey(z => z.Branch_Id);
             builder.HasOne(z => z.PreInvoice).WithOne(z => z.Invoice).HasForeignKey<PreInvoice.PreInvoice>(z => z.Invoice_Id);
             builder.HasMany(z => z.Products).WithOne(z => z.Invoice).HasForeignKey(z => z.Invoice_Id);
