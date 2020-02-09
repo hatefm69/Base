@@ -26,4 +26,6 @@ namespace Source.Web.Models.Sale.Invoice
         //public virtual PreInvoice.PreInvoiceVM PreInvoice { get; set; }
         public virtual ICollection<Product.ProductVM> Products { get; set; }
     }
+ 
+
 }

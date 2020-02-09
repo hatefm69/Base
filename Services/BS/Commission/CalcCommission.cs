@@ -9,10 +9,11 @@ using Source.Entities.Sale.Product;
 //using Entities.Commission;
 using Source.Entities.User;
 using Entities.Commission;
+using Common;
 
 namespace Services.BS.Commission
 {
-    public class CalcCommission : ICalcCommission
+    public class CalcCommission : ICalcCommission,IScopedDependency
     {
 
         private readonly IRepository<Source.Entities.Commission.Commission> _commissionRepository;
@@ -36,7 +37,7 @@ namespace Services.BS.Commission
             var user = _userRepository.TableNoTracking.SingleOrDefault(z => z.UserName == userName);
 
             var listProducts = _invoiceRepository.TableNoTracking
-                .Where(z => z.User.UserName == userName).Select(z => z.Products).ToList();
+                .Where(z => z.UserMechanic.UserName == userName).Select(z => z.Products).ToList();
 
             var listCommisions = _commissionRepository.TableNoTracking.ToList();
 

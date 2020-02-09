@@ -1,4 +1,5 @@
 ﻿using Entities;
+using Entities.Commission;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -15,6 +16,7 @@ namespace Source.Entities.Commission
         //Other
         public string Value { get; set; }
         public virtual ICollection<Commission> Commissions { get; set; }
+        public IEnumerable<CommisionTransaction> CommisionTransactions { get; set; }
     }
     public class CommisionTypeConfiguration : IEntityTypeConfiguration<CommisionType>
     {
@@ -22,6 +24,7 @@ namespace Source.Entities.Commission
         {
             builder.Property(t => t.Value).IsRequired();
             builder.HasMany(x => x.Commissions).WithOne(z => z.CommissionType).HasForeignKey(c => c.CommissionType_Id);
+            builder.HasMany(x => x.CommisionTransactions).WithOne(z => z.CommisionType).HasForeignKey(c => c.CommisionType_Id);
         }
     }
 }

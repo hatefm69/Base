@@ -1,5 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Source.Entities.Commission;
 using Source.Entities.User;
 using System;
 using System.Collections.Generic;
@@ -9,6 +10,8 @@ namespace Entities.Commission
 {
     public class CommisionTransaction : BaseEntity
     {
+        public int CommisionType_Id { get; set; }
+        public CommisionType CommisionType { get; set; }
         public string Description { get; set; }
         public string DateDs { get; set; }
         public string DateDm { get; set; }
@@ -26,6 +29,9 @@ namespace Entities.Commission
             builder.Property(t => t.DateDs).IsRequired();
 
             builder.HasOne(z => z.User).WithMany(z => z.CommisionTransactions).HasForeignKey(z => z.User_Id);
+
+            builder.HasOne(z => z.CommisionType).WithMany(z => z.CommisionTransactions).HasForeignKey(z => z.CommisionType_Id);
+
         }
     }
 }

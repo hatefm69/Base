@@ -108,6 +108,8 @@ namespace Source.Web.V1.Controllers.Invoice
                 }
             });
 
+
+
             var entity = invoiceModel.ToEntity();
 
             await repositoryInvoice.AddAsync(entity, cancellationToken, true);
@@ -119,8 +121,6 @@ namespace Source.Web.V1.Controllers.Invoice
 
             return BadRequest();
         }
-
-
 
         private string createQr(InvoiceFaragostarDTO invoiceModel)
         {
@@ -143,12 +143,10 @@ namespace Source.Web.V1.Controllers.Invoice
         [HttpGet("[action]")]
         public async Task<ApiResult<InvoiceVM>> GetInvoiceFaragostarQR(string QR)
         {
-
             var src = QR.Decrypt(_siteSetting.PassKeyEncrypt);
             var r = QRCodeDTO.FromJson(src);
 
-
-            var model = await repositoryInvoice.TableNoTracking.Include(z => z.Products).ThenInclude(z => z.ProductBase).ThenInclude(z => z.Unit).Include(z => z.Branch).ThenInclude(x => x.Contacts).FirstOrDefaultAsync(z => z.Invoice_Code == r.Invoice_Code);
+            var model = await repositoryInvoice.TableNoTracking.Include(z => z.UserMechanic).Include(z=>z.UserCustomer).Include(z => z.Products).ThenInclude(z => z.ProductBase).ThenInclude(z => z.Unit).Include(z => z.Branch).ThenInclude(x => x.Contacts).FirstOrDefaultAsync(z => z.Invoice_Code == r.Invoice_Code);
 
             return InvoiceVM.FromEntity(model);
 

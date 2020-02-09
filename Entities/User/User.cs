@@ -51,11 +51,11 @@ namespace Source.Entities.User
 
             builder.HasMany(z => z.CommisionTransactions).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
             builder.HasMany(z => z.Contacts).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
-            builder.HasMany(z => z.Invoices).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
+            builder.HasMany(z => z.Invoices).WithOne(z => z.UserMechanic).HasForeignKey(z => z.UserMechanic_Id);
+            builder.HasMany(z => z.Invoices).WithOne(z => z.UserCustomer).HasForeignKey(z => z.UserCustomer_Id);
             builder.HasMany(z => z.PreInvoices).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
             builder.HasMany(z => z.CommisionTransactions).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
             builder.HasMany(z => z.Cars).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
-
             builder.HasMany(z => z.Drivers).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
         }
     }

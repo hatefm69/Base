@@ -11,14 +11,17 @@ namespace Source.Entities.Sale.Invoice
     //فاکتور
     public class Invoice : BaseEntity
     {
+
         public string Invoice_Code { get; set; }
         public DateTime Date_Dm { get; set; }
         public string Date_Ds { get; set; }
         public Guid UniqeCode { get; set; }
         public int? Branch_Id { get; set; }
         public Branch.Branch Branch { get; set; }
-        public int? User_Id { get; set; }
-        public virtual User.User User { get; set; }
+        public int? UserMechanic_Id { get; set; }
+        public virtual User.User UserMechanic { get; set; }
+        public int? UserCustomer_Id { get; set; }
+        public virtual User.User UserCustomer { get; set; }
         public int? State_Id { get; set; }
 
         public virtual StateSale State { get; set; }
@@ -35,7 +38,8 @@ namespace Source.Entities.Sale.Invoice
                     .IsRequired();
 
             builder.HasOne(z => z.State).WithMany(z => z.Invoices).HasForeignKey(z=>z.State_Id);
-            builder.HasOne(z => z.User).WithMany(z => z.Invoices).HasForeignKey(z => z.User_Id);
+            builder.HasOne(z => z.UserMechanic).WithMany(z => z.Invoices).HasForeignKey(z => z.UserMechanic_Id);
+            builder.HasOne(z => z.UserCustomer).WithMany(z => z.Invoices).HasForeignKey(z => z.UserCustomer_Id);
             builder.HasOne(z => z.Branch).WithMany(z => z.Invoices).HasForeignKey(z => z.Branch_Id);
             builder.HasOne(z => z.PreInvoice).WithOne(z => z.Invoice).HasForeignKey<PreInvoice.PreInvoice>(z => z.Invoice_Id);
             builder.HasMany(z => z.Products).WithOne(z => z.Invoice).HasForeignKey(z => z.Invoice_Id);
