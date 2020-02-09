@@ -15,6 +15,6 @@ namespace Source.Web.Models.Commission.CommisionType
         //Follower,
         //Other
         public string Value { get; set; }
-        public virtual ICollection<CommissionVM> Commissions { get; set; }
+        //public virtual ICollection<CommissionVM> Commissions { get; set; }
     }
 }
