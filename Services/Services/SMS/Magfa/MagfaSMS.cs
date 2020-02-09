@@ -1,4 +1,5 @@
 ﻿using Common;
+using Microsoft.Extensions.Options;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -152,26 +153,25 @@ namespace Services.Services.SMS.Magfa
     }
    public class MagfaSMS: ISMS
     {
-        private readonly String username;
-        private readonly String password;
-        private readonly String domain;
+        //private readonly String username;
+        //private readonly String password;
+        //private readonly String domain;
         private readonly RequestHandler requestHandler;
-        private readonly string sndNumTextBox;
-        private readonly string udh;
-        private readonly string coding;
-        private readonly string chkMessageId;
+        //private readonly string sndNumTextBox;
+        //private readonly string udh;
+        //private readonly string coding;
+        //private readonly string chkMessageId;
+        private readonly SiteSettings _siteSetting;
 
+        public MagfaSMS(IOptionsSnapshot<SiteSettings> settings)
+        {
+            
+        }
         public MagfaSMS(string userName,string password,string domain,string Host,int proxy_port,string proxyUsername, string proxyPassword,string sndNumTextBox,string chkMessageId,string coding,string udh)
         {
-            this.username = userName;
-            this.password = password;
-            this.domain = domain;
-            this.sndNumTextBox = sndNumTextBox;
-            this.udh = udh;
-            this.coding = coding;
-            this.chkMessageId = chkMessageId;
+     
 
-            String proxyHost = Host;
+           
             if (proxyHost.Length == 0)
             {
                 requestHandler = new RequestHandler();

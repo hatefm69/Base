@@ -6,6 +6,7 @@
         public JwtSettings JwtSettings { get; set; }
         public IdentitySettings IdentitySettings { get; set; }
         public string PassKeyEncrypt { get; set; }
+        public MagfaSMSSettings MagfaSMSSettings { get; set; }
     }
 
     public class IdentitySettings
@@ -25,5 +26,21 @@
         public string Audience { get; set; }
         public int NotBeforeMinutes { get; set; }
         public int ExpirationMinutes { get; set; }
+    }
+    public class MagfaSMSSettings
+    {   
+    
+        public string username { get; set; }
+        public string password { get; set; }
+        public string domain { get; set; }
+        public string sndNumTextBox { get; set; }
+        public int udh { get; set; }
+        public int coding { get; set; }
+        public string chkMessageId { get; set; }
+        public string proxyHost { get; set; }
+        public string proxyPassword { get; set; }
+        public int proxy_port { get; set; }
+        public string proxyUsername { get; set; }
+        public string proxyPassword { get; set; }
     }
 }
