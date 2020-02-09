@@ -24,6 +24,7 @@ namespace Source.Web.Models.Sale.Branch
         public string Branch_Name { get; set; }
         public string Content { get; set; }
         public string url { get; set; }
+        public virtual ICollection<Contact.ContactDTO> Contacts { get; set; }
         //public virtual ICollection<Contact.ContactDTO> Contacts { get; set; }
         //public virtual ICollection<Invoice.InvoiceDTO> Invoices { get; set; }
         //public virtual ICollection<PreInvoice.PreInvoiceDTO> PreInvoices { get; set; }

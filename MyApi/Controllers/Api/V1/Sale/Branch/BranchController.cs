@@ -153,7 +153,7 @@ namespace Source.Web.V1.Controllers.Branch
         public async Task<ApiResult<List<BranchByImageDTO>>> GetAllUrlImage(CancellationToken cancellation)
         {
 
-            var result = await (from b in branchRepository.Entities
+            var result = await (from b in branchRepository.Entities.Include(z=>z.Contacts)
                                 join f in fileRepository.Entities on b.Id equals f.AttachId into l
                                 from f in l.DefaultIfEmpty()
                                 where f.AttachType == "Branch"
@@ -162,7 +162,8 @@ namespace Source.Web.V1.Controllers.Branch
                                     Branch_Code = b.Branch_Code,
                                     Branch_Name = b.Branch_Name,
                                     Id = b.Id,
-                                    url = f == null ? string.Empty : f.Path.Replace("\\","/")
+                                    url = f == null ? string.Empty : f.Path.Replace("\\","/"),
+                                    Contacts=b.Contacts
                                 }).ToListAsync(cancellation);
  
             return result.ToList();
