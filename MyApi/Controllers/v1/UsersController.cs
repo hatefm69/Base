@@ -21,7 +21,6 @@ using Microsoft.AspNetCore.Identity;
 using Swashbuckle.AspNetCore.Filters;
 using Source.Entities.User;
 using System.Linq;
-using Services.Services.SMS.Magfa;
 //using System.Data.Entity;
 
 namespace MyApi.Controllers.v1
@@ -32,13 +31,12 @@ namespace MyApi.Controllers.v1
         private readonly IUserRepository userRepository;
         private readonly ILogger<UsersController> logger;
         private readonly IJwtService jwtService;
-        private readonly ISMS SMSService;
         private readonly UserManager<User> userManager;
         private readonly RoleManager<Role> roleManager;
         private readonly SignInManager<User> signInManager;
 
         public UsersController(IUserRepository userRepository, ILogger<UsersController> logger, IJwtService jwtService,
-            UserManager<User> userManager, RoleManager<Role> roleManager, SignInManager<User> signInManager, ISMS SMSService)
+            UserManager<User> userManager, RoleManager<Role> roleManager, SignInManager<User> signInManager)
         {
             this.userRepository = userRepository;
             this.logger = logger;
@@ -46,7 +44,7 @@ namespace MyApi.Controllers.v1
             this.userManager = userManager;
             this.roleManager = roleManager;
             this.signInManager = signInManager;
-            this.SMSService = SMSService;
+            //this.SMSService = SMSService;
         }
 
         [HttpGet]

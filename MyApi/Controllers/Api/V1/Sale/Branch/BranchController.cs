@@ -10,7 +10,7 @@ using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-
+using Source.Web.Models.Contact;
 using Source.Web.Models.Sale.Branch;
 using WebFramework.Api;
 
@@ -163,9 +163,13 @@ namespace Source.Web.V1.Controllers.Branch
                                     Branch_Name = b.Branch_Name,
                                     Id = b.Id,
                                     url = f == null ? string.Empty : f.Path.Replace("\\","/"),
-                                    Contacts=b.Contacts
+                                    Contacts=b.Contacts.Select(z=>new ContactDTO
+                                    {
+                                        ContactType= z.ContactType.Value,
+                                        Value= z.Value
+                                    }).ToList()
                                 }).ToListAsync(cancellation);
- 
+
             return result.ToList();
         }
 
