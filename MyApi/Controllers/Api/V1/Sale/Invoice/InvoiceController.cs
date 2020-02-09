@@ -140,7 +140,7 @@ namespace Source.Web.V1.Controllers.Invoice
             //gg.Encrypt()
 
         }
-        [HttpGet("Faragostar/[action]")]
+        [HttpGet("[action]")]
         public async Task<ActionResult<InvoiceDTO>> GetInvoiceFaragostarQR(string QR)
         {
 

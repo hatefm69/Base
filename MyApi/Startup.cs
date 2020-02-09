@@ -87,11 +87,6 @@ namespace MyApi
 
             app.UseHangfireDashboard("/dashboard");
 
-            //app.UseHangfireDashboard("/dashboard", new DashboardOptions
-            //{
-            //    Authorization = new[] { new MyAuthorizationFilter() }
-            //});
-
             app.UseHangfireServer();
             app.UseElmah();
 
