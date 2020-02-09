@@ -15,6 +15,7 @@ namespace Source.Entities.Commission
     // انتصاب کامیشن
     public class CommissionController : CrudController<CommissionDTO, CommissionVM, Commission>
     {
+        
         public CommissionController(IRepository<Commission> repository) : base(repository)
         {
         }

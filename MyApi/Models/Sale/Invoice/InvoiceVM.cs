@@ -17,7 +17,7 @@ namespace Source.Web.Models.Sale.Invoice
         //public int? Branch_Id { get; set; }
         public Branch.BranchVM Branch { get; set; }
         //public int? User_Id { get; set; }
-        public virtual User.UserDTO User { get; set; }
+        public virtual User.UserDTO UserMechanic { get; set; }
         //public int? State_Id { get; set; }
 
         public virtual StateSaleVM State { get; set; }

@@ -15,10 +15,6 @@ namespace Source.Entities.Commission
     //نوع کامیشن خرید. عضویت . فالور هست
     public class CommisionTransactionController : CrudController<CommisionTransactionDTO, CommisionTransactionVM, CommisionTransaction>
     {
-        //[SwaggerRequestExample(typeof(UserDto), typeof(CreateUserRequestExample))]
-        //[SwaggerResponseExample(200, typeof(CreateUserResponseExample))]
-        //[SwaggerResponse(200)]
-        //[SwaggerResponse(StatusCodes.Status406NotAcceptable)]
         public CommisionTransactionController(IRepository<CommisionTransaction> repository) : base(repository)
         {
 

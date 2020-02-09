@@ -20,7 +20,7 @@ namespace Source.Web.Models.Sale.Invoice
         public Guid UniqeCode { get; set; }
         public int? Branch_Id { get; set; }
         //public Branch.BranchDTO Branch { get; set; }
-        public int? User_Id { get; set; }
+        public int? UserMechanic_Id { get; set; }
         //public virtual User.UserDTO User { get; set; }
         public int? State_Id { get; set; }
 
