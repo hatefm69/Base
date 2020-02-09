@@ -13,13 +13,13 @@ namespace Source.Web.Models.Contact
     //جدول تماس
     public class ContactVM : BaseDto<ContactVM, Entities.Contact.Contact>
     {
-        public virtual int ContactType_Id { get; set; }
+        //public virtual int ContactType_Id { get; set; }
 
         public virtual ContactTypeVM ContactType { get; set; }
         public string Value { get; set; }
-        public int? User_Id { get; set; }
-        public virtual User.UserDTO User { get; set; }
-        public int? Branch_Id { get; set; }
-        public virtual BranchVM Branch { get; set; }
+        //public int? User_Id { get; set; }
+        //public virtual User.UserDTO User { get; set; }
+        //public int? Branch_Id { get; set; }
+        //public virtual BranchVM Branch { get; set; }
     }
 }

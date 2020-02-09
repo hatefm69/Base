@@ -12,6 +12,6 @@ namespace Source.Web.Models.Contact.ContactType
     public class ContactTypeVM : BaseDto<ContactTypeVM, Entities.Contact.ContactType>
     {
         public string Value { get; set; }
-        public virtual ICollection<ContactVM> Contacts { get; set; }
+        //public virtual ICollection<ContactVM> Contacts { get; set; }
     }
 }

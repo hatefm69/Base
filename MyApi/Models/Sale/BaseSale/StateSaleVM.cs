@@ -16,7 +16,7 @@ namespace Source.Web.Models.Sale.BaseSale//Source.Entities.Sale.BaseSale
         //Seen,
         //NotSeen
         public string Value { get; set; }
-        public virtual ICollection<InvoiceVM> Invoices { get; set; }
-        public virtual ICollection<PreInvoiceVM> PreInvoices { get; set; }
+        //public virtual ICollection<InvoiceVM> Invoices { get; set; }
+        //public virtual ICollection<PreInvoiceVM> PreInvoices { get; set; }
     }
 }

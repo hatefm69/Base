@@ -14,6 +14,6 @@ namespace Source.Web.Models.Sale.Product
         //Confirmation,
         //NotConfirmation
         public string Value { get; set; }
-        public virtual ICollection<ProductVM> Products { get; set; }
+        //public virtual ICollection<ProductVM> Products { get; set; }
     }
 }
