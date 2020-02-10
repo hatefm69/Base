@@ -34,6 +34,7 @@ using Hangfire;
 using WebFramework.Schedule;
 using Hangfire.Dashboard;
 using Hangfire.Annotations;
+using Services.BS.Commission;
 
 namespace MyApi
 {
@@ -41,10 +42,12 @@ namespace MyApi
     {
         private readonly SiteSettings _siteSetting;
         public IConfiguration Configuration { get; }
+ 
 
         public Startup(IConfiguration configuration)
         {
             Configuration = configuration;
+            //_CalcCommission = CalcCommission;
 
             AutoMapperConfiguration.InitializeAutoMapper();
 
@@ -70,22 +73,22 @@ namespace MyApi
             services.AddCustomApiVersioning();
 
             services.AddSwagger();
-            services.AddHangfire(x => x.UseSqlServerStorage(Configuration.GetConnectionString("HangFire")));
-            //services.AddHangFire(Configuration);
+
+            services.AddHangFireService(Configuration);
 
             return services.BuildAutofacServiceProvider();
         }
-        
+
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env)
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env, ICalcCommission CalcCommission)
         {
             app.IntializeDatabase();
 
             app.UseCustomExceptionHandler();
             app.UseStaticFiles();
             app.UseHsts(env);
-
-            app.UseHangfireDashboard("/dashboard");
+      
+            app.UseHangFire(CalcCommission);
 
             app.UseHangfireServer();
             app.UseElmah();
@@ -95,8 +98,6 @@ namespace MyApi
             app.UseSwaggerAndUI();
 
             app.UseAuthentication();
-
-
 
             app.UseMvc();
         }
