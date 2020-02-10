@@ -37,7 +37,7 @@ namespace WebFramework.Schedule
             // Add Job Calc
             RecurringJob.AddOrUpdate(
 () => CalcCommission.CalcAll(),
-"*/60 * * * * *");
+"*/59 * * * * *");
 
         }
 

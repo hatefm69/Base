@@ -36,17 +36,17 @@ namespace Services.BS.Commission
             this._commisionTransactionRepository = commisionTransactionRepository;
         }
 
-        private async Task Calc(User user, List<Source.Entities.Commission.Commission> listCommisions, Source.Entities.Sale.BaseSale.StateSale stateSale)
+        private void Calc(User user, List<Source.Entities.Commission.Commission> listCommisions, Source.Entities.Sale.BaseSale.StateSale stateSale)
         {
-            var invoices = _invoiceRepository.TableNoTracking.Where(z => z.RoleSales.First(r=>r.Type.Value=="Mechanic").User.UserName== user.UserName);
+            var invoices =  _invoiceRepository.TableNoTracking.Where(z => z.RoleSales.Any(r => r.Type.Value == "Mechanic") && z.RoleSales.FirstOrDefault(r=>r.Type.Value=="Mechanic").User.UserName== user.UserName).ToList();
 
-            await invoices.ForEachAsync((x) =>
+              invoices.ForEach((x) =>
               {
                   x.Id = stateSale.Id;
               });
 
-            var listProducts = await _invoiceRepository.TableNoTracking
-                .Where(z => z.RoleSales.First(r => r.Type.Value == "Mechanic").User.UserName == user.UserName).Select(z => z.Products).ToListAsync();
+            var listProducts =   _invoiceRepository.TableNoTracking
+                .Where(z => z.RoleSales.First(r => r.Type.Value == "Mechanic").User.UserName == user.UserName).Select(z => z.Products).ToList();
 
             List<Product> list = new List<Product>();
 
@@ -62,8 +62,8 @@ namespace Services.BS.Commission
                          Credit = c.CommissionType.Value == "مبلغی" ? c.Value : p.Product_Price * 100 / c.Value,
                      }).ToList();
 
-            await _commisionTransactionRepository.AddRangeAsync(l, System.Threading.CancellationToken.None, false);
-            await _invoiceRepository.UpdateRangeAsync(invoices, System.Threading.CancellationToken.None);
+            _commisionTransactionRepository.AddRange(l , false);
+            _invoiceRepository.UpdateRange(invoices);
         }
         public async Task CalcAll()
         {
@@ -79,9 +79,9 @@ namespace Services.BS.Commission
 
             var listCommisions = _commissionRepository.TableNoTracking.ToList();
 
-            _userRepository.TableNoTracking.ToList().ForEach(async (x) =>
+            _userRepository.TableNoTracking.ToList().ForEach((x) =>
              {
-                 await Calc(x, listCommisions, stateSale);
+                 Calc(x, listCommisions, stateSale);
              });
         }
     }

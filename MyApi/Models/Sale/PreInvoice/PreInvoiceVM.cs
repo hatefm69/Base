@@ -20,7 +20,7 @@ namespace Source.Web.Models.Sale.PreInvoice
         public int? Branch_Id { get; set; }
         public virtual Branch.BranchVM Branch { get; set; }
         public int? Invoice_Id { get; set; }
-        public virtual Invoice.InvoiceVM Invoice { get; set; }
+        public virtual Invoice.InvoiceCustomerVM Invoice { get; set; }
         public int? State_Id { get; set; }
         public virtual StateSale State { get; set; }
         public IEnumerable<Product.ProductVM> Products { get; set; }

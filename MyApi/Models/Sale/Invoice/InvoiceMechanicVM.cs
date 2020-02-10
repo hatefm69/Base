@@ -1,4 +1,5 @@
-﻿using Source.Web.Models.Sale.BaseSale;
+﻿using AutoMapper;
+using Source.Web.Models.Sale.BaseSale;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,7 +9,7 @@ using WebFramework.Api;
 namespace Source.Web.Models.Sale.Invoice
 {
     //فاکتور
-    public class InvoiceVM : BaseDto<InvoiceVM, Entities.Sale.Invoice.Invoice>
+    public class InvoiceMechanicVM : BaseDto<InvoiceMechanicVM, Entities.Sale.Invoice.Invoice>
     {
         public string Invoice_Code { get; set; }
         public DateTime Date_Dm { get; set; }
@@ -17,7 +18,7 @@ namespace Source.Web.Models.Sale.Invoice
         //public int? Branch_Id { get; set; }
         public Branch.BranchVM Branch { get; set; }
         //public int? User_Id { get; set; }
-        public virtual User.UserDTO UserMechanic { get; set; }
+        public virtual User.UserDTO UserCustomer { get; set; }
         //public int? State_Id { get; set; }
 
         public virtual StateSaleVM State { get; set; }
@@ -25,7 +26,10 @@ namespace Source.Web.Models.Sale.Invoice
 
         //public virtual PreInvoice.PreInvoiceVM PreInvoice { get; set; }
         public virtual ICollection<Product.ProductVM> Products { get; set; }
-    }
- 
 
+        public override void CustomMappings(IMappingExpression<Entities.Sale.Invoice.Invoice, InvoiceMechanicVM> mapping)
+        {
+            mapping.ForMember(z => z.UserCustomer, c => c.MapFrom(z => z.RoleSales.FirstOrDefault(x => x.Type.Value == "Mechanic").User));
+        }
+    }
 }

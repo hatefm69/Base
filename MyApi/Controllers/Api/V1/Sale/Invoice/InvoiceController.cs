@@ -141,20 +141,26 @@ namespace Source.Web.V1.Controllers.Invoice
 
         }
         [HttpGet("[action]")]
-        public async Task<ApiResult<InvoiceVM>> GetInvoiceFaragostarQR(string QR)
+        public async Task<ApiResult<InvoiceCustomerVM>> GetInvoiceFaragostarQR(string QR)
         {
             var src = QR.Decrypt(_siteSetting.PassKeyEncrypt);
             var r = QRCodeDTO.FromJson(src);
 
-            var model = await repositoryInvoice.TableNoTracking.Include(z => z.RoleSales.First(r => r.Type.Value == "Mechanic").User.UserName) .Include(z => z.Products).ThenInclude(z => z.ProductBase).ThenInclude(z => z.Unit).Include(z => z.Branch).ThenInclude(x => x.Contacts).FirstOrDefaultAsync(z => z.Invoice_Code == r.Invoice_Code);
+            
 
-            return InvoiceVM.FromEntity(model);
+            var model = await repositoryInvoice.TableNoTracking.Include(z => z.RoleSales).Include(z => z.Products).ThenInclude(z => z.ProductBase).ThenInclude(z => z.Unit).Include(z => z.Branch).ThenInclude(x => x.Contacts).FirstOrDefaultAsync(z => z.Invoice_Code == r.Invoice_Code );
 
+
+            model.RoleSales = model.RoleSales.Where(z => z.Type.Value != "Mechanic").ToList();
+
+
+
+            return InvoiceCustomerVM.FromEntity(model);
         }
     }
 
     [ApiVersion("1")]
-    public class InvoiceController : CrudController<Models.Sale.Invoice.InvoiceDTO, Models.Sale.Invoice.InvoiceVM, Entities.Sale.Invoice.Invoice>
+    public class InvoiceController : CrudController<Models.Sale.Invoice.InvoiceDTO, Models.Sale.Invoice.InvoiceCustomerVM, Entities.Sale.Invoice.Invoice>
     {
         public IRepository<Entities.Sale.Invoice.Invoice> repositoryInvoice;
         public IRepository<Entities.Sale.Branch.Branch> repositoryBranch;
