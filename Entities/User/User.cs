@@ -3,6 +3,7 @@ using Entities.Commission;
 using Entities.Garage.Car;
 using Entities.Garage.Driver;
 using Entities.Location;
+using Entities.Sale;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
@@ -34,10 +35,10 @@ namespace Source.Entities.User
         public int? AccountBank_ID { get; set; }
         public virtual ICollection<CommisionTransaction> CommisionTransactions { get; set; }
         public virtual ICollection<Source.Entities.Contact.Contact> Contacts { get; set; }
-        public virtual ICollection<Source.Entities.Sale.Invoice.Invoice> Invoices { get; set; }
-        public virtual ICollection<Source.Entities.Sale.PreInvoice.PreInvoice> PreInvoices { get; set; }
+ 
         public virtual ICollection<Car> Cars { get; set; }
         public virtual ICollection<Driver> Drivers { get; set; }
+        public IEnumerable<global::Entities.Sale.RoleSale> RoleSales { get; set; }
     }
 
     public class UserConfiguration : IEntityTypeConfiguration<User>
@@ -51,12 +52,15 @@ namespace Source.Entities.User
 
             builder.HasMany(z => z.CommisionTransactions).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
             builder.HasMany(z => z.Contacts).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
-            builder.HasMany(z => z.Invoices).WithOne(z => z.UserMechanic).HasForeignKey(z => z.UserMechanic_Id);
+            
             //builder.HasMany(z => z.Invoices).WithOne(z => z.UserCustomer).HasForeignKey(z => z.UserCustomer_Id);
-            builder.HasMany(z => z.PreInvoices).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
+        
             builder.HasMany(z => z.CommisionTransactions).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
             builder.HasMany(z => z.Cars).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
             builder.HasMany(z => z.Drivers).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
+
+            builder.HasMany(z => z.RoleSales).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
+
         }
     }
 

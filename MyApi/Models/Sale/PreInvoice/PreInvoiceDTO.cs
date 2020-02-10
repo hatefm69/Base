@@ -18,9 +18,11 @@ namespace Source.Web.Models.Sale.PreInvoice
         public int? User_Id { get; set; }
         //public virtual User.UserDTO User { get; set; }
         public int? Branch_Id { get; set; }
+
         //public virtual Branch.BranchDTO Branch { get; set; }
         //public int? Invoice_Id { get; set; }
         //public virtual Invoice.InvoiceDTO Invoice { get; set; }
+
         public int? State_Id { get; set; }
         //public virtual StateSale State { get; set; }
         public IEnumerable<Product.ProductDTO> Products { get; set; }

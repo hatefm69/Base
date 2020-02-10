@@ -38,7 +38,7 @@ namespace Services.BS.Commission
 
         private async Task Calc(User user, List<Source.Entities.Commission.Commission> listCommisions, Source.Entities.Sale.BaseSale.StateSale stateSale)
         {
-            var invoices = _invoiceRepository.TableNoTracking.Where(z => z.UserMechanic.UserName == user.UserName);
+            var invoices = _invoiceRepository.TableNoTracking.Where(z => z.RoleSales.First(r=>r.Type.Value=="Mechanic").User.UserName== user.UserName);
 
             await invoices.ForEachAsync((x) =>
               {
@@ -46,7 +46,7 @@ namespace Services.BS.Commission
               });
 
             var listProducts = await _invoiceRepository.TableNoTracking
-                .Where(z => z.UserMechanic.UserName == user.UserName).Select(z => z.Products).ToListAsync();
+                .Where(z => z.RoleSales.First(r => r.Type.Value == "Mechanic").User.UserName == user.UserName).Select(z => z.Products).ToListAsync();
 
             List<Product> list = new List<Product>();
 
