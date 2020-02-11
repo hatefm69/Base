@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("13981120163244_init")]
-    partial class init
+    [Migration("13981122072803_added_RoleSale")]
+    partial class added_RoleSale
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -237,6 +237,42 @@ namespace Data.Migrations
                     b.ToTable("QRCodes");
                 });
 
+            modelBuilder.Entity("Entities.Sale.RoleSale", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int?>("Invoice_Id");
+
+                    b.Property<int?>("PreInvoice_Id");
+
+                    b.Property<int>("UserType_Id");
+
+                    b.Property<int>("User_Id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserType_Id");
+
+                    b.HasIndex("User_Id");
+
+                    b.ToTable("RoleSales");
+                });
+
+            modelBuilder.Entity("Entities.Sale.UserType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Value");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("UserTypes");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
                 {
                     b.Property<int>("Id")
@@ -344,6 +380,8 @@ namespace Data.Migrations
 
                     b.Property<int>("Product_Id");
 
+                    b.Property<int>("UserType_Id");
+
                     b.Property<int>("Value");
 
                     b.HasKey("Id");
@@ -352,6 +390,8 @@ namespace Data.Migrations
 
                     b.HasIndex("Product_Id")
                         .IsUnique();
+
+                    b.HasIndex("UserType_Id");
 
                     b.ToTable("Commissions");
                 });
@@ -447,15 +487,11 @@ namespace Data.Migrations
 
                     b.Property<Guid>("UniqeCode");
 
-                    b.Property<int?>("UserMechanic_Id");
-
                     b.HasKey("Id");
 
                     b.HasIndex("Branch_Id");
 
                     b.HasIndex("State_Id");
-
-                    b.HasIndex("UserMechanic_Id");
 
                     b.ToTable("Invoices");
                 });
@@ -478,8 +514,6 @@ namespace Data.Migrations
 
                     b.Property<int?>("State_Id");
 
-                    b.Property<int?>("User_Id");
-
                     b.HasKey("Id");
 
                     b.HasIndex("Branch_Id");
@@ -489,8 +523,6 @@ namespace Data.Migrations
                         .HasFilter("[Invoice_Id] IS NOT NULL");
 
                     b.HasIndex("State_Id");
-
-                    b.HasIndex("User_Id");
 
                     b.ToTable("PreInvoices");
                 });
@@ -789,6 +821,29 @@ namespace Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 
+            modelBuilder.Entity("Entities.Sale.RoleSale", b =>
+                {
+                    b.HasOne("Entities.Sale.UserType", "UserType")
+                        .WithMany("RoleSales")
+                        .HasForeignKey("UserType_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Source.Entities.Sale.Invoice.Invoice", "Invoice")
+                        .WithMany("RoleSales")
+                        .HasForeignKey("UserType_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Source.Entities.Sale.PreInvoice.PreInvoice", "PreInvoice")
+                        .WithMany("RoleSales")
+                        .HasForeignKey("UserType_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Source.Entities.User.User", "User")
+                        .WithMany("RoleSales")
+                        .HasForeignKey("User_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
                 {
                     b.HasOne("Source.Entities.User.Role")
@@ -845,6 +900,11 @@ namespace Data.Migrations
                         .WithOne("Commission")
                         .HasForeignKey("Source.Entities.Commission.Commission", "Product_Id")
                         .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Entities.Sale.UserType", "UserType")
+                        .WithMany("Commissions")
+                        .HasForeignKey("UserType_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
                 });
 
             modelBuilder.Entity("Source.Entities.Contact.Contact", b =>
@@ -872,10 +932,6 @@ namespace Data.Migrations
                     b.HasOne("Source.Entities.Sale.BaseSale.StateSale", "State")
                         .WithMany("Invoices")
                         .HasForeignKey("State_Id");
-
-                    b.HasOne("Source.Entities.User.User", "UserMechanic")
-                        .WithMany("Invoices")
-                        .HasForeignKey("UserMechanic_Id");
                 });
 
             modelBuilder.Entity("Source.Entities.Sale.PreInvoice.PreInvoice", b =>
@@ -891,10 +947,6 @@ namespace Data.Migrations
                     b.HasOne("Source.Entities.Sale.BaseSale.StateSale", "State")
                         .WithMany("PreInvoices")
                         .HasForeignKey("State_Id");
-
-                    b.HasOne("Source.Entities.User.User", "User")
-                        .WithMany("PreInvoices")
-                        .HasForeignKey("User_Id");
                 });
 
             modelBuilder.Entity("Source.Entities.Sale.Product.Product", b =>

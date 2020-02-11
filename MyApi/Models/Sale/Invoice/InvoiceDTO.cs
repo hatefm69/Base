@@ -53,6 +53,7 @@ namespace Source.Web.Models.Sale.Invoice
 
         public string Salcust_Cu { get; set; }
         public string Salcust_Tp { get; set; }
+        public string PhoneNmber { get; set; }
         public int Salcust_Si { get; set; }
         public int? User_Id { get; set; }
         public override void CustomMappings(IMappingExpression<Entities.Sale.Invoice.Invoice, InvoiceFaragostarDTO> mappingExpression)

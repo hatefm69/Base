@@ -12,6 +12,7 @@ using Entities.Commission;
 using Common;
 using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
+using Entities.Sale;
 
 namespace Services.BS.Commission
 {
@@ -22,23 +23,25 @@ namespace Services.BS.Commission
         private readonly IRepository<Invoice> _invoiceRepository;
         private readonly IRepository<CommisionTransaction> _commisionTransactionRepository;
         private readonly IRepository<Source.Entities.Sale.BaseSale.StateSale> _stateSaleRepository;
+        private readonly IRepository< RoleSale> _roleSaleRepository;
 
         private readonly IRepository<User> _userRepository;
         public CalcCommission(IRepository<Source.Entities.Commission.Commission> commissionRepository, IRepository<Invoice> commisionRepository,
             IRepository<CommisionTransaction> commisionTransactionRepository,
             IRepository<User> userRepository,
-            IRepository<Source.Entities.Sale.BaseSale.StateSale> stateSaleRepository)
+            IRepository<Source.Entities.Sale.BaseSale.StateSale> stateSaleRepository, IRepository<RoleSale> roleSaleRepository)
         {
             this._stateSaleRepository = stateSaleRepository;
             this._userRepository = userRepository;
             this._commissionRepository = commissionRepository;
             this._invoiceRepository = commisionRepository;
             this._commisionTransactionRepository = commisionTransactionRepository;
+            this._roleSaleRepository = roleSaleRepository;
         }
 
         private void Calc(User user, List<Source.Entities.Commission.Commission> listCommisions, Source.Entities.Sale.BaseSale.StateSale stateSale)
         {
-            var invoices =  _invoiceRepository.TableNoTracking.Where(z => z.RoleSales.Any(r => r.Type.Value == "Mechanic") && z.RoleSales.FirstOrDefault(r=>r.Type.Value=="Mechanic").User.UserName== user.UserName).ToList();
+            var invoices =  _invoiceRepository.TableNoTracking.Where(z => z.RoleSales.Any(r => r.UserType.Value == "Mechanic") && z.RoleSales.FirstOrDefault(r=>r.UserType.Value=="Mechanic").User.UserName== user.UserName).ToList();
 
               invoices.ForEach((x) =>
               {
@@ -46,7 +49,7 @@ namespace Services.BS.Commission
               });
 
             var listProducts =   _invoiceRepository.TableNoTracking
-                .Where(z => z.RoleSales.First(r => r.Type.Value == "Mechanic").User.UserName == user.UserName).Select(z => z.Products).ToList();
+                .Where(z => z.RoleSales.First(r => r.UserType.Value == "Mechanic").User.UserName == user.UserName).Select(z => z.Products).ToList();
 
             List<Product> list = new List<Product>();
 
@@ -55,7 +58,9 @@ namespace Services.BS.Commission
                 list.AddRange(z.ToList());
             });
 
-            var l = (from c in listCommisions
+            var roleSale = _roleSaleRepository.TableNoTracking.FirstOrDefault(z => z.User_Id == user.Id);
+
+            var l = (from c in listCommisions.Where(z=>z.UserType_Id==roleSale.UserType_Id)
                      join p in list on c.Product.Id equals p.Id
                      select new CommisionTransaction
                      {

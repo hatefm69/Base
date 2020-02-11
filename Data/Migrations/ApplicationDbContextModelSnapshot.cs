@@ -245,13 +245,13 @@ namespace Data.Migrations
 
                     b.Property<int?>("PreInvoice_Id");
 
-                    b.Property<int>("Type_Id");
+                    b.Property<int>("UserType_Id");
 
                     b.Property<int>("User_Id");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Type_Id");
+                    b.HasIndex("UserType_Id");
 
                     b.HasIndex("User_Id");
 
@@ -378,6 +378,8 @@ namespace Data.Migrations
 
                     b.Property<int>("Product_Id");
 
+                    b.Property<int>("UserType_Id");
+
                     b.Property<int>("Value");
 
                     b.HasKey("Id");
@@ -386,6 +388,8 @@ namespace Data.Migrations
 
                     b.HasIndex("Product_Id")
                         .IsUnique();
+
+                    b.HasIndex("UserType_Id");
 
                     b.ToTable("Commissions");
                 });
@@ -817,19 +821,19 @@ namespace Data.Migrations
 
             modelBuilder.Entity("Entities.Sale.RoleSale", b =>
                 {
-                    b.HasOne("Entities.Sale.UserType", "Type")
+                    b.HasOne("Entities.Sale.UserType", "UserType")
                         .WithMany("RoleSales")
-                        .HasForeignKey("Type_Id")
+                        .HasForeignKey("UserType_Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.Sale.Invoice.Invoice", "Invoice")
                         .WithMany("RoleSales")
-                        .HasForeignKey("Type_Id")
+                        .HasForeignKey("UserType_Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.Sale.PreInvoice.PreInvoice", "PreInvoice")
                         .WithMany("RoleSales")
-                        .HasForeignKey("Type_Id")
+                        .HasForeignKey("UserType_Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("Source.Entities.User.User", "User")
@@ -893,6 +897,11 @@ namespace Data.Migrations
                     b.HasOne("Source.Entities.Sale.Product.ProductBase", "Product")
                         .WithOne("Commission")
                         .HasForeignKey("Source.Entities.Commission.Commission", "Product_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Entities.Sale.UserType", "UserType")
+                        .WithMany("Commissions")
+                        .HasForeignKey("UserType_Id")
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 

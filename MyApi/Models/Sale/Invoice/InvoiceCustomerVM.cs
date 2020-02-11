@@ -36,8 +36,8 @@ namespace Source.Web.Models.Sale.Invoice
 
                x.MapFrom(y => new User.UserDTO
                {
-                   FullName = y.RoleSales.FirstOrDefault(x => x.Type.Value == "Customer").User.FullName,
-                   UserName = y.RoleSales.FirstOrDefault(x => x.Type.Value == "Customer").User.UserName
+                   FullName = y.RoleSales.FirstOrDefault(x => x.UserType.Value == "Customer").User.FullName,
+                   UserName = y.RoleSales.FirstOrDefault(x => x.UserType.Value == "Customer").User.UserName
                }
 
                )

@@ -29,7 +29,7 @@ namespace Source.Web.Models.Sale.Invoice
 
         public override void CustomMappings(IMappingExpression<Entities.Sale.Invoice.Invoice, InvoiceMechanicVM> mapping)
         {
-            mapping.ForMember(z => z.UserCustomer, c => c.MapFrom(z => z.RoleSales.FirstOrDefault(x => x.Type.Value == "Mechanic").User));
+            mapping.ForMember(z => z.UserCustomer, c => c.MapFrom(z => z.RoleSales.FirstOrDefault(x => x.UserType.Value == "Mechanic").User));
         }
     }
 }

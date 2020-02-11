@@ -5,15 +5,19 @@ using System.Linq.Expressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Common;
+using Common.HttpClient;
 using Common.Security;
 using Data.Repositories;
 using Entities.QR;
+using Entities.Sale;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Internal;
 using Microsoft.Extensions.Configuration;
+using MyApi.Models;
 using MyApi.Models.QR;
+using Source.Entities.User;
 using Source.Web.Models.Sale.Branch;
 using Source.Web.Models.Sale.Invoice;
 using Source.Web.Models.Sale.Product;
@@ -40,6 +44,7 @@ namespace Source.Web.V1.Controllers.Invoice
         IRepository<Entities.Sale.Branch.Branch> repositoryBranch;
         IRepository<Entities.Sale.Product.ProductBase> repositoryProductBase;
         IRepository<Entities.Sale.Product.ProductUnit> repositoryProductUnit;
+        IRepository<RoleSale> repositoryRoleSale;
         IConfiguration Configuration;
         private SiteSettings _siteSetting;
 
@@ -48,7 +53,8 @@ namespace Source.Web.V1.Controllers.Invoice
           IRepository<Entities.Sale.Branch.Branch> repositoryBranch,
           IRepository<Entities.Sale.Product.ProductBase> repositoryProductBase
             , IRepository<Entities.Sale.Product.ProductUnit> repositoryProductUnit,
-           IConfiguration Configuration
+           IConfiguration Configuration,
+            IRepository<RoleSale> repositoryRoleSale
             )
         {
             this.repositoryInvoice = repositoryInvoice;
@@ -56,13 +62,39 @@ namespace Source.Web.V1.Controllers.Invoice
             this.repositoryProductBase = repositoryProductBase;
             this.repositoryProductUnit = repositoryProductUnit;
             this.Configuration = Configuration;
+            this.repositoryRoleSale = repositoryRoleSale;
 
             _siteSetting = Configuration.GetSection(nameof(SiteSettings)).Get<SiteSettings>();
 
         }
+
+        private async Task<ApiResult<User>> registerEndUser(UserDto endUser)
+        {
+            return await new Connect<UserDto, ApiResult<User>>().Post("https://token.dinavision.org/api/v1/Faragostar/RegisterEndUser", endUser, "https://token.dinavision.org/api/v1/users/Token");
+        }
+ 
+
         [HttpPost("Faragostar/[action]")]
         public async Task<ApiResult<string>> SetInvoiceFaragostar([FromBody]InvoiceFaragostarDTO invoiceModel, CancellationToken cancellationToken)
         {
+
+            var r = await registerEndUser(new UserDto()
+            {
+                Age = 0,
+                Email = $"{invoiceModel.PhoneNmber}@dinawin.com",
+                Gender = GenderType.Male,
+                FullName = invoiceModel.Salcust_Tp,
+                UserName = invoiceModel.PhoneNmber
+            });
+
+
+
+            if (!r.IsSuccess)
+            {
+                return new ApiResult<string>(false, ApiResultStatusCode.ServerError, string.Empty, r.Message);
+            }
+
+
             var list = repositoryProductBase.TableNoTracking.Select(z => z.Product_Code).ToList();
 
             var product = invoiceModel.Products.Where(z => list.Contains(z.ProductBase.Product_Code));
@@ -114,7 +146,15 @@ namespace Source.Web.V1.Controllers.Invoice
 
             await repositoryInvoice.AddAsync(entity, cancellationToken, true);
 
-            if (entity.Id > 0)
+            var oRoleSale = new RoleSale
+            {
+                Invoice_Id = entity.Id,
+                UserType_Id = 1,
+                User_Id = r.Data.Id
+            };
+ 
+
+            if (oRoleSale.Id > 0)
             {
                 return Ok(createQr(invoiceModel));
             }
@@ -146,12 +186,12 @@ namespace Source.Web.V1.Controllers.Invoice
             var src = QR.Decrypt(_siteSetting.PassKeyEncrypt);
             var r = QRCodeDTO.FromJson(src);
 
-            
-
-            var model = await repositoryInvoice.TableNoTracking.Include(z => z.RoleSales).Include(z => z.Products).ThenInclude(z => z.ProductBase).ThenInclude(z => z.Unit).Include(z => z.Branch).ThenInclude(x => x.Contacts).FirstOrDefaultAsync(z => z.Invoice_Code == r.Invoice_Code );
 
 
-            model.RoleSales = model.RoleSales.Where(z => z.Type.Value != "Mechanic").ToList();
+            var model = await repositoryInvoice.TableNoTracking.Include(z => z.RoleSales).Include(z => z.Products).ThenInclude(z => z.ProductBase).ThenInclude(z => z.Unit).Include(z => z.Branch).ThenInclude(x => x.Contacts).FirstOrDefaultAsync(z => z.Invoice_Code == r.Invoice_Code);
+
+
+            model.RoleSales = model.RoleSales.Where(z => z.UserType.Value != "Mechanic").ToList();
 
 
 
