@@ -18,18 +18,25 @@ namespace MyApi
         public static void Main(string[] args)
         {
             //Set deafult proxy
-            // WebRequest.DefaultWebProxy = new WebProxy("http://127.0.0.1:8118", true) { UseDefaultCredentials = true };
+            //WebRequest.DefaultWebProxy = new WebProxy("http://proxyserver:80/", true) { UseDefaultCredentials = true };
 
-            // var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
+            //WebRequest webRequest = WebRequest.Create("http://stackoverflow.com/");
+
+           // WebRequest webRequest = WebRequest.Create("http://stackoverflow.com/");
+           // webRequest.Proxy = new WebProxy("http://proxyserver:80/", true);
+
+
+           //var t= webRequest.Proxy.GetProxy(new Uri("http://google.com.au"));
+            var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
             try
             {
-                //logger.Debug("init main");
+                logger.Debug("init main");
                 CreateWebHostBuilder(args).Build().Run();
             }
             catch (Exception ex)
             {
                 //NLog: catch setup errors
-                //  logger.Error(ex, "Stopped program because of exception");
+                logger.Error(ex, "Stopped program because of exception");
 
                 using (FileStream fs = File.Create("c:\\Temp\\errorStart.txt"))
                 {
