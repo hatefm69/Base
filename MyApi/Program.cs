@@ -19,14 +19,7 @@ namespace MyApi
         {
             //Set deafult proxy
             //WebRequest.DefaultWebProxy = new WebProxy("http://proxyserver:80/", true) { UseDefaultCredentials = true };
-
-            //WebRequest webRequest = WebRequest.Create("http://stackoverflow.com/");
-
-           // WebRequest webRequest = WebRequest.Create("http://stackoverflow.com/");
-           // webRequest.Proxy = new WebProxy("http://proxyserver:80/", true);
-
-
-           //var t= webRequest.Proxy.GetProxy(new Uri("http://google.com.au"));
+ 
             var logger = NLogBuilder.ConfigureNLog("nlog.config").GetCurrentClassLogger();
             try
             {

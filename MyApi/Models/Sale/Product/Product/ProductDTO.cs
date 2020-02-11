@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Entities;
+using Entities.Sale;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -35,5 +36,11 @@ namespace Source.Web.Models.Sale.Product
         public int Product_QTY { get; set; }
         public StateProductDTO Product_State { get; set; }
         public decimal Product_Price { get; set; }
+   
+    }
+    public class CommitionType
+    {
+        public decimal CommitionPrice { get; set; }
+        public UserType Commition { get; set; }
     }
 }
