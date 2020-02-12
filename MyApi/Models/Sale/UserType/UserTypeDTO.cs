@@ -13,6 +13,6 @@ namespace Source.Web.Models.Sale
     {
         public string Value { get; set; }
         public ICollection<RoleSaleDTO> RoleSales { get; set; }
-        public ICollection<CommissionDTO> Commissions { get; set; }
+        //public ICollection<CommissionDTO> Commissions { get; set; }
     }
 }

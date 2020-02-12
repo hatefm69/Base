@@ -37,14 +37,14 @@ namespace Entities.Sale
     {
         public string Value{ get; set; }
         public ICollection<RoleSale> RoleSales { get; set; }
-        public ICollection<Source.Entities.Commission.Commission> Commissions { get; set; }
+        //public ICollection<Source.Entities.Commission.Commission> Commissions { get; set; }
 
     }
     public class UserTypeConfiguration : IEntityTypeConfiguration<UserType>
     {
         public void Configure(EntityTypeBuilder<UserType> builder)
         {
-            builder.HasMany(z => z.Commissions).WithOne(z => z.UserType).HasForeignKey(z => z.UserType_Id);
+            //builder.HasMany(z => z.Commissions).WithOne(z => z.UserType).HasForeignKey(z => z.UserType_Id);
             builder.HasMany(z => z.RoleSales).WithOne(z => z.UserType).HasForeignKey(z => z.UserType_Id);
 
         }

@@ -16,7 +16,7 @@ namespace Source.Web.Models.Sale.Product
         //public virtual int Unit_Id { get; set; }
         public virtual ProductUnitVM Unit { get; set; }
         //public ICollection<ProductVM> Products { get; set; }
-        public Commission.CommissionVM Commission { get; set; }
+        //public Commission.CommissionVM Commission { get; set; }
         //public int? Commission_Id { get; set; }
     }
 }

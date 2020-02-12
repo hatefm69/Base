@@ -20,7 +20,9 @@ namespace Source.Entities.Sale.Product
         public PreInvoice.PreInvoice PreInvoice { get; set; }
         public int? Invoice_Id { get; set; }
         public Invoice.Invoice Invoice { get; set; }
-
+        public decimal CommitionValue { get; set; }
+        public Commission.CommisionType CommisionType { get; set; }
+        public int CommisionType_Id { get; set; }
     }
     public class ProductConfiguration : IEntityTypeConfiguration<Product>
     {
@@ -33,6 +35,8 @@ namespace Source.Entities.Sale.Product
             builder.HasOne(z => z.PreInvoice).WithMany(z => z.Products).HasForeignKey(z => z.Preinvoice_Id);
             builder.HasOne(z => z.Product_State).WithMany(z => z.Products).HasForeignKey(z => z.Product_State_Id);
             builder.HasOne(z => z.ProductBase).WithMany(z => z.Products).HasForeignKey(z => z.ProductBase_Id);
+
+            builder.HasOne(z => z.CommisionType).WithMany(z => z.Products).HasForeignKey(z => z.CommisionType_Id);
 
         }
     }

@@ -36,11 +36,19 @@ namespace Source.Web.Models.Sale.Product
         public int Product_QTY { get; set; }
         public StateProductDTO Product_State { get; set; }
         public decimal Product_Price { get; set; }
-   
+        public ICollection<ApiCommition> ApiCommitions { get; set; }
     }
-    public class CommitionType
+
+    public class ApiCommition
     {
-        public decimal CommitionPrice { get; set; }
-        public UserType Commition { get; set; }
+        public string commition_Tp { get; set; }
+        public decimal Profit { get; set; }
+        public decimal Price { get; set; }
     }
+
+    //public class CommitionType
+    //{
+    //    public decimal CommitionPrice { get; set; }
+    //    public UserType Commition { get; set; }
+    //}
 }
