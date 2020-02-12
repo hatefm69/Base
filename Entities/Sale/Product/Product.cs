@@ -24,6 +24,10 @@ namespace Source.Entities.Sale.Product
         public Commission.CommisionType CommisionType { get; set; }
         public int CommisionType_Id { get; set; }
     }
+ 
+    
+
+
     public class ProductConfiguration : IEntityTypeConfiguration<Product>
     {
         public void Configure(EntityTypeBuilder<Product> builder)

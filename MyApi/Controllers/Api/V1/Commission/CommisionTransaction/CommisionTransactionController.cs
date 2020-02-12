@@ -27,10 +27,10 @@ namespace Source.Entities.Commission
     [ApiVersion("1")]
     [Authorize]
     [ControllerName("CommisionTransaction")]
-    public class CommisionTransactionForMechanicController :BaseController
+    public class CommisionTransactionForMechanicController : BaseController
     {
         private readonly IRepository<CommisionTransaction> repository;
-        public CommisionTransactionForMechanicController(IRepository<CommisionTransaction> repository)  
+        public CommisionTransactionForMechanicController(IRepository<CommisionTransaction> repository)
         {
             this.repository = repository;
         }
@@ -38,7 +38,7 @@ namespace Source.Entities.Commission
         [HttpGet("{userName}")]
         public async Task<ApiResult<List<CommisionTransactionVM>>> getMyCommition(string userName)
         {
-           return await repository.TableNoTracking.Where(z => z.User.UserName == userName).Select(z=> CommisionTransactionVM.FromEntity(z)).ToListAsync();
+            return await repository.TableNoTracking.Where(z => z.User.UserName == userName).Select(z => CommisionTransactionVM.FromEntity(z)).ToListAsync();
         }
 
     }

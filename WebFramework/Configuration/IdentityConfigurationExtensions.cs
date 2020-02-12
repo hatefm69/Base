@@ -7,6 +7,7 @@ using Common;
 using Microsoft.AspNetCore.Identity;
 using Data;
 using Source.Entities.User;
+using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace WebFramework.Configuration
 {
@@ -39,4 +40,7 @@ namespace WebFramework.Configuration
             .AddDefaultTokenProviders();
         }
     }
+
+
+    
 }

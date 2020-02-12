@@ -1,19 +1,19 @@
-﻿using Data.Repositories;
-using Entities.Garage.Car;
-using Entities.Garage.Feature;
-using MyApi.Models.Garage.Feature;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using WebFramework.Api;
+﻿//using Data.Repositories;
+//using Entities.Garage.Car;
+//using Entities.Garage.Feature;
+//using MyApi.Models.Garage.Feature;
+//using System;
+//using System.Collections.Generic;
+//using System.Linq;
+//using System.Threading.Tasks;
+//using WebFramework.Api;
 
-namespace MyApi.Controllers.Api.V1.Garage
-{
-    public class FeatureController : CrudController<FeatureDTO, FeatureVM, Feature>
-    {
-        public FeatureController(IRepository<Feature> repository) : base(repository)
-        {
-        }
-    }
-}
+//namespace MyApi.Controllers.Api.V1.Garage
+//{
+//    public class FeatureController : CrudController<FeatureDTO, FeatureVM, Feature>
+//    {
+//        public FeatureController(IRepository<Feature> repository) : base(repository)
+//        {
+//        }
+//    }
+//}

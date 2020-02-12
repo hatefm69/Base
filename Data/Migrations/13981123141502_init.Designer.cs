@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("13981122072803_added_RoleSale")]
-    partial class added_RoleSale
+    [Migration("13981123141502_init")]
+    partial class init
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -31,8 +31,7 @@ namespace Data.Migrations
 
                     b.Property<decimal>("Credit");
 
-                    b.Property<string>("DateDm")
-                        .IsRequired();
+                    b.Property<DateTime>("DateDm");
 
                     b.Property<string>("DateDs")
                         .IsRequired();
@@ -245,13 +244,15 @@ namespace Data.Migrations
 
                     b.Property<int?>("Invoice_Id");
 
-                    b.Property<int?>("PreInvoice_Id");
+                    b.Property<int?>("PreInvoiceId");
 
-                    b.Property<int>("UserType_Id");
+                    b.Property<int?>("UserType_Id");
 
-                    b.Property<int>("User_Id");
+                    b.Property<int?>("User_Id");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("PreInvoiceId");
 
                     b.HasIndex("UserType_Id");
 
@@ -368,32 +369,6 @@ namespace Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("CommisionTypes");
-                });
-
-            modelBuilder.Entity("Source.Entities.Commission.Commission", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<int>("CommissionType_Id");
-
-                    b.Property<int>("Product_Id");
-
-                    b.Property<int>("UserType_Id");
-
-                    b.Property<int>("Value");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CommissionType_Id");
-
-                    b.HasIndex("Product_Id")
-                        .IsUnique();
-
-                    b.HasIndex("UserType_Id");
-
-                    b.ToTable("Commissions");
                 });
 
             modelBuilder.Entity("Source.Entities.Contact.Contact", b =>
@@ -533,6 +508,10 @@ namespace Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
+                    b.Property<int>("CommisionType_Id");
+
+                    b.Property<decimal>("CommitionValue");
+
                     b.Property<int?>("Invoice_Id");
 
                     b.Property<int?>("Preinvoice_Id");
@@ -546,6 +525,8 @@ namespace Data.Migrations
                     b.Property<int?>("Product_State_Id");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CommisionType_Id");
 
                     b.HasIndex("Invoice_Id");
 
@@ -563,8 +544,6 @@ namespace Data.Migrations
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<int?>("Commission_Id");
 
                     b.Property<string>("Product_Code")
                         .IsRequired();
@@ -823,25 +802,21 @@ namespace Data.Migrations
 
             modelBuilder.Entity("Entities.Sale.RoleSale", b =>
                 {
+                    b.HasOne("Source.Entities.Sale.PreInvoice.PreInvoice")
+                        .WithMany("RoleSales")
+                        .HasForeignKey("PreInvoiceId");
+
                     b.HasOne("Entities.Sale.UserType", "UserType")
                         .WithMany("RoleSales")
-                        .HasForeignKey("UserType_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .HasForeignKey("UserType_Id");
 
                     b.HasOne("Source.Entities.Sale.Invoice.Invoice", "Invoice")
                         .WithMany("RoleSales")
-                        .HasForeignKey("UserType_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("Source.Entities.Sale.PreInvoice.PreInvoice", "PreInvoice")
-                        .WithMany("RoleSales")
-                        .HasForeignKey("UserType_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .HasForeignKey("UserType_Id");
 
                     b.HasOne("Source.Entities.User.User", "User")
                         .WithMany("RoleSales")
-                        .HasForeignKey("User_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .HasForeignKey("User_Id");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -889,24 +864,6 @@ namespace Data.Migrations
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 
-            modelBuilder.Entity("Source.Entities.Commission.Commission", b =>
-                {
-                    b.HasOne("Source.Entities.Commission.CommisionType", "CommissionType")
-                        .WithMany("Commissions")
-                        .HasForeignKey("CommissionType_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("Source.Entities.Sale.Product.ProductBase", "Product")
-                        .WithOne("Commission")
-                        .HasForeignKey("Source.Entities.Commission.Commission", "Product_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("Entities.Sale.UserType", "UserType")
-                        .WithMany("Commissions")
-                        .HasForeignKey("UserType_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-                });
-
             modelBuilder.Entity("Source.Entities.Contact.Contact", b =>
                 {
                     b.HasOne("Source.Entities.Sale.Branch.Branch", "Branch")
@@ -951,6 +908,11 @@ namespace Data.Migrations
 
             modelBuilder.Entity("Source.Entities.Sale.Product.Product", b =>
                 {
+                    b.HasOne("Source.Entities.Commission.CommisionType", "CommisionType")
+                        .WithMany("Products")
+                        .HasForeignKey("CommisionType_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Source.Entities.Sale.Invoice.Invoice", "Invoice")
                         .WithMany("Products")
                         .HasForeignKey("Invoice_Id");

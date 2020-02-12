@@ -14,7 +14,7 @@ namespace Entities.Commission
         public CommisionType CommisionType { get; set; }
         public string Description { get; set; }
         public string DateDs { get; set; }
-        public string DateDm { get; set; }
+        public DateTime DateDm { get; set; }
         public decimal Credit { get; set; }
         public decimal Debit { get; set; }
         public int User_Id { get; set; }

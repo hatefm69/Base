@@ -32,7 +32,7 @@ namespace Source.Entities.Sale.PreInvoice
             builder.Property(t => t.Invoice_Code)
                     .IsRequired();
             builder.HasOne(z => z.State).WithMany(z => z.PreInvoices).HasForeignKey(z => z.State_Id);
-            builder.HasMany(z => z.RoleSales).WithOne(z => z.PreInvoice).HasForeignKey(z => z.PreInvoice_Id);
+            //builder.HasMany(z => z.RoleSales).WithOne(z => z.PreInvoice).HasForeignKey(z => z.PreInvoice_Id);
             builder.HasOne(z => z.Branch).WithMany(z => z.PreInvoices).HasForeignKey(z => z.Branch_Id);
             builder.HasOne(z => z.Invoice).WithOne(z => z.PreInvoice).HasForeignKey<Invoice.Invoice>(z => z.PreInvoice_Id);
             builder.HasMany(z => z.Products).WithOne(z => z.PreInvoice).HasForeignKey(z => z.Preinvoice_Id);

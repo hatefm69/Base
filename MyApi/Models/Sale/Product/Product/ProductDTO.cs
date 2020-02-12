@@ -3,6 +3,7 @@ using Entities;
 using Entities.Sale;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Source.Web.Models.Commission.CommisionType;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -36,15 +37,16 @@ namespace Source.Web.Models.Sale.Product
         public int Product_QTY { get; set; }
         public StateProductDTO Product_State { get; set; }
         public decimal Product_Price { get; set; }
-        public ICollection<ApiCommition> ApiCommitions { get; set; }
+
+        public decimal CommitionValue { get; set; }
+        public CommisionTypeDTO CommisionType { get; set; }
+        public int CommisionType_Id { get; set; }
+
     }
 
-    public class ApiCommition
-    {
-        public string commition_Tp { get; set; }
-        public decimal Profit { get; set; }
-        public decimal Price { get; set; }
-    }
+ 
+
+    
 
     //public class CommitionType
     //{

@@ -13,15 +13,15 @@ namespace Entities.Sale
     public class RoleSale : BaseEntity
     {
         public int? Invoice_Id { get; set; }
-        public Invoice Invoice { get; set; }
-        public User User { get; set; }
-        public int User_Id { get; set; }
-        public UserType UserType { get; set; }
-        public int UserType_Id { get; set; }
-        public int? PreInvoice_Id { get; set; }
-        public PreInvoice PreInvoice { get; set; }
+        public Invoice? Invoice { get; set; }
+        public User? User { get; set; }
+        public int? User_Id { get; set; }
+        public UserType? UserType { get; set; }
+        public int? UserType_Id { get; set; }
+        //public int? PreInvoice_Id { get; set; }
+        //public PreInvoice? PreInvoice { get; set; }
     }
-    public class SaleConfiguration : IEntityTypeConfiguration<RoleSale>
+    public class RoleSaleConfiguration : IEntityTypeConfiguration<RoleSale>
     {
         public void Configure(EntityTypeBuilder<RoleSale> builder)
         {
@@ -29,7 +29,7 @@ namespace Entities.Sale
             builder.HasOne(z => z.UserType).WithMany(z => z.RoleSales).HasForeignKey(z => z.UserType_Id);
 
             builder.HasOne(z => z.Invoice).WithMany(z => z.RoleSales).HasForeignKey(z => z.UserType_Id);
-            builder.HasOne(z => z.PreInvoice).WithMany(z => z.RoleSales).HasForeignKey(z => z.UserType_Id);
+            //builder.HasOne(z => z.PreInvoice).WithMany(z => z.RoleSales).HasForeignKey(z => z.UserType_Id);
         }
     }
 

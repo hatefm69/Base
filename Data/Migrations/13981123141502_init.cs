@@ -332,7 +332,7 @@ namespace Data.Migrations
                     CommisionType_Id = table.Column<int>(nullable: false),
                     Description = table.Column<string>(nullable: true),
                     DateDs = table.Column<string>(nullable: false),
-                    DateDm = table.Column<string>(nullable: false),
+                    DateDm = table.Column<DateTime>(nullable: false),
                     Credit = table.Column<decimal>(nullable: false),
                     Debit = table.Column<decimal>(nullable: false),
                     User_Id = table.Column<int>(nullable: false)
@@ -419,8 +419,7 @@ namespace Data.Migrations
                         .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
                     Product_Name = table.Column<string>(nullable: false),
                     Product_Code = table.Column<string>(nullable: false),
-                    Unit_Id = table.Column<int>(nullable: false),
-                    Commission_Id = table.Column<int>(nullable: true)
+                    Unit_Id = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
@@ -562,33 +561,6 @@ namespace Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Commissions",
-                columns: table => new
-                {
-                    Id = table.Column<int>(nullable: false)
-                        .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
-                    Product_Id = table.Column<int>(nullable: false),
-                    Value = table.Column<int>(nullable: false),
-                    CommissionType_Id = table.Column<int>(nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Commissions", x => x.Id);
-                    table.ForeignKey(
-                        name: "FK_Commissions_CommisionTypes_CommissionType_Id",
-                        column: x => x.CommissionType_Id,
-                        principalTable: "CommisionTypes",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Commissions_ProductBases_Product_Id",
-                        column: x => x.Product_Id,
-                        principalTable: "ProductBases",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "ProductBundles",
                 columns: table => new
                 {
@@ -662,11 +634,19 @@ namespace Data.Migrations
                     ProductBase_Id = table.Column<int>(nullable: false),
                     Product_State_Id = table.Column<int>(nullable: true),
                     Preinvoice_Id = table.Column<int>(nullable: true),
-                    Invoice_Id = table.Column<int>(nullable: true)
+                    Invoice_Id = table.Column<int>(nullable: true),
+                    CommitionValue = table.Column<decimal>(nullable: false),
+                    CommisionType_Id = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Products", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Products_CommisionTypes_CommisionType_Id",
+                        column: x => x.CommisionType_Id,
+                        principalTable: "CommisionTypes",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
                         name: "FK_Products_Invoices_Invoice_Id",
                         column: x => x.Invoice_Id,
@@ -700,29 +680,29 @@ namespace Data.Migrations
                     Id = table.Column<int>(nullable: false)
                         .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
                     Invoice_Id = table.Column<int>(nullable: true),
-                    User_Id = table.Column<int>(nullable: false),
-                    Type_Id = table.Column<int>(nullable: false),
-                    PreInvoice_Id = table.Column<int>(nullable: true)
+                    User_Id = table.Column<int>(nullable: true),
+                    UserType_Id = table.Column<int>(nullable: true),
+                    PreInvoiceId = table.Column<int>(nullable: true)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_RoleSales", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_RoleSales_UserTypes_Type_Id",
-                        column: x => x.Type_Id,
+                        name: "FK_RoleSales_PreInvoices_PreInvoiceId",
+                        column: x => x.PreInvoiceId,
+                        principalTable: "PreInvoices",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_RoleSales_UserTypes_UserType_Id",
+                        column: x => x.UserType_Id,
                         principalTable: "UserTypes",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
-                        name: "FK_RoleSales_Invoices_Type_Id",
-                        column: x => x.Type_Id,
+                        name: "FK_RoleSales_Invoices_UserType_Id",
+                        column: x => x.UserType_Id,
                         principalTable: "Invoices",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_RoleSales_PreInvoices_Type_Id",
-                        column: x => x.Type_Id,
-                        principalTable: "PreInvoices",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Restrict);
                     table.ForeignKey(
@@ -786,17 +766,6 @@ namespace Data.Migrations
                 name: "IX_CommisionTransactions_User_Id",
                 table: "CommisionTransactions",
                 column: "User_Id");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Commissions_CommissionType_Id",
-                table: "Commissions",
-                column: "CommissionType_Id");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Commissions_Product_Id",
-                table: "Commissions",
-                column: "Product_Id",
-                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_Contacts_Branch_Id",
@@ -876,6 +845,11 @@ namespace Data.Migrations
                 column: "ProductId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_Products_CommisionType_Id",
+                table: "Products",
+                column: "CommisionType_Id");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Products_Invoice_Id",
                 table: "Products",
                 column: "Invoice_Id");
@@ -896,9 +870,14 @@ namespace Data.Migrations
                 column: "Product_State_Id");
 
             migrationBuilder.CreateIndex(
-                name: "IX_RoleSales_Type_Id",
+                name: "IX_RoleSales_PreInvoiceId",
                 table: "RoleSales",
-                column: "Type_Id");
+                column: "PreInvoiceId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_RoleSales_UserType_Id",
+                table: "RoleSales",
+                column: "UserType_Id");
 
             migrationBuilder.CreateIndex(
                 name: "IX_RoleSales_User_Id",
@@ -930,9 +909,6 @@ namespace Data.Migrations
 
             migrationBuilder.DropTable(
                 name: "CommisionTransactions");
-
-            migrationBuilder.DropTable(
-                name: "Commissions");
 
             migrationBuilder.DropTable(
                 name: "Contacts");
@@ -968,9 +944,6 @@ namespace Data.Migrations
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
-                name: "CommisionTypes");
-
-            migrationBuilder.DropTable(
                 name: "ContactTypes");
 
             migrationBuilder.DropTable(
@@ -980,16 +953,19 @@ namespace Data.Migrations
                 name: "FileTypes");
 
             migrationBuilder.DropTable(
+                name: "CommisionTypes");
+
+            migrationBuilder.DropTable(
                 name: "ProductBases");
 
             migrationBuilder.DropTable(
                 name: "StateProducts");
 
             migrationBuilder.DropTable(
-                name: "UserTypes");
+                name: "PreInvoices");
 
             migrationBuilder.DropTable(
-                name: "PreInvoices");
+                name: "UserTypes");
 
             migrationBuilder.DropTable(
                 name: "Cars");

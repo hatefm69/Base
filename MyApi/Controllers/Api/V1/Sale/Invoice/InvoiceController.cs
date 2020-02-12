@@ -44,6 +44,7 @@ namespace Source.Web.V1.Controllers.Invoice
         IRepository<Entities.Sale.Branch.Branch> repositoryBranch;
         IRepository<Entities.Sale.Product.ProductBase> repositoryProductBase;
         IRepository<Entities.Sale.Product.ProductUnit> repositoryProductUnit;
+        IRepository<Entities.Commission.CommisionType> repositoryCommisionType;
         IRepository<RoleSale> repositoryRoleSale;
         IConfiguration Configuration;
         private SiteSettings _siteSetting;
@@ -54,7 +55,8 @@ namespace Source.Web.V1.Controllers.Invoice
           IRepository<Entities.Sale.Product.ProductBase> repositoryProductBase
             , IRepository<Entities.Sale.Product.ProductUnit> repositoryProductUnit,
            IConfiguration Configuration,
-            IRepository<RoleSale> repositoryRoleSale
+            IRepository<RoleSale> repositoryRoleSale,
+               IRepository<Entities.Commission.CommisionType> repositoryCommisionType
             )
         {
             this.repositoryInvoice = repositoryInvoice;
@@ -63,6 +65,7 @@ namespace Source.Web.V1.Controllers.Invoice
             this.repositoryProductUnit = repositoryProductUnit;
             this.Configuration = Configuration;
             this.repositoryRoleSale = repositoryRoleSale;
+            this.repositoryCommisionType = repositoryCommisionType;
 
             _siteSetting = Configuration.GetSection(nameof(SiteSettings)).Get<SiteSettings>();
 
@@ -72,28 +75,30 @@ namespace Source.Web.V1.Controllers.Invoice
         {
             return await new Connect<UserDto, ApiResult<User>>().Post("https://token.dinavision.org/api/v1/Faragostar/RegisterEndUser", endUser, "https://token.dinavision.org/api/v1/users/Token");
         }
- 
+
 
         [HttpPost("Faragostar/[action]")]
         public async Task<ApiResult<string>> SetInvoiceFaragostar([FromBody]InvoiceFaragostarDTO invoiceModel, CancellationToken cancellationToken)
         {
 
-            var r = await registerEndUser(new UserDto()
-            {
-                Age = 0,
-                Email = $"{invoiceModel.PhoneNmber}@dinawin.com",
-                Gender = GenderType.Male,
-                FullName = invoiceModel.Salcust_Tp,
-                UserName = invoiceModel.PhoneNmber
-            });
+            //var r = await registerEndUser(new UserDto()
+            //{
+            //    Age = 0,
+            //    Email = $"{invoiceModel.PhoneNmber}@dinawin.com",
+            //    Gender = GenderType.Male,
+            //    FullName = invoiceModel.Salcust_Tp,
+            //    UserName = invoiceModel.PhoneNmber
+            //});
 
 
-
-            if (!r.IsSuccess)
-            {
-                return new ApiResult<string>(false, ApiResultStatusCode.ServerError, string.Empty, r.Message);
-            }
-
+            //if (r == null)
+            //{
+            //    return new ApiResult<string>(false, ApiResultStatusCode.ServerError, string.Empty, "دوباره سعی نمائید.");
+            //}
+            //if (!r.IsSuccess)
+            //{
+            //    return new ApiResult<string>(false, ApiResultStatusCode.ServerError, string.Empty, r.Message);
+            //}
 
             var list = repositoryProductBase.TableNoTracking.Select(z => z.Product_Code).ToList();
 
@@ -122,7 +127,9 @@ namespace Source.Web.V1.Controllers.Invoice
             {
                 ProductBase = z.ProductBase, //ProductBaseDTO.FromEntity(z.ProductBase.First(x => x.ProductBase.Product_Code == z.Product_Code).ProductBase),
                 Product_Price = invoiceModel.Products.First(x => x.ProductBase.Product_Code == z.ProductBase.Product_Code).Product_Price,
-                Product_QTY = invoiceModel.Products.First(x => x.ProductBase.Product_Code == z.ProductBase.Product_Code).Product_QTY
+                Product_QTY = invoiceModel.Products.First(x => x.ProductBase.Product_Code == z.ProductBase.Product_Code).Product_QTY,
+                CommisionType = invoiceModel.Products.First(x => x.ProductBase.Product_Code == z.ProductBase.Product_Code).CommisionType,
+                CommitionValue = invoiceModel.Products.First(x => x.ProductBase.Product_Code == z.ProductBase.Product_Code).CommitionValue
             }).ToList();
 
             var p = invoiceModel.Products.ToList();
@@ -130,13 +137,27 @@ namespace Source.Web.V1.Controllers.Invoice
             invoiceModel.Products = p.ToList();
 
             var t = invoiceModel.Products.Select(z => z.ProductBase.Unit.ToEntity()).GroupBy(z => z.Value).ToList().Select(z => z.FirstOrDefault()).ToList();
-
             await repositoryProductUnit.AddRangeAsync(t.ToList(), cancellationToken, false);
+
+            var commitions = invoiceModel.Products.Select(z => z.CommisionType.ToEntity()).GroupBy(z => z.Value).ToList().Select(z => z.FirstOrDefault()).ToList();
+            var o = await repositoryCommisionType.TableNoTracking.Select(z => z.Value).ToListAsync();
+            var oCommisionTypeNotExist = await repositoryCommisionType.TableNoTracking.Where(z => !o.Contains(z.Value)).Distinct().ToListAsync();
+            var oCommisionTypeExist = await repositoryCommisionType.TableNoTracking.Where(z => o.Contains(z.Value)).Distinct().ToListAsync();
+
+
+            //oCommisionTypeNotExist.ForEach(x => x.Id = 0);
+            await repositoryCommisionType.AddRangeAsync(oCommisionTypeNotExist.Distinct(), cancellationToken, false);
+
+            oCommisionTypeExist = oCommisionTypeExist.Union(oCommisionTypeExist).ToList();
 
             p.ForEach((w) =>
             {
                 {
+                    w.CommisionType_Id = oCommisionTypeExist.FirstOrDefault(z => z.Value == w.CommisionType.Value).Id;
+                    //w.CommisionType = oCommisionTypeExist.FirstOrDefault(z => z.Value == w.CommisionType.Value);
+                    w.CommisionType = null;
                     w.ProductBase.Unit_Id = t.FirstOrDefault(z => z.Value == w.ProductBase.Unit.Value).Id;
+                    w.ProductBase.Unit = null;
                 }
             });
 
@@ -144,17 +165,25 @@ namespace Source.Web.V1.Controllers.Invoice
 
             var entity = invoiceModel.ToEntity();
 
-            await repositoryInvoice.AddAsync(entity, cancellationToken, true);
+
 
             var oRoleSale = new RoleSale
             {
-                Invoice_Id = entity.Id,
-                UserType_Id = 1,
-                User_Id = r.Data.Id
-            };
  
+                UserType_Id = 1,
+                User_Id = 1//r.Data.Id
+            };
 
-            if (oRoleSale.Id > 0)
+            if (entity.RoleSales == null)
+                entity.RoleSales = new List<RoleSale>();
+
+            entity.RoleSales.Add(oRoleSale);
+
+            repositoryInvoice.AddAsync(entity, cancellationToken, true).Wait();
+
+            
+
+            if (entity.Id >= 0)
             {
                 return Ok(createQr(invoiceModel));
             }
@@ -186,16 +215,32 @@ namespace Source.Web.V1.Controllers.Invoice
             var src = QR.Decrypt(_siteSetting.PassKeyEncrypt);
             var r = QRCodeDTO.FromJson(src);
 
-
-
             var model = await repositoryInvoice.TableNoTracking.Include(z => z.RoleSales).Include(z => z.Products).ThenInclude(z => z.ProductBase).ThenInclude(z => z.Unit).Include(z => z.Branch).ThenInclude(x => x.Contacts).FirstOrDefaultAsync(z => z.Invoice_Code == r.Invoice_Code);
-
 
             model.RoleSales = model.RoleSales.Where(z => z.UserType.Value != "Mechanic").ToList();
 
+            return InvoiceCustomerVM.FromEntity(model);
+        }
 
+
+        [HttpGet("[action]/{Invoice_Code}")]
+        public async Task<ApiResult<InvoiceCustomerVM>> GetInvoiceByInvoice_Code(string Invoice_Code)
+        {
+            var model = await repositoryInvoice.TableNoTracking.Include(z => z.RoleSales).Include(z => z.Products).ThenInclude(z => z.ProductBase).ThenInclude(z => z.Unit).Include(z => z.Branch).ThenInclude(x => x.Contacts).FirstOrDefaultAsync(z => z.Invoice_Code == Invoice_Code);
+
+            model.RoleSales = model.RoleSales.Where(z => z.UserType.Value != "Mechanic").ToList();
 
             return InvoiceCustomerVM.FromEntity(model);
+        }
+        [HttpGet("[action]/{userName}")]
+        public async Task<ApiResult<List<InvoiceCustomerVM>>> GetInvoiceByUserName(string userName)
+        {
+            var model = await repositoryInvoice.TableNoTracking.Include(z => z.RoleSales).Include(z => z.Products).ThenInclude(z => z.ProductBase).ThenInclude(z => z.Unit).Include(z => z.Branch).ThenInclude(x => x.Contacts)
+                .Where(z => z.RoleSales.Select(x => x.User.UserName).Contains(userName)).ToListAsync()
+               ;
+
+      
+            return model.Select(x=> InvoiceCustomerVM.FromEntity(x)).ToList();
         }
     }
 

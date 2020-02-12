@@ -22,7 +22,7 @@ namespace WebFramework.Schedule
             // Add Path
             app.UseHangfireDashboard("/dashboard");
             // Run Dashboard
-            app.UseHangfireDashboard();
+            //app.UseHangfireDashboard();
             // Add Server
             app.UseHangfireServer();
 
@@ -30,11 +30,17 @@ namespace WebFramework.Schedule
 
             //BackgroundJob.Schedule(() => Console.WriteLine("This background job would execute after a delay."), TimeSpan.FromMilliseconds(1000 * 15));
 
-//            RecurringJob.AddOrUpdate(
-//() => Console.WriteLine("Recurring!"),
-//"*/60 * * * * *");
+            //            RecurringJob.AddOrUpdate(
+            //() => Console.WriteLine("Recurring!"),
+            //"*/60 * * * * *");
 
             // Add Job Calc
+
+
+
+
+
+
             RecurringJob.AddOrUpdate(
 () => CalcCommission.CalcAll(),
 "*/59 * * * * *");
