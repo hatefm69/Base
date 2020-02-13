@@ -1,4 +1,6 @@
 ﻿using Hangfire;
+using Hangfire.Annotations;
+using Hangfire.Dashboard;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -9,6 +11,28 @@ using System.Text;
 
 namespace WebFramework.Schedule
 {
+    public class MyAuthorizationFilter : IDashboardAuthorizationFilter
+    {
+        public bool Authorize([NotNull] DashboardContext context)
+        {
+            var httpcontext = context.GetHttpContext();
+            return httpcontext.User.Identity.IsAuthenticated;
+        }
+        //public bool Authorize(DashboardContext context)
+        //{
+
+        //    // In case you need an OWIN context, use the next line, `OwinContext` class
+        //    // is the part of the `Microsoft.Owin` package.
+        //    //var owinContext = new OwinContext(context.GetOwinEnvironment());
+        //    //User.Identity.IsAuthenticated;
+        //    //// Allow all authenticated users to see the Dashboard (potentially dangerous).
+        //    //return owinContext.Authentication.User.Identity.IsAuthenticated;
+        //    return true;
+        //}
+    }
+
+
+
     public static class Schedule
     {
         public static void AddHangFireService(this IServiceCollection services, IConfiguration configuration)
@@ -20,7 +44,21 @@ namespace WebFramework.Schedule
         public static void UseHangFire(this IApplicationBuilder app, ICalcCommission CalcCommission)
         {
             // Add Path
-            app.UseHangfireDashboard("/dashboard");
+            //app.UseHangfireDashboard("/dashboard");
+
+            app.UseHangfireDashboard("/dashboard", new DashboardOptions
+            {
+                Authorization = new[] { new MyAuthorizationFilter() },
+                   IsReadOnlyFunc = (DashboardContext context) => true
+            });
+
+
+            //app.UseHangfireDashboard("/dashboard", new DashboardOptions
+            //{
+            //    IsReadOnlyFunc = (DashboardContext context) => true
+            //});
+
+
             // Run Dashboard
             //app.UseHangfireDashboard();
             // Add Server

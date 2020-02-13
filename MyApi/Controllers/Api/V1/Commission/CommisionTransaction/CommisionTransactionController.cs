@@ -40,6 +40,5 @@ namespace Source.Entities.Commission
         {
             return await repository.TableNoTracking.Where(z => z.User.UserName == userName).Select(z => CommisionTransactionVM.FromEntity(z)).ToListAsync();
         }
-
     }
 }
