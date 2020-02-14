@@ -1,8 +1,5 @@
 ﻿using Entities;
-using Entities.Commission;
-using Entities.Garage.Car;
-using Entities.Garage.Driver;
-using Entities.Location;
+using Entities.Demand;
 using Entities.Sale;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -32,13 +29,9 @@ namespace Source.Entities.User
         public string Salcust_Tp { get; set; }
         public string Avatar { get; set; }
         public DateTimeOffset? LastLoginDate { get; set; }
-        public int? AccountBank_ID { get; set; }
-        public virtual ICollection<CommisionTransaction> CommisionTransactions { get; set; }
-        public virtual ICollection<Source.Entities.Contact.Contact> Contacts { get; set; }
- 
-        public virtual ICollection<Car> Cars { get; set; }
-        public virtual ICollection<Driver> Drivers { get; set; }
-        public IEnumerable<global::Entities.Sale.RoleSale> RoleSales { get; set; }
+
+        public IEnumerable<SaleRole> SaleRoles { get; set; }
+        public IEnumerable<TransAction> TransActions { get; set; }
     }
 
     public class UserConfiguration : IEntityTypeConfiguration<User>
@@ -48,19 +41,8 @@ namespace Source.Entities.User
             builder.Property(p => p.UserName).IsRequired().HasMaxLength(100);
             builder.Property(p => p.Email).IsRequired().HasMaxLength(100).IsUnicode();
 
-            //builder.HasOne(z => z.AccountBank).WithOne(z => z.User).HasForeignKey<AccountBank>(z => z.User_Id);
-
-            builder.HasMany(z => z.CommisionTransactions).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
-            builder.HasMany(z => z.Contacts).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
-            
-            //builder.HasMany(z => z.Invoices).WithOne(z => z.UserCustomer).HasForeignKey(z => z.UserCustomer_Id);
-        
-            builder.HasMany(z => z.CommisionTransactions).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
-            builder.HasMany(z => z.Cars).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
-            builder.HasMany(z => z.Drivers).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
-
-            builder.HasMany(z => z.RoleSales).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
-
+            builder.HasMany(z => z.SaleRoles).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
+            builder.HasMany(z => z.TransActions).WithOne(z => z.User).HasForeignKey(z => z.User_Id);
         }
     }
 

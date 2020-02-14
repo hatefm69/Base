@@ -18,6 +18,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Folder Include="Controllers\Api\V1\" />
     <Folder Include="wwwroot\Images\Branchs\" />
   </ItemGroup>
 
