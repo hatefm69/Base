@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Entities.BS;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
 using System.Collections.Generic;
@@ -16,6 +17,10 @@ namespace Entities.Sale
         public string Date_Ds { get; set; }
         public IEnumerable<InvoiceD> InvoiceDs { get; set; }
         public IEnumerable<SaleRole> SaleRoles { get; set; }
+        public State State { get; set; }
+        public int State_Id { get; set; }
+        public int Branch_Id { get; set; }
+        public Branch  Branch{ get; set; }
         //public IEnumerable<Operator> Operators { get; set; }
     }
     public class InvoiceHConfiguration : IEntityTypeConfiguration<InvoiceH>
@@ -31,6 +36,8 @@ namespace Entities.Sale
 
             builder.HasMany(z => z.InvoiceDs).WithOne(z => z.InvoiceH).HasForeignKey(z => z.InvoiceH_Id);
             builder.HasMany(z => z.SaleRoles).WithOne(z => z.InvoiceH).HasForeignKey(z => z.InvoiceH_Id);
+            builder.HasOne(z => z.State).WithMany   (z => z.InvoiceHs).HasForeignKey(z => z.State_Id);
+            builder.HasOne(z => z.Branch).WithMany   (z => z.InvoiceHs).HasForeignKey(z => z.Branch_Id);
         }
     }
 }

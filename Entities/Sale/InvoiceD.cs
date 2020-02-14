@@ -20,6 +20,8 @@ namespace Entities.Sale
         public int ProductBase_Id { get; set; }
         public TransAction TransAction { get; set; }
         public int TransAction_Id { get; set; }
+        public State State { get; set; }
+        public int State_Id { get; set; }
     }
     public class InvoiceDConfiguration : IEntityTypeConfiguration<InvoiceD>
     {
@@ -31,6 +33,7 @@ namespace Entities.Sale
             builder.HasOne(z => z.ProductBase).WithMany(z => z.InvoiceDs).HasForeignKey(z => z.ProductBase_Id);
 
             builder.HasOne(z => z.TransAction).WithOne(z => z.InvoiceD).HasForeignKey<TransAction>(z => z.InvoiceD_Id);
+            builder.HasOne(z => z.State).WithMany(z => z.InvoiceDs).HasForeignKey(z => z.State_Id);
         }
     }
 }
