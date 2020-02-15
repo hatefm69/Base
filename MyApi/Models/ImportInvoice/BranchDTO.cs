@@ -16,8 +16,6 @@ namespace MyApi.Models.ImportInvoice
         {
             mapping.ForMember(z => z.Branch_Code, x => x.MapFrom(c => c.Code));
             mapping.ForMember(z => z.Branch_Name, x => x.MapFrom(c => c.Name));
-
-     
         }
         public override void CustomMappingsReverse(IMappingExpression<BranchDTO, Branch> mapping)
         {

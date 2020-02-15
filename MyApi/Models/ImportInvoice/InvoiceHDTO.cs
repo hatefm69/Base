@@ -34,7 +34,7 @@ namespace MyApi.Models.ImportInvoice
         //    //    config => config.MapFrom(src => src.Branch.Branch_Name));
         //}
     }
-    public class InvoiceFaragostarDTO : BaseDto<InvoiceFaragostarDTO,InvoiceH>
+    public class InvoiceFaragostarDTO : BaseDto<InvoiceFaragostarDTO, InvoiceH>
     {
         public string Invoice_Code { get; set; }
         public DateTime Date_Dm { get; set; }
@@ -51,17 +51,20 @@ namespace MyApi.Models.ImportInvoice
         public string PhoneNmber { get; set; }
         public int Salcust_Si { get; set; }
         public int? User_Id { get; set; }
-        //public override void CustomMappings(IMappingExpression<Invoice, InvoiceFaragostarDTO> mappingExpression)
-        //{
 
-        //    mappingExpression.ForMember(
-        //        desc => desc.Branch_Name,
-        //        config => config.MapFrom(src => src.Branch.Branch_Name));
-        //}
-        //public override void CustomMappings(IMappingExpression<InvoiceH, InvoiceFaragostarDTO> mapping)
-        //{
-        //    mapping.ForMember(z => z.Branch, x => x.MapFrom(y => y.Branch));
-        //}
-  
+
+        public override void CustomMappingsReverse(IMappingExpression<InvoiceFaragostarDTO, InvoiceH> mapping)
+        {
+            mapping.ForMember(z => z.Salinvch_Cu, x => x.MapFrom(v => v.Invoice_Code));
+         
+        }
+        public override void CustomMappings(IMappingExpression<InvoiceH, InvoiceFaragostarDTO> mapping)
+        {
+            mapping.ForMember(z => z.Invoice_Code, x => x.MapFrom(v => v.Salinvch_Cu));
+ 
+
+
+        }
+
     }
 }

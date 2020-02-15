@@ -13,6 +13,7 @@ namespace Entities.Sale
         public int OperatorType_Id { get; set; }
         public InvoiceD InvoiceD { get; set; }
         public int InvoiceD_Id { get; set; }
+        public decimal Price{ get; set; }
         //public InvoiceD InvoiceD { get; set; }
         //public int InvoiceD_Id { get; set; }
     }

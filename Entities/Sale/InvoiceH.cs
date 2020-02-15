@@ -9,7 +9,7 @@ namespace Entities.Sale
 {
     public class InvoiceH:BaseEntity
     {
-        public int Salinvch_Si { get; set; }
+        public int Salcust_Si { get; set; }
         public int Salinvch_Cu { get; set; }
         public string Salcust_Cu { get; set; }
         public string Salcust_Tp { get; set; }
@@ -28,7 +28,7 @@ namespace Entities.Sale
         public void Configure(EntityTypeBuilder<InvoiceH> builder)
         {
             builder.Property(z => z.Salinvch_Cu).IsRequired().HasMaxLength(50);
-            builder.Property(z => z.Salinvch_Si).IsRequired();
+            builder.Property(z => z.Salcust_Si).IsRequired();
             builder.Property(z => z.Salcust_Tp).IsRequired().HasMaxLength(100);
             builder.Property(z => z.Salcust_Cu).IsRequired().HasMaxLength(100);
             builder.Property(z => z.Date_Ds).IsRequired().HasMaxLength(10);
