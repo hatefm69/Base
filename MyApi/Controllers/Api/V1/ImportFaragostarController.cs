@@ -11,12 +11,23 @@ using WebFramework.Api;
 
 namespace MyApi.Controllers.Api.V1
 {
+    [ApiVersion("1")]
     public class ImportFaragostarController : BaseController
     {
-        public async Task<ApiResult> ImportFaragostarSalinvch(IImportFaragostar import, InvoiceFaragostarDTO invoiceModel, CancellationToken cancellationToken)
+        private readonly IImportFaragostar import;
+
+        public ImportFaragostarController(IImportFaragostar import)
         {
-           var invoiceDto = invoiceModel.ToEntity();
-            await import.ImportFaragostarSalinvch(invoiceDto);
+            this.import = import;
+        }
+        [HttpPost("[action]")]
+        public async Task<ApiResult> ImportFaragostarSalinvch( InvoiceFaragostarDTO invoiceModel, CancellationToken cancellationToken)
+        {
+            
+
+           var invoiceH = invoiceModel.ToEntity();
+   
+            await import.ImportFaragostarSalinvch(invoiceH);
             return Ok();
         }
     }

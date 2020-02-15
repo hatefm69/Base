@@ -53,6 +53,7 @@ namespace WebFramework.Api
         public void CreateMappings(Profile profile)
         {
             var mappingExpression = profile.CreateMap<TDto, TEntity>();
+            var mappingExpressionReverse = profile.CreateMap<TEntity, TDto>();
 
             var dtoType = typeof(TDto);
             var entityType = typeof(TEntity);
@@ -62,11 +63,20 @@ namespace WebFramework.Api
                 if (dtoType.GetProperty(property.Name) == null)
                     mappingExpression.ForMember(property.Name, opt => opt.Ignore());
             }
+            //foreach (var property in dtoType.GetProperties())
+            //{
+            //    if (entityType.GetProperty(property.Name) == null)
+            //        mappingExpression.ForMember(property.Name, opt => opt.Ignore());
+            //}
 
             CustomMappings(mappingExpression.ReverseMap());
+            CustomMappingsReverse(mappingExpressionReverse.ReverseMap());
         }
 
         public virtual void CustomMappings(IMappingExpression<TEntity, TDto> mapping)
+        {
+        }
+        public virtual void CustomMappingsReverse(IMappingExpression<TDto, TEntity> mapping)
         {
         }
     }
@@ -77,4 +87,5 @@ namespace WebFramework.Api
     {
 
     }
+  
 }

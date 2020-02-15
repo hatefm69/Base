@@ -41,7 +41,6 @@ namespace MyApi.Models.ImportInvoice
         public string Date_Ds { get; set; }
         public Guid UniqeCode { get; set; }
         public int? Branch_Id { get; set; }
-
         public BranchDTO Branch { get; set; }
         public virtual UserDto User { get; set; }
         //public virtual StateDTO State { get; set; }
@@ -54,10 +53,15 @@ namespace MyApi.Models.ImportInvoice
         public int? User_Id { get; set; }
         //public override void CustomMappings(IMappingExpression<Invoice, InvoiceFaragostarDTO> mappingExpression)
         //{
-            
-        //    //mappingExpression.ForMember(
-        //    //    desc => desc.Branch_Name,
-        //    //    config => config.MapFrom(src => src.Branch.Branch_Name));
+
+        //    mappingExpression.ForMember(
+        //        desc => desc.Branch_Name,
+        //        config => config.MapFrom(src => src.Branch.Branch_Name));
         //}
+        //public override void CustomMappings(IMappingExpression<InvoiceH, InvoiceFaragostarDTO> mapping)
+        //{
+        //    mapping.ForMember(z => z.Branch, x => x.MapFrom(y => y.Branch));
+        //}
+  
     }
 }

@@ -80,7 +80,7 @@ namespace MyApi
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
-        public void Configure(IApplicationBuilder app, IHostingEnvironment env, ICalcCommission CalcCommission)
+        public void Configure(IApplicationBuilder app, IHostingEnvironment env)//, ICalcCommission CalcCommission)
         {
             app.IntializeDatabase();
 
@@ -88,9 +88,9 @@ namespace MyApi
             app.UseStaticFiles();
             app.UseHsts(env);
       
-            app.UseHangFire(CalcCommission);
+           // app.UseHangFire(CalcCommission);
 
-            app.UseHangfireServer();
+           // app.UseHangfireServer();
             app.UseElmah();
 
             app.UseHttpsRedirection();
