@@ -18,7 +18,7 @@ namespace Entities.Sale
         public IEnumerable<InvoiceD> InvoiceDs { get; set; }
         public IEnumerable<SaleRole> SaleRoles { get; set; }
         public State State { get; set; }
-        public int State_Id { get; set; }
+        public int? State_Id { get; set; }
         public int Branch_Id { get; set; }
         public Branch  Branch{ get; set; }
         //public IEnumerable<Operator> Operators { get; set; }

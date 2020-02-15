@@ -22,8 +22,13 @@ namespace MyApi.Models.ImportInvoice
         {
             mapping.ForMember(z => z.Product_QTY, x => x.MapFrom(z => z.Qty));
             mapping.ForMember(z => z.Product_Price, x => x.MapFrom(z => z.Money));
+
+            mapping.ForMember(z => z.ProductBase, x => x.MapFrom(z => z.ProductBase));
+
+
             mapping.ForMember(z => z.CommitionValue, x => x.MapFrom(c => !c.Operators.Any()? c.Operators.FirstOrDefault().Price:0m ));
 
+             
 
 
         }
@@ -33,6 +38,8 @@ namespace MyApi.Models.ImportInvoice
             mapping.ForMember(z => z.Money, x => x.MapFrom(z => z.Product_Price));
             mapping.ForMember(z => z.Operators, x => x.MapFrom(c => new[] { new Operator { Price = c.CommitionValue }
             }));
+            mapping.ForMember(z => z.ProductBase, x => x.MapFrom(z => z.ProductBase));
+
         }
 
         //public int CommisionType_Id { get; set; }

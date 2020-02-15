@@ -56,12 +56,15 @@ namespace MyApi.Models.ImportInvoice
         public override void CustomMappingsReverse(IMappingExpression<InvoiceFaragostarDTO, InvoiceH> mapping)
         {
             mapping.ForMember(z => z.Salinvch_Cu, x => x.MapFrom(v => v.Invoice_Code));
-         
+            mapping.ForMember(z => z.InvoiceDs, x => x.MapFrom(v => v.Products));
+
         }
         public override void CustomMappings(IMappingExpression<InvoiceH, InvoiceFaragostarDTO> mapping)
         {
             mapping.ForMember(z => z.Invoice_Code, x => x.MapFrom(v => v.Salinvch_Cu));
- 
+            mapping.ForMember(z => z.Products, x => x.MapFrom(v => v.InvoiceDs));
+
+
 
 
         }

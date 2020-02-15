@@ -19,89 +19,157 @@ namespace Data.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128)
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-            modelBuilder.Entity("Entities.Commission.CommisionTransaction", b =>
+            modelBuilder.Entity("Entities.BS.Branch", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int>("CommisionType_Id");
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50);
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100);
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Branches");
+                });
+
+            modelBuilder.Entity("Entities.BS.Contact", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("Branch_Id");
+
+                    b.Property<int>("ContactType_Id");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(100);
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Branch_Id");
+
+                    b.HasIndex("ContactType_Id");
+
+                    b.ToTable("Contacts");
+                });
+
+            modelBuilder.Entity("Entities.BS.ContactType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(100);
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ContactTypes");
+                });
+
+            modelBuilder.Entity("Entities.BS.OperatorType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("OperatorMoneyValue");
+
+                    b.Property<byte>("Priority");
+
+                    b.Property<int>("TypeValue");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(100);
+
+                    b.HasKey("Id");
+
+                    b.ToTable("OperatorTypes");
+                });
+
+            modelBuilder.Entity("Entities.BS.ProductBase", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Code")
+                        .IsRequired();
+
+                    b.Property<int>("Unit_Id");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(100);
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Unit_Id");
+
+                    b.ToTable("ProductBases");
+                });
+
+            modelBuilder.Entity("Entities.BS.SaleRoleType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(100);
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SaleRoleTypes");
+                });
+
+            modelBuilder.Entity("Entities.BS.Unit", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(100);
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Units");
+                });
+
+            modelBuilder.Entity("Entities.Demand.TransAction", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
                     b.Property<decimal>("Credit");
 
-                    b.Property<DateTime>("DateDm");
+                    b.Property<DateTime>("Date_Dm");
 
-                    b.Property<string>("DateDs")
-                        .IsRequired();
+                    b.Property<string>("Date_Ds")
+                        .IsRequired()
+                        .HasMaxLength(10);
 
                     b.Property<decimal>("Debit");
 
-                    b.Property<string>("Description");
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(200);
 
-                    b.Property<int>("User_Id");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CommisionType_Id");
-
-                    b.HasIndex("User_Id");
-
-                    b.ToTable("CommisionTransactions");
-                });
-
-            modelBuilder.Entity("Entities.FilesUpload.File", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<int>("AttachId");
-
-                    b.Property<string>("AttachType")
-                        .IsRequired();
-
-                    b.Property<string>("FileName")
-                        .IsRequired();
-
-                    b.Property<int>("FileType_Id");
-
-                    b.Property<string>("Path")
-                        .IsRequired();
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("FileType_Id");
-
-                    b.ToTable("Files");
-                });
-
-            modelBuilder.Entity("Entities.FilesUpload.FileType", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Extension");
-
-                    b.Property<string>("MIME_Type")
-                        .IsRequired();
-
-                    b.Property<string>("Value")
-                        .IsRequired();
-
-                    b.HasKey("Id");
-
-                    b.ToTable("FileTypes");
-                });
-
-            modelBuilder.Entity("Entities.Garage.Car.Car", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Name")
-                        .IsRequired();
+                    b.Property<int?>("InvoiceD_Id");
 
                     b.Property<int>("User_Id");
 
@@ -109,167 +177,137 @@ namespace Data.Migrations
 
                     b.HasIndex("User_Id");
 
-                    b.ToTable("Cars");
+                    b.ToTable("TransActions");
                 });
 
-            modelBuilder.Entity("Entities.Garage.Driver.Driver", b =>
-                {
-                    b.Property<int>("Car_Id");
-
-                    b.Property<int>("User_Id");
-
-                    b.Property<int>("Id");
-
-                    b.HasKey("Car_Id", "User_Id");
-
-                    b.HasIndex("User_Id");
-
-                    b.ToTable("Drivers");
-                });
-
-            modelBuilder.Entity("Entities.Garage.Feature.Feature", b =>
+            modelBuilder.Entity("Entities.Sale.InvoiceD", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int>("Car_Id");
+                    b.Property<int>("InvoiceH_Id");
 
-                    b.Property<int>("FeatureType_Id");
+                    b.Property<decimal>("Money");
 
-                    b.Property<string>("File");
+                    b.Property<int>("ProductBase_Id");
 
-                    b.Property<bool>("IsActive");
+                    b.Property<decimal>("Qty");
 
-                    b.Property<string>("Value")
-                        .IsRequired();
+                    b.Property<int?>("State_Id");
+
+                    b.Property<int?>("TransAction_Id");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("Car_Id");
+                    b.HasIndex("InvoiceH_Id");
 
-                    b.HasIndex("FeatureType_Id");
+                    b.HasIndex("ProductBase_Id");
 
-                    b.ToTable("Features");
+                    b.HasIndex("State_Id");
+
+                    b.HasIndex("TransAction_Id")
+                        .IsUnique()
+                        .HasFilter("[TransAction_Id] IS NOT NULL");
+
+                    b.ToTable("InvoiceDS");
                 });
 
-            modelBuilder.Entity("Entities.Garage.Feature.FeatureType", b =>
+            modelBuilder.Entity("Entities.Sale.InvoiceH", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<string>("Value")
-                        .IsRequired();
-
-                    b.Property<string>("ValueType")
-                        .IsRequired();
-
-                    b.HasKey("Id");
-
-                    b.ToTable("FeatureTypes");
-                });
-
-            modelBuilder.Entity("Entities.Location.DeclareLocationCar", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<int>("Car_Id");
-
-                    b.Property<bool>("IsActive");
-
-                    b.Property<string>("Location");
-
-                    b.Property<string>("Name");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Car_Id");
-
-                    b.ToTable("DeclareLocationCars");
-                });
-
-            modelBuilder.Entity("Entities.Location.TraceLocation", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<int>("Car_Id");
-
-                    b.Property<string>("Location");
-
-                    b.Property<string>("Name");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Car_Id");
-
-                    b.ToTable("TraceLocations");
-                });
-
-            modelBuilder.Entity("Entities.QR.QRCode", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasDefaultValueSql("NEWSEQUENTIALID()");
-
-                    b.Property<string>("Customer_Code")
-                        .IsRequired();
-
-                    b.Property<string>("Customer_Phone")
-                        .IsRequired();
+                    b.Property<int>("Branch_Id");
 
                     b.Property<DateTime>("Date_Dm");
 
-                    b.Property<string>("Invoice_Code")
-                        .IsRequired();
+                    b.Property<string>("Date_Ds")
+                        .IsRequired()
+                        .HasMaxLength(10);
 
-                    b.Property<string>("User_Id");
+                    b.Property<string>("Salcust_Cu")
+                        .IsRequired()
+                        .HasMaxLength(100);
+
+                    b.Property<int>("Salcust_Si");
+
+                    b.Property<string>("Salcust_Tp")
+                        .IsRequired()
+                        .HasMaxLength(100);
+
+                    b.Property<int>("Salinvch_Cu")
+                        .HasMaxLength(50);
+
+                    b.Property<int?>("State_Id");
 
                     b.HasKey("Id");
 
-                    b.ToTable("QRCodes");
+                    b.HasIndex("Branch_Id");
+
+                    b.HasIndex("State_Id");
+
+                    b.ToTable("InvoiceHS");
                 });
 
-            modelBuilder.Entity("Entities.Sale.RoleSale", b =>
+            modelBuilder.Entity("Entities.Sale.Operator", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<int?>("Invoice_Id");
+                    b.Property<int>("InvoiceD_Id");
 
-                    b.Property<int?>("PreInvoiceId");
+                    b.Property<int>("OperatorType_Id");
 
-                    b.Property<int?>("UserType_Id");
-
-                    b.Property<int?>("User_Id");
+                    b.Property<decimal>("Price");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PreInvoiceId");
+                    b.HasIndex("InvoiceD_Id");
 
-                    b.HasIndex("UserType_Id");
+                    b.HasIndex("OperatorType_Id");
+
+                    b.ToTable("Operators");
+                });
+
+            modelBuilder.Entity("Entities.Sale.SaleRole", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
+
+                    b.Property<int>("InvoiceH_Id");
+
+                    b.Property<int>("SaleRoleType_Id");
+
+                    b.Property<int>("User_Id");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("InvoiceH_Id");
+
+                    b.HasIndex("SaleRoleType_Id");
 
                     b.HasIndex("User_Id");
 
-                    b.ToTable("RoleSales");
+                    b.ToTable("SaleRoles");
                 });
 
-            modelBuilder.Entity("Entities.Sale.UserType", b =>
+            modelBuilder.Entity("Entities.Sale.State", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
-                    b.Property<string>("Value");
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasMaxLength(100);
 
                     b.HasKey("Id");
 
-                    b.ToTable("UserTypes");
+                    b.ToTable("States");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -355,271 +393,6 @@ namespace Data.Migrations
                     b.ToTable("AspNetUserTokens");
                 });
 
-            modelBuilder.Entity("Source.Entities.Commission.CommisionType", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Value")
-                        .IsRequired();
-
-                    b.HasKey("Id");
-
-                    b.ToTable("CommisionTypes");
-                });
-
-            modelBuilder.Entity("Source.Entities.Contact.Contact", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<int?>("Branch_Id");
-
-                    b.Property<int>("ContactType_Id");
-
-                    b.Property<int?>("User_Id");
-
-                    b.Property<string>("Value")
-                        .IsRequired();
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Branch_Id");
-
-                    b.HasIndex("ContactType_Id");
-
-                    b.HasIndex("User_Id");
-
-                    b.ToTable("Contacts");
-                });
-
-            modelBuilder.Entity("Source.Entities.Contact.ContactType", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Value")
-                        .IsRequired();
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ContactTypes");
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.BaseSale.StateSale", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Value")
-                        .IsRequired();
-
-                    b.HasKey("Id");
-
-                    b.ToTable("StateSales");
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.Branch.Branch", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Branch_Code");
-
-                    b.Property<string>("Branch_Name")
-                        .IsRequired();
-
-                    b.HasKey("Id");
-
-                    b.ToTable("Branches");
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.Invoice.Invoice", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<int?>("Branch_Id");
-
-                    b.Property<DateTime>("Date_Dm");
-
-                    b.Property<string>("Date_Ds");
-
-                    b.Property<string>("Invoice_Code")
-                        .IsRequired();
-
-                    b.Property<int?>("PreInvoice_Id");
-
-                    b.Property<int?>("State_Id");
-
-                    b.Property<Guid>("UniqeCode");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Branch_Id");
-
-                    b.HasIndex("State_Id");
-
-                    b.ToTable("Invoices");
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.PreInvoice.PreInvoice", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<int?>("Branch_Id");
-
-                    b.Property<DateTime>("Date_Dm");
-
-                    b.Property<string>("Date_Ds");
-
-                    b.Property<int>("Invoice_Code");
-
-                    b.Property<int?>("Invoice_Id");
-
-                    b.Property<int?>("State_Id");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Branch_Id");
-
-                    b.HasIndex("Invoice_Id")
-                        .IsUnique()
-                        .HasFilter("[Invoice_Id] IS NOT NULL");
-
-                    b.HasIndex("State_Id");
-
-                    b.ToTable("PreInvoices");
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.Product.Product", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<int>("CommisionType_Id");
-
-                    b.Property<decimal>("CommitionValue");
-
-                    b.Property<int?>("Invoice_Id");
-
-                    b.Property<int?>("Preinvoice_Id");
-
-                    b.Property<int>("ProductBase_Id");
-
-                    b.Property<decimal>("Product_Price");
-
-                    b.Property<int>("Product_QTY");
-
-                    b.Property<int?>("Product_State_Id");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("CommisionType_Id");
-
-                    b.HasIndex("Invoice_Id");
-
-                    b.HasIndex("Preinvoice_Id");
-
-                    b.HasIndex("ProductBase_Id");
-
-                    b.HasIndex("Product_State_Id");
-
-                    b.ToTable("Products");
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.Product.ProductBase", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Product_Code")
-                        .IsRequired();
-
-                    b.Property<string>("Product_Name")
-                        .IsRequired();
-
-                    b.Property<int>("Unit_Id");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("Unit_Id");
-
-                    b.ToTable("ProductBases");
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.Product.ProductBundle", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<bool>("Active");
-
-                    b.Property<DateTime>("EndDate_Dm");
-
-                    b.Property<string>("EndDate_Ds")
-                        .IsRequired();
-
-                    b.Property<string>("PackName")
-                        .IsRequired();
-
-                    b.Property<int?>("ProductId");
-
-                    b.Property<int>("Product_Id");
-
-                    b.Property<int>("Qty");
-
-                    b.Property<DateTime>("StartDate_Dm");
-
-                    b.Property<string>("StartDate_Ds")
-                        .IsRequired();
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("ProductId");
-
-                    b.ToTable("ProductBundles");
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.Product.ProductUnit", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Value")
-                        .IsRequired();
-
-                    b.HasKey("Id");
-
-                    b.ToTable("ProductUnits");
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.Product.StateProduct", b =>
-                {
-                    b.Property<int>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
-
-                    b.Property<string>("Value")
-                        .IsRequired();
-
-                    b.HasKey("Id");
-
-                    b.ToTable("StateProducts");
-                });
-
             modelBuilder.Entity("Source.Entities.User.Role", b =>
                 {
                     b.Property<int>("Id")
@@ -657,8 +430,6 @@ namespace Data.Migrations
                         .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
                     b.Property<int>("AccessFailedCount");
-
-                    b.Property<int?>("AccountBank_ID");
 
                     b.Property<int>("Age");
 
@@ -727,94 +498,97 @@ namespace Data.Migrations
                     b.ToTable("AspNetUsers");
                 });
 
-            modelBuilder.Entity("Entities.Commission.CommisionTransaction", b =>
+            modelBuilder.Entity("Entities.BS.Contact", b =>
                 {
-                    b.HasOne("Source.Entities.Commission.CommisionType", "CommisionType")
-                        .WithMany("CommisionTransactions")
-                        .HasForeignKey("CommisionType_Id")
+                    b.HasOne("Entities.BS.Branch", "Branch")
+                        .WithMany("Contacts")
+                        .HasForeignKey("Branch_Id")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.HasOne("Entities.BS.ContactType", "ContactType")
+                        .WithMany("Contacts")
+                        .HasForeignKey("ContactType_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("Entities.BS.ProductBase", b =>
+                {
+                    b.HasOne("Entities.BS.Unit", "Unit")
+                        .WithMany("ProductBases")
+                        .HasForeignKey("Unit_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
+            modelBuilder.Entity("Entities.Demand.TransAction", b =>
+                {
                     b.HasOne("Source.Entities.User.User", "User")
-                        .WithMany("CommisionTransactions")
+                        .WithMany("TransActions")
                         .HasForeignKey("User_Id")
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 
-            modelBuilder.Entity("Entities.FilesUpload.File", b =>
+            modelBuilder.Entity("Entities.Sale.InvoiceD", b =>
                 {
-                    b.HasOne("Entities.FilesUpload.FileType", "FileType")
-                        .WithMany("Files")
-                        .HasForeignKey("FileType_Id")
+                    b.HasOne("Entities.Sale.InvoiceH", "InvoiceH")
+                        .WithMany("InvoiceDs")
+                        .HasForeignKey("InvoiceH_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Entities.BS.ProductBase", "ProductBase")
+                        .WithMany("InvoiceDs")
+                        .HasForeignKey("ProductBase_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Entities.Sale.State", "State")
+                        .WithMany("InvoiceDs")
+                        .HasForeignKey("State_Id");
+
+                    b.HasOne("Entities.Demand.TransAction", "TransAction")
+                        .WithOne("InvoiceD")
+                        .HasForeignKey("Entities.Sale.InvoiceD", "TransAction_Id");
+                });
+
+            modelBuilder.Entity("Entities.Sale.InvoiceH", b =>
+                {
+                    b.HasOne("Entities.BS.Branch", "Branch")
+                        .WithMany("InvoiceHs")
+                        .HasForeignKey("Branch_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Entities.Sale.State", "State")
+                        .WithMany("InvoiceHs")
+                        .HasForeignKey("State_Id");
+                });
+
+            modelBuilder.Entity("Entities.Sale.Operator", b =>
+                {
+                    b.HasOne("Entities.Sale.InvoiceD", "InvoiceD")
+                        .WithMany("Operators")
+                        .HasForeignKey("InvoiceD_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Entities.BS.OperatorType", "OperatorType")
+                        .WithMany("Operators")
+                        .HasForeignKey("OperatorType_Id")
                         .OnDelete(DeleteBehavior.Restrict);
                 });
 
-            modelBuilder.Entity("Entities.Garage.Car.Car", b =>
+            modelBuilder.Entity("Entities.Sale.SaleRole", b =>
                 {
+                    b.HasOne("Entities.Sale.InvoiceH", "InvoiceH")
+                        .WithMany("SaleRoles")
+                        .HasForeignKey("InvoiceH_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Entities.BS.SaleRoleType", "SaleRoleType")
+                        .WithMany("SaleRoles")
+                        .HasForeignKey("SaleRoleType_Id")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("Source.Entities.User.User", "User")
-                        .WithMany("Cars")
+                        .WithMany("SaleRoles")
                         .HasForeignKey("User_Id")
                         .OnDelete(DeleteBehavior.Restrict);
-                });
-
-            modelBuilder.Entity("Entities.Garage.Driver.Driver", b =>
-                {
-                    b.HasOne("Entities.Garage.Car.Car", "Car")
-                        .WithMany("Drivers")
-                        .HasForeignKey("Car_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("Source.Entities.User.User", "User")
-                        .WithMany("Drivers")
-                        .HasForeignKey("User_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-                });
-
-            modelBuilder.Entity("Entities.Garage.Feature.Feature", b =>
-                {
-                    b.HasOne("Entities.Garage.Car.Car", "Car")
-                        .WithMany("Features")
-                        .HasForeignKey("Car_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("Entities.Garage.Feature.FeatureType", "FeatureType")
-                        .WithMany("Features")
-                        .HasForeignKey("FeatureType_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-                });
-
-            modelBuilder.Entity("Entities.Location.DeclareLocationCar", b =>
-                {
-                    b.HasOne("Entities.Garage.Car.Car", "Car")
-                        .WithMany("DeclareLocationCar")
-                        .HasForeignKey("Car_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-                });
-
-            modelBuilder.Entity("Entities.Location.TraceLocation", b =>
-                {
-                    b.HasOne("Entities.Garage.Car.Car", "Car")
-                        .WithMany("TraceLocations")
-                        .HasForeignKey("Car_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-                });
-
-            modelBuilder.Entity("Entities.Sale.RoleSale", b =>
-                {
-                    b.HasOne("Source.Entities.Sale.PreInvoice.PreInvoice")
-                        .WithMany("RoleSales")
-                        .HasForeignKey("PreInvoiceId");
-
-                    b.HasOne("Entities.Sale.UserType", "UserType")
-                        .WithMany("RoleSales")
-                        .HasForeignKey("UserType_Id");
-
-                    b.HasOne("Source.Entities.Sale.Invoice.Invoice", "Invoice")
-                        .WithMany("RoleSales")
-                        .HasForeignKey("UserType_Id");
-
-                    b.HasOne("Source.Entities.User.User", "User")
-                        .WithMany("RoleSales")
-                        .HasForeignKey("User_Id");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<int>", b =>
@@ -860,88 +634,6 @@ namespace Data.Migrations
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Restrict);
-                });
-
-            modelBuilder.Entity("Source.Entities.Contact.Contact", b =>
-                {
-                    b.HasOne("Source.Entities.Sale.Branch.Branch", "Branch")
-                        .WithMany("Contacts")
-                        .HasForeignKey("Branch_Id");
-
-                    b.HasOne("Source.Entities.Contact.ContactType", "ContactType")
-                        .WithMany("Contacts")
-                        .HasForeignKey("ContactType_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("Source.Entities.User.User", "User")
-                        .WithMany("Contacts")
-                        .HasForeignKey("User_Id");
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.Invoice.Invoice", b =>
-                {
-                    b.HasOne("Source.Entities.Sale.Branch.Branch", "Branch")
-                        .WithMany("Invoices")
-                        .HasForeignKey("Branch_Id");
-
-                    b.HasOne("Source.Entities.Sale.BaseSale.StateSale", "State")
-                        .WithMany("Invoices")
-                        .HasForeignKey("State_Id");
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.PreInvoice.PreInvoice", b =>
-                {
-                    b.HasOne("Source.Entities.Sale.Branch.Branch", "Branch")
-                        .WithMany("PreInvoices")
-                        .HasForeignKey("Branch_Id");
-
-                    b.HasOne("Source.Entities.Sale.Invoice.Invoice", "Invoice")
-                        .WithOne("PreInvoice")
-                        .HasForeignKey("Source.Entities.Sale.PreInvoice.PreInvoice", "Invoice_Id");
-
-                    b.HasOne("Source.Entities.Sale.BaseSale.StateSale", "State")
-                        .WithMany("PreInvoices")
-                        .HasForeignKey("State_Id");
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.Product.Product", b =>
-                {
-                    b.HasOne("Source.Entities.Commission.CommisionType", "CommisionType")
-                        .WithMany("Products")
-                        .HasForeignKey("CommisionType_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("Source.Entities.Sale.Invoice.Invoice", "Invoice")
-                        .WithMany("Products")
-                        .HasForeignKey("Invoice_Id");
-
-                    b.HasOne("Source.Entities.Sale.PreInvoice.PreInvoice", "PreInvoice")
-                        .WithMany("Products")
-                        .HasForeignKey("Preinvoice_Id");
-
-                    b.HasOne("Source.Entities.Sale.Product.ProductBase", "ProductBase")
-                        .WithMany("Products")
-                        .HasForeignKey("ProductBase_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-
-                    b.HasOne("Source.Entities.Sale.Product.StateProduct", "Product_State")
-                        .WithMany("Products")
-                        .HasForeignKey("Product_State_Id");
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.Product.ProductBase", b =>
-                {
-                    b.HasOne("Source.Entities.Sale.Product.ProductUnit", "Unit")
-                        .WithMany("ProductBases")
-                        .HasForeignKey("Unit_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
-                });
-
-            modelBuilder.Entity("Source.Entities.Sale.Product.ProductBundle", b =>
-                {
-                    b.HasOne("Source.Entities.Sale.Product.ProductBase", "Product")
-                        .WithMany()
-                        .HasForeignKey("ProductId");
                 });
 #pragma warning restore 612, 618
         }

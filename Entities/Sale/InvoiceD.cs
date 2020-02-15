@@ -19,9 +19,9 @@ namespace Entities.Sale
         public ProductBase ProductBase { get; set; }
         public int ProductBase_Id { get; set; }
         public TransAction TransAction { get; set; }
-        public int TransAction_Id { get; set; }
+        public int? TransAction_Id { get; set; }
         public State State { get; set; }
-        public int State_Id { get; set; }
+        public int? State_Id { get; set; }
     }
     public class InvoiceDConfiguration : IEntityTypeConfiguration<InvoiceD>
     {

@@ -23,8 +23,8 @@ namespace MyApi.Controllers.Api.V1
         [HttpPost("[action]")]
         public async Task<ApiResult> ImportFaragostarSalinvch( InvoiceFaragostarDTO invoiceModel, CancellationToken cancellationToken)
         {
-            
 
+            
            var invoiceH = invoiceModel.ToEntity();
    
             await import.ImportFaragostarSalinvch(invoiceH);

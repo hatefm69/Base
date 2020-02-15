@@ -20,14 +20,16 @@ namespace Services.BS.Faragostar
         private readonly IRepository<ProductBase> repositoryProductBase;
         private readonly IRepository<Branch> repositoryBranch;
         private readonly IRepository<Unit> repositoryUnit;
+        private readonly IRepository<OperatorType> repositoryOperatorType;
 
-        public ImportFaragostar(IRepository<InvoiceH> repositoryInvoiceH, IRepository<InvoiceD> repositoryInvoiceD, IRepository<ProductBase> repositoryProductBase, IRepository<Branch> repositoryBranch, IRepository<Unit> repositoryUnit)
+        public ImportFaragostar(IRepository<InvoiceH> repositoryInvoiceH, IRepository<InvoiceD> repositoryInvoiceD, IRepository<ProductBase> repositoryProductBase, IRepository<Branch> repositoryBranch, IRepository<Unit> repositoryUnit, IRepository<OperatorType> repositoryOperatorType)
         {
             this.repositoryInvoiceH = repositoryInvoiceH;
             this.repositoryInvoiceD = repositoryInvoiceD;
             this.repositoryProductBase = repositoryProductBase;
             this.repositoryBranch = repositoryBranch;
             this.repositoryUnit = repositoryUnit;
+            this.repositoryOperatorType = repositoryOperatorType;
         }
         public async Task<int> ImportFaragostarSalinvch(InvoiceH invoiceH)
         {
@@ -35,11 +37,33 @@ namespace Services.BS.Faragostar
             var existProducts = await repositoryProductBase.TableNoTracking.Select(z => z.Code).ToListAsync();
 
             var products = invoiceH.InvoiceDs.Select(z => z.ProductBase);
-            var oldProduct = products.Where(z => existProducts.Contains(z.Code));
-            var newProduct = products.Where(z => !existProducts.Contains(z.Code));
+            var oldProduct = products.Where(z => existProducts.Contains(z.Code)).ToList();
+            var newProduct = products.Where(z => !existProducts.Contains(z.Code)).ToList();
+
+            var existUnit = await repositoryUnit.TableNoTracking.ToListAsync();
+            var units = invoiceH.InvoiceDs.Select(z => z.ProductBase.Unit.Value).Distinct();
+
+
+
+
+
+            newProduct.ToList().ForEach((y) =>
+            {
+                if (!existUnit.Where(x => x.Value == y.Unit.Value).Any())
+                {
+
+                      repositoryUnit.Add(y.Unit, false);
+                }
+                else
+                {
+                    y.Unit_Id = existUnit.First(x => x.Value == y.Unit.Value).Id;
+                    y.Unit = null;
+                }
+            });
+
             await repositoryProductBase.AddRangeAsync(newProduct, CancellationToken.None, false);
 
-            if (invoiceH.Branch != null)
+            if (invoiceH.Branch == null)
                 return 0;
 
             var branch = await repositoryBranch.TableNoTracking.FirstOrDefaultAsync(z => z.Code == invoiceH.Branch.Code);
@@ -49,14 +73,10 @@ namespace Services.BS.Faragostar
             invoiceH.Branch = null;
 
 
-            var units = await repositoryUnit.TableNoTracking.ToListAsync();
-            var valueUnits = invoiceH.InvoiceDs.Select(z => z.ProductBase.Unit.Value);
 
-            var oldUnits = units.Where(x => valueUnits.Contains(x.Value)).ToList();
-            var newUnits = units.Where(x => !valueUnits.Contains(x.Value)).ToList();
 
-            await repositoryUnit.AddRangeAsync(newUnits, CancellationToken.None, false);
-            units = oldUnits.Union(newUnits).ToList();
+
+          
 
 
             //invoiceH.InvoiceDs.ToList().ForEach((x) =>
@@ -76,9 +96,9 @@ namespace Services.BS.Faragostar
 
             var invoiceDs = invoiceH.InvoiceDs.ToList();
 
-            var products2 = oldProduct.Union(newProduct).ToList();
-            invoiceH.InvoiceDs = SaveInvdocDs(invoiceH, invoiceDs, products2);
-
+            //var products2 = oldProduct.Union(newProduct).ToList();
+            invoiceH.InvoiceDs = SaveInvdocDs(invoiceH, invoiceDs, repositoryProductBase.TableNoTracking.ToList());
+            
             repositoryInvoiceH.AddAsync(invoiceH, CancellationToken.None, true).Wait();
 
             return 1;
@@ -87,11 +107,27 @@ namespace Services.BS.Faragostar
 
         private IEnumerable<InvoiceD> SaveInvdocDs(InvoiceH invoiceH, List<InvoiceD> invoiceDs, List<ProductBase> products2)
         {
-            repositoryProductBase.AddRange(products2, false);
+            //repositoryProductBase.AddRange(products2, false);
+            var commition = repositoryOperatorType.TableNoTracking.FirstOrDefault(x => x.Value == "کامیشن");
+            if(commition==null)
+            {
+                commition = new OperatorType();
+                commition.TypeValue = OperatorValue.Increase;
+                commition.Priority = 1;
+                commition.OperatorMoneyValue = OperatorMoneyValue.Percent;
+                commition.Value = "کامیشن";
+                repositoryOperatorType.Add(commition, false);
+            }
             invoiceDs.ForEach((x) =>
             {
                 x.ProductBase_Id = products2.First(z => x.ProductBase.Code == z.Code).Id;
                 x.ProductBase = null;
+                var first = x.Operators.First();
+
+                first.OperatorType_Id = commition.Id;
+                x.Operators = new[] { first};
+
+
             });
             return invoiceDs.ToList();
         }
