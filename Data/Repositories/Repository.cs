@@ -198,7 +198,7 @@ namespace Data.Repositories
         #endregion
 
 
-        public  void AddOrUpdate(TEntity data) 
+        public void AddOrUpdate(TEntity data, bool saveNow = true)
         {
             var context = Entities.GetContext();
             var ids = context.Model.FindEntityType(typeof(TEntity)).FindPrimaryKey().Properties.Select(x => x.Name);
@@ -232,9 +232,12 @@ namespace Data.Repositories
                 return;
             }
             Entities.Add(data);
+
+            if (saveNow)
+                context.SaveChanges();
         }
 
-        public void AddOrUpdate(  Expression<Func<TEntity, object>> key, TEntity data)  
+        public void AddOrUpdate(Expression<Func<TEntity, object>> key, TEntity data, bool saveNow = true)
         {
             var context = Entities.GetContext();
             var ids = context.Model.FindEntityType(typeof(TEntity)).FindPrimaryKey().Properties.Select(x => x.Name);
@@ -274,17 +277,20 @@ namespace Data.Repositories
                 }
             }
             Entities.Add(data);
+            if (saveNow)
+                context.SaveChanges();
         }
-
-        public   DbContext GetContext<TEntity>()
-    where TEntity : class
+    }
+    public static class HackyDbSetGetContextTrick
+    {
+        public static DbContext GetContext<TEntity>(this DbSet<TEntity> dbSet)
+            where TEntity : class
         {
-            return (DbContext)Entities
+            return (DbContext)dbSet
                 .GetType().GetTypeInfo()
                 .GetField("_context", BindingFlags.NonPublic | BindingFlags.Instance)
-                .GetValue(Entities);
+                .GetValue(dbSet);
         }
-
     }
 
 

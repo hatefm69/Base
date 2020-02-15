@@ -38,5 +38,10 @@ namespace Data.Repositories
         Task UpdateAsync(TEntity entity, CancellationToken cancellationToken, bool saveNow = true);
         void UpdateRange(IEnumerable<TEntity> entities, bool saveNow = true);
         Task UpdateRangeAsync(IEnumerable<TEntity> entities, CancellationToken cancellationToken, bool saveNow = true);
+
+        //public async Task AddOrUpdateAsync(TEntity data);
+        void AddOrUpdate(TEntity data, bool saveNow = true);
+        void AddOrUpdate(Expression<Func<TEntity, object>> key, TEntity data, bool saveNow = true);
+        //async Task AddOrUpdateAsync(Expression<Func<TEntity, object>> key, TEntity data);
     }
 }

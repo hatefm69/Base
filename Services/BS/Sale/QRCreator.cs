@@ -6,9 +6,9 @@ namespace Services.BS.Sale
 {
     class QRCreator
     {
-        private string createQr(InvoiceFaragostarDTO invoiceModel)
+        private string createQr()
         {
-
+            return string.Empty;
         }
     }
 
