@@ -10,8 +10,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Data.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20200215210332_ini5")]
-    partial class ini5
+    [Migration("20200314090425_init2")]
+    partial class init2
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
@@ -198,7 +198,7 @@ namespace Data.Migrations
 
                     b.Property<int?>("State_Id");
 
-                    b.Property<int>("TransAction_Id");
+                    b.Property<int?>("TransAction_Id");
 
                     b.HasKey("Id");
 
@@ -209,7 +209,8 @@ namespace Data.Migrations
                     b.HasIndex("State_Id");
 
                     b.HasIndex("TransAction_Id")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[TransAction_Id] IS NOT NULL");
 
                     b.ToTable("InvoiceDS");
                 });
@@ -546,8 +547,7 @@ namespace Data.Migrations
 
                     b.HasOne("Entities.Demand.TransAction", "TransAction")
                         .WithOne("InvoiceD")
-                        .HasForeignKey("Entities.Sale.InvoiceD", "TransAction_Id")
-                        .OnDelete(DeleteBehavior.Restrict);
+                        .HasForeignKey("Entities.Sale.InvoiceD", "TransAction_Id");
                 });
 
             modelBuilder.Entity("Entities.Sale.InvoiceH", b =>

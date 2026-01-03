@@ -74,7 +74,7 @@ namespace MyApi
 
             services.AddSwagger();
 
-            services.AddHangFireService(Configuration);
+           // services.AddHangFireService(Configuration);
 
             return services.BuildAutofacServiceProvider();
         }
@@ -82,7 +82,7 @@ namespace MyApi
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.
         public void Configure(IApplicationBuilder app, IHostingEnvironment env)//, ICalcCommission CalcCommission)
         {
-            app.IntializeDatabase();
+          //  app.IntializeDatabase();
 
             app.UseCustomExceptionHandler();
             app.UseStaticFiles();
